@@ -2,6 +2,9 @@
   "name": "questgo",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -13,7 +16,7 @@
   "dependencies": {
     "clsx": "^2.1.1",
     "firebase": "^10.8.0",
-    "firebase-admin": "^14.4.0",
+    "firebase-admin": "^13.10.0",
     "framer-motion": "^13.4.0",
     "html5-qrcode": "^2.3.8",
     "lucide-react": "^1.45.0",
