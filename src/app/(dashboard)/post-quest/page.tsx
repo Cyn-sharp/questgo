@@ -25,6 +25,8 @@ import { buildQuestPayload, effectiveFunding, formatMeetupTime, fundingMethodsFo
 import { MAX_PRINT_FILE_BYTES } from "@/lib/quests/files";
 import { createQuest } from "@/lib/db/quests";
 import { useAuth } from "@/hooks/useAuth";
+import { ErrorCard } from "@/components/ui/ErrorCard";
+import { clearDraft, loadDraft, loadLastPlaces, saveDraft, saveLastPlaces } from "@/lib/quests/post-draft";
 import { ReviewQuestDialogBody } from "@/components/quest/ReviewQuestDialogBody";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PostQuestSkeleton } from "@/components/skeletons/PageSkeletons";
@@ -195,6 +197,35 @@ export default function PostQuestPage() {
   const { posted, loading: requestsLoading, error: requestsError } = useMyQuests();
   const now = useQuestClock();
   useEffect(() => { if (submissionError && !review) errorSummary.current?.focus(); }, [submissionError, review]);
+
+  // Draft: restore once per account, then save half a second after each change.
+  const uid = user?.uid;
+  const [draftRestored, setDraftRestored] = useState(false);
+  const [draftFor, setDraftFor] = useState<string | null>(null);
+  if (uid && draftFor !== uid) {
+    setDraftFor(uid);
+    const draft = loadDraft<FormState>(uid);
+    const places = draft ? null : loadLastPlaces(uid);
+    if (draft) {
+      setForm({ ...initialForm(), ...draft.form });
+      setRequirementsByCategory(draft.requirements);
+      setDraftRestored(true);
+    } else if (places) setForm((current) => ({ ...current, ...places }));
+  }
+  useEffect(() => {
+    if (!uid || draftFor !== uid || success) return;
+    const typed = form.title.trim() || form.description.trim() || Object.values(requirementsByCategory).some((fields) => Object.values(fields).some((value) => value.trim()));
+    const timer = window.setTimeout(() => (typed ? saveDraft(uid, form, requirementsByCategory) : clearDraft()), 500);
+    return () => window.clearTimeout(timer);
+  }, [uid, draftFor, form, requirementsByCategory, success]);
+  function discardDraft() {
+    clearDraft();
+    setDraftRestored(false);
+    setForm(initialForm());
+    setRequirementsByCategory({});
+    setErrors({});
+    setShowProblems(false);
+  }
   const activeQuest = posted.find((quest) => ["accepted", "in_progress"].includes(quest.status) || (quest.status === "available" && (getQuestExpirationMillis(quest) ?? Infinity) > now));
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
@@ -259,6 +290,8 @@ export default function PostQuestPage() {
       const questId = await createQuest(payload, attachment);
 
       setSuccess(true);
+      clearDraft();
+      if (user) saveLastPlaces(user.uid, form.pickupLocation, form.meetupLocation);
       router.replace(`/quests/active?id=${encodeURIComponent(questId)}`);
     } catch (error) {
       setSubmissionError(
@@ -276,7 +309,7 @@ export default function PostQuestPage() {
     return <PostQuestSkeleton />;
   }
 
-  if (requestsError) return <div className="page-container py-10 text-white" role="alert">{requestsError} Posting is unavailable until your existing quests can be checked.</div>;
+  if (requestsError) return <ErrorCard message={`${requestsError} Posting is unavailable until your existing quests can be checked.`} />;
   if (activeQuest) return <div className="page-container py-10"><div className="rounded-2xl bg-white p-6 space-y-4"><h1 className="text-2xl font-bold text-maroon">You already have an active quest</h1><p>{activeQuest.title}</p><p>Complete or cancel your current quest before posting another. Unaccepted quests expire after 30 minutes.</p><Link className="btn-primary" href={`/quests/active?id=${encodeURIComponent(activeQuest.id)}`}>Manage My Quest</Link></div></div>;
 
   if (!user) {
@@ -361,6 +394,7 @@ export default function PostQuestPage() {
                 shake ? "animate-form-shake" : ""
               }`}
             >
+              {draftRestored && <div role="status" className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900"><span>Draft restored from your last visit.{form.category === "Printing" && " Re-attach your file."}</span><button type="button" onClick={discardDraft} className="min-h-11 px-2 font-semibold text-maroon underline">Discard</button></div>}
               {submissionError && !review && <div ref={errorSummary} tabIndex={-1} role="alert" className="mb-6 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">{submissionError}</div>}
               <p className="mb-6 rounded-xl bg-cream px-4 py-3 text-sm text-muted"><span aria-hidden="true" className="font-bold text-maroon">*</span> Required. Anything marked optional can be agreed in Messenger after a runner accepts.</p>
               <div className="mb-8">
@@ -399,7 +433,7 @@ export default function PostQuestPage() {
                     {errors.title && <p id="title-error" className="mt-1.5 text-xs text-red-600">{errors.title}</p>}
                   </div>
 
-<Reveal show={shown >= 1}>
+                  {/* Category is shown from the start: it decides which details are asked below. */}
                   <div>
                     <FieldLabel htmlFor="category">Category <span aria-hidden="true" className="text-maroon">*</span></FieldLabel>
                     <div className="relative">
@@ -419,7 +453,6 @@ export default function PostQuestPage() {
                       <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/55 pointer-events-none" />
                     </div>
                   </div>
-</Reveal>
 
 <Reveal show={shown >= 1}>
                   <div>
@@ -632,11 +665,6 @@ export default function PostQuestPage() {
                     Quest posted successfully!
                   </div>
                 )}
-                {submissionError && (
-                  <p className="mt-3 text-sm text-red-600 font-medium text-center" role="alert">
-                    {submissionError}
-                  </p>
-                )}
               </div>
             </form>
           </ScrollReveal>
@@ -697,11 +725,6 @@ export default function PostQuestPage() {
                 <div className="mt-4 rounded-xl bg-[#eefbf3] border border-green-200 px-4 py-3 text-sm text-green-800 font-medium text-center hidden lg:block">
                   Quest posted successfully!
                 </div>
-              )}
-              {submissionError && (
-                <p className="mt-4 text-sm text-red-600 font-medium text-center hidden lg:block" role="alert">
-                  {submissionError}
-                </p>
               )}
             </aside>
           </ScrollReveal>

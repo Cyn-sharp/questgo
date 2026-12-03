@@ -1,17 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { MapPin, Navigation } from "lucide-react";
 import { useRunnerLocation } from "@/hooks/useQuests";
-import { apiRequest } from "@/lib/quests/client";
 import { STALE_LOCATION_MS, TRACKING_STATUSES } from "@/lib/quests/tracking";
 import { distanceFromCampus, isOnCampus, matchBuildings, nearestBuilding, toMapPoint } from "@/lib/campus/map";
 import { Button } from "@/components/ui/Button";
 import { CampusMap } from "./CampusMap";
+import { useLocationShare } from "./LocationShare";
 import type { Quest } from "@/types/quest";
-
-const SEND_EVERY_MS = 10000;
-const SEND_IF_MOVED_M = 15;
 
 function ago(ms: number) {
   const seconds = Math.max(0, Math.round(ms / 1000));
@@ -71,11 +68,6 @@ export function RunnerMap({ quest, uid, now }: { quest: Quest; uid: string; now:
   );
 }
 
-function metersBetween(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
-  const [ax, ay] = toMapPoint(a.lat, a.lng), [bx, by] = toMapPoint(b.lat, b.lng);
-  return Math.hypot(ax - bx, ay - by);
-}
-
 // In development, shows the map coordinates of the live position, which makes
 // it easy to correct building positions in src/lib/campus/map.ts on site.
 function debugPoint(location: { lat: number; lng: number } | null) {
@@ -85,58 +77,20 @@ function debugPoint(location: { lat: number; lng: number } | null) {
 }
 
 function ShareLocation({ questId, sharing }: { questId: string; sharing: boolean }) {
-  const [enabled, setEnabled] = useState(false);
-  const [error, setError] = useState("");
-  const last = useRef<{ at: number; lat: number; lng: number } | null>(null);
-
-  useEffect(() => {
-    if (!enabled) return;
-    const url = `/api/quests/${encodeURIComponent(questId)}/location`;
-    const watch = navigator.geolocation.watchPosition(
-      (position) => {
-        const { latitude: lat, longitude: lng, accuracy } = position.coords;
-        const previous = last.current;
-        // Send at most every 10 s unless the runner has moved noticeably.
-        if (previous && Date.now() - previous.at < SEND_EVERY_MS && metersBetween(previous, { lat, lng }) < SEND_IF_MOVED_M) return;
-        last.current = { at: Date.now(), lat, lng };
-        apiRequest(url, "POST", { lat, lng, accuracy })
-          .then(() => setError(""))
-          .catch((e) => { if (!(e instanceof Error && e.message.includes("5 seconds"))) setError(e instanceof Error ? e.message : "Unable to share location."); });
-      },
-      (failure) => {
-        setError(failure.code === failure.PERMISSION_DENIED
-          ? "Location permission was denied. Allow location for this site in your browser settings."
-          : "Your location is unavailable right now. Move to an open area and try again.");
-        setEnabled(false);
-      },
-      { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 },
-    );
-    return () => {
-      navigator.geolocation.clearWatch(watch);
-      last.current = null;
-      apiRequest(url, "DELETE").catch(() => undefined);
-    };
-  }, [enabled, questId]);
-
-  function start() {
-    if (!("geolocation" in navigator)) return setError("This browser cannot share location.");
-    if (!window.isSecureContext) return setError("Location sharing needs a secure (https) connection.");
-    setError("");
-    setEnabled(true);
-  }
-
+  const share = useLocationShare();
+  const enabled = share.questId === questId;
   return (
     <div className="space-y-2">
       {enabled ? (
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 font-semibold text-green-700"><span className="h-2 w-2 animate-pulse rounded-full bg-green-600" /> Sharing live location</span>
-          <Button size="sm" variant="outline" onClick={() => setEnabled(false)}>Stop sharing</Button>
+          <Button size="sm" variant="outline" onClick={share.stop}>Stop sharing</Button>
         </div>
       ) : (
-        <Button size="sm" onClick={start}><Navigation className="h-4 w-4" /> {sharing ? "Resume sharing on this device" : "Share my live location"}</Button>
+        <Button size="sm" onClick={() => share.start(questId)}><Navigation className="h-4 w-4" /> {sharing ? "Resume sharing on this device" : "Share my live location"}</Button>
       )}
-      <p className="text-xs text-gray-500">Only the requester can see it, and only until the quest ends. Keep this page open while you&apos;re on the way; sharing stops when you leave it.</p>
-      {error && <p role="alert" className="text-red-700">{error}</p>}
+      <p className="text-xs text-gray-500">Only the requester can see it, and only until the quest ends. It keeps updating while you use Messenger or other QuestGo pages, and stops when you press Stop or close QuestGo.</p>
+      {share.error && <p role="alert" className="text-red-700">{share.error}</p>}
     </div>
   );
 }

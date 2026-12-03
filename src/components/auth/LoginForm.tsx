@@ -16,6 +16,7 @@ import {
 } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
 import { EMAIL_PLACEHOLDER, EMAIL_POLICY_MESSAGE, isAllowedEmail } from "@/lib/auth/email-policy";
+import { nextFromLocation } from "@/lib/auth/next-path";
 
 type FieldErrors = {
   email?: string;
@@ -176,7 +177,7 @@ export function LoginForm() {
             // The server says where this account starts: admins go straight to the admin console.
       const sessionInfo = (await sessionResponse.json().catch(() => ({}))) as { home?: unknown };
       setFailedAttempts(0);
-      router.push(sessionInfo.home === "/admin" ? "/admin" : "/dashboard");
+      router.push(sessionInfo.home === "/admin" ? "/admin" : nextFromLocation() ?? "/dashboard");
     } catch (err) {
       const code = err instanceof FirebaseError ? err.code : "";
       console.error("Firebase Login Error:", code, err instanceof Error ? err.message : err);

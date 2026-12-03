@@ -27,6 +27,7 @@ function RequesterQr({ questId, user }: { questId: string; user: User }) {
   const [paymentChecked, setPaymentChecked] = useState(false);
   const [data, setData] = useState<{ qrPayload: string; shortCode: string } | null>(null);
   const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const unlocked = receiptChecked && paymentChecked;
 
   useEffect(() => {
@@ -49,7 +50,7 @@ function RequesterQr({ questId, user }: { questId: string; user: User }) {
       }
     })();
     return () => { active = false; };
-  }, [questId, unlocked, user]);
+  }, [questId, unlocked, user, attempt]);
 
   useEffect(() => {
     if (!unlocked || !data?.qrPayload || !canvasRef.current) return;
@@ -71,7 +72,7 @@ function RequesterQr({ questId, user }: { questId: string; user: User }) {
         I paid the runner reward and any approved reimbursement.
       </label>
 
-      {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
+      {error && <div role="alert" className="flex flex-wrap items-center gap-3 text-sm font-medium text-red-700"><span>{error}</span><button type="button" onClick={() => { setError(""); setAttempt((n) => n + 1); }} className="min-h-11 rounded-lg border border-red-300 px-3 font-semibold">Retry</button></div>}
 
       {unlocked && data && (
         <div className="flex flex-col items-center gap-2 rounded-xl border bg-white p-4 text-center">

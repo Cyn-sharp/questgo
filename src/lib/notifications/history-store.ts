@@ -43,6 +43,8 @@ export function recordAlert(uid: string, record: Omit<AlertRecord, "read">) {
 export function useAlertHistory(uid: string) {
   const alerts = useSyncExternalStore(subscribe, () => load(uid), () => EMPTY);
   const readAll = useCallback(() => save(uid, markAllRead(load(uid))), [uid]);
-  const clear = useCallback(() => save(uid, []), [uid]);
-  return { alerts, readAll, clear };
+  // Returns what was removed so the caller can offer Undo.
+  const clear = useCallback(() => { const previous = load(uid); save(uid, []); return previous; }, [uid]);
+  const restore = useCallback((list: AlertRecord[]) => save(uid, list), [uid]);
+  return { alerts, readAll, clear, restore };
 }

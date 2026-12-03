@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { auth } from "@/lib/auth/firebase";
 import { sendEmailVerification, signOut } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
+import { nextFromLocation } from "@/lib/auth/next-path";
 
 type VerificationPendingProps = {
   email: string;
@@ -24,8 +25,20 @@ export function VerificationPending({ email }: VerificationPendingProps) {
       try {
         await auth.currentUser.reload();
         if (active && auth.currentUser.emailVerified) {
+          active = false; // stop polling while we sign them in
           setIsVerified(true);
-          router.replace("/login?verified=1");
+          // Sign straight in with a fresh token (it now carries email_verified) instead of asking for the password again.
+          try {
+            const response = await fetch("/api/auth/session", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ idToken: await auth.currentUser.getIdToken(true) }),
+            });
+            if (!response.ok) throw new Error("session");
+            router.replace(nextFromLocation() ?? "/dashboard");
+          } catch {
+            router.replace("/login?verified=1");
+          }
         }
       } catch {
         if (active) setMessage("We could not check your verification status. Please try again.");

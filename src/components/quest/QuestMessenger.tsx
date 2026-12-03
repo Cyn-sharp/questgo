@@ -190,6 +190,7 @@ function ActiveMessenger({
   const anchor = useRef<{ height: number; top: number }>(null);
   const activeKey = useRef(key);
   const [draft, setDraft] = useState("");
+  const messageInput = useRef<HTMLInputElement>(null);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
   const scroller = useRef<HTMLDivElement>(null);
@@ -244,13 +245,17 @@ function ActiveMessenger({
     if (sending || !draft.trim()) return;
     setSending(true); setSendError("");
     nearBottom.current = true;
+    // Clear right away and keep the field focused so the phone keyboard stays open.
+    const text = draft.trim();
+    setDraft("");
     try {
-      await questRequest(`/${encodeURIComponent(id)}/messages`, { text: draft.trim() });
-      setDraft("");
+      await questRequest(`/${encodeURIComponent(id)}/messages`, { text });
     } catch (err) {
+      setDraft((current) => current || text);
       setSendError(err instanceof Error ? err.message : "Unable to send message.");
     } finally {
       setSending(false);
+      messageInput.current?.focus();
     }
   }
 
@@ -415,10 +420,10 @@ function ActiveMessenger({
                   <label className="sr-only" htmlFor="message">Message</label>
                   <input
                     id="message"
+                    ref={messageInput}
                     value={draft}
                     onChange={(event) => setDraft(event.target.value)}
                     maxLength={2000}
-                    disabled={sending}
                     placeholder="Write a message…"
                     className="min-w-0 flex-1 rounded-xl border border-field/50 bg-cream/50 px-4 py-2.5 text-sm text-dark outline-none transition focus:border-gold focus:bg-white focus:ring-2 focus:ring-gold/20"
                     required

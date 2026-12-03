@@ -42,6 +42,18 @@ function IdCardIcon() {
   );
 }
 
+type FieldKey = "fullName" | "course" | "email" | "password" | "confirmPassword" | "idPhoto" | "terms";
+const FIELD_ORDER: FieldKey[] = ["fullName", "course", "email", "password", "confirmPassword", "idPhoto", "terms"];
+const FIELD_IDS: Record<FieldKey, string> = {
+  fullName: "full-name", course: "course", email: "cit-u-email", password: "register-password",
+  confirmPassword: "confirm-password", idPhoto: "student-id-button", terms: "agree-terms",
+};
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return <span id={id} className="font-inter text-xs font-medium text-maroon">{message}</span>;
+}
+
 export function RegisterForm() {
   const router = useRouter();
   const [formValues, setFormValues] = useState(initialFormValues);
@@ -49,6 +61,7 @@ export function RegisterForm() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [hasAgreedToTerms, setHasAgreedToTerms] = useState(false);
   const [formMessage, setFormMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [idPhoto, setIdPhoto] = useState<File | null>(null);
   const [idUploadFailed, setIdUploadFailed] = useState(false);
@@ -56,9 +69,13 @@ export function RegisterForm() {
   // Set once the account exists, so a failed ID upload can be retried without signing up again.
   const createdUserRef = useRef<User | null>(null);
 
+  const invalidProps = (key: FieldKey) =>
+    fieldErrors[key] ? { "aria-invalid": true, "aria-describedby": `${key}-error` } : {};
+
   const updateField = (field: keyof FormValues, value: string) => {
     setFormValues((current) => ({ ...current, [field]: value }));
     setFormMessage("");
+    setFieldErrors((current) => ({ ...current, [field]: undefined }));
   };
 
   const handleIdSelection = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -73,6 +90,7 @@ export function RegisterForm() {
     }
 
     setIdPhoto(file);
+    setFieldErrors((current) => ({ ...current, idPhoto: undefined }));
     setFormMessage("");
   };
 
@@ -109,35 +127,26 @@ export function RegisterForm() {
       return;
     }
 
-    if (!formValues.fullName.trim() || !formValues.email.trim()) {
-      setFormMessage("Please complete your name and CIT-U email.");
-      return;
-    }
-    if (!isCourse(formValues.course)) {
-      setFormMessage("Please choose your course.");
-      return;
-    }
+    // Check every field at once so the student fixes everything in one pass.
     const normalizedEmail = formValues.email.trim().toLowerCase();
-    if (!isAllowedEmail(normalizedEmail)) {
-      setFormMessage(EMAIL_POLICY_MESSAGE);
+    const problems: Partial<Record<FieldKey, string>> = {};
+    if (!formValues.fullName.trim()) problems.fullName = "Enter your full name.";
+    if (!isCourse(formValues.course)) problems.course = "Choose your course.";
+    if (!normalizedEmail) problems.email = "Enter your CIT-U email.";
+    else if (!isAllowedEmail(normalizedEmail)) problems.email = EMAIL_POLICY_MESSAGE;
+    if (formValues.password.length < 8) problems.password = "Use at least 8 characters.";
+    if (formValues.password !== formValues.confirmPassword) problems.confirmPassword = "Your passwords do not match.";
+    if (!idPhoto) problems.idPhoto = ID_REQUIRED_MESSAGE;
+    if (!hasAgreedToTerms) problems.terms = "Agree to the Terms & Conditions and Privacy Policy.";
+    const firstProblem = FIELD_ORDER.find((key) => problems[key]);
+    if (firstProblem) {
+      setFieldErrors(problems);
+      const count = Object.keys(problems).length;
+      setFormMessage(count === 1 ? problems[firstProblem]! : `Please fix the ${count} highlighted fields.`);
+      document.getElementById(FIELD_IDS[firstProblem])?.focus();
       return;
     }
-    if (formValues.password.length < 8) {
-      setFormMessage("Your password must contain at least 8 characters.");
-      return;
-    }
-    if (formValues.password !== formValues.confirmPassword) {
-      setFormMessage("Your passwords do not match.");
-      return;
-    }
-    if (!idPhoto) {
-      setFormMessage(ID_REQUIRED_MESSAGE);
-      return;
-    }
-    if (!hasAgreedToTerms) {
-      setFormMessage("Please agree to the Terms & Conditions and Privacy Policy.");
-      return;
-    }
+    if (!idPhoto) return;
 
     try {
       setIsSubmitting(true);
@@ -242,9 +251,11 @@ export function RegisterForm() {
                 placeholder="Dave Alinson"
                 value={formValues.fullName}
                 onChange={(event) => updateField("fullName", event.target.value)}
+                {...invalidProps("fullName")}
                 className="h-11 rounded-xl border border-[#e8e7e3] bg-cream px-3.5 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-[#7a1f3233]"
                 required
               />
+              <FieldError id="fullName-error" message={fieldErrors.fullName} />
             </label>
 
             <label className="flex flex-col gap-1.5 font-inter text-sm font-semibold text-dark">
@@ -255,6 +266,7 @@ export function RegisterForm() {
                   name="course"
                   value={formValues.course}
                   onChange={(event) => updateField("course", event.target.value)}
+                  {...invalidProps("course")}
                   className={`h-11 w-full appearance-none rounded-xl border border-[#e8e7e3] bg-cream pl-3.5 pr-10 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-[#7a1f3233] ${formValues.course ? "text-dark" : "text-gray-500"}`}
                   required
                 >
@@ -269,6 +281,7 @@ export function RegisterForm() {
                 </select>
                 <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
               </span>
+              <FieldError id="course-error" message={fieldErrors.course} />
             </label>
 
             <label className="flex flex-col gap-1.5 font-inter text-sm font-semibold text-dark">
@@ -282,9 +295,11 @@ export function RegisterForm() {
                 placeholder={EMAIL_PLACEHOLDER}
                 value={formValues.email}
                 onChange={(event) => updateField("email", event.target.value)}
+                {...invalidProps("email")}
                 className="h-11 rounded-xl border border-[#e8e7e3] bg-cream px-3.5 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-[#7a1f3233]"
                 required
               />
+              <FieldError id="email-error" message={fieldErrors.email} />
             </label>
 
             <PasswordField
@@ -293,6 +308,7 @@ export function RegisterForm() {
               value={formValues.password}
               visible={showPassword}
               onChange={(value) => updateField("password", value)}
+              error={fieldErrors.password}
               onToggle={() => setShowPassword((value) => !value)}
             />
             <PasswordField
@@ -301,6 +317,7 @@ export function RegisterForm() {
               value={formValues.confirmPassword}
               visible={showConfirmPassword}
               onChange={(value) => updateField("confirmPassword", value)}
+              error={fieldErrors.confirmPassword}
               onToggle={() => setShowConfirmPassword((value) => !value)}
             />
 
@@ -322,7 +339,8 @@ export function RegisterForm() {
                 onClick={() => idInputRef.current?.click()}
                 className={`flex min-h-[52px] items-center gap-3 rounded-xl border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-[#fdf9eb] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon ${idPhoto ? "border-maroon bg-[#fdf9eb]" : "border-[#d9b8bf] bg-cream"}`}
                 aria-label="Upload a photo of your CIT-U ID (required)"
-                aria-describedby="student-id-help"
+                aria-describedby={fieldErrors.idPhoto ? "student-id-help idPhoto-error" : "student-id-help"}
+                id="student-id-button"
               >
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
                   <span className="h-5 w-5">
@@ -341,23 +359,29 @@ export function RegisterForm() {
               <p id="student-id-help" className="font-inter text-xs leading-4 text-muted">
                 An admin checks your ID to confirm you&apos;re a CIT-U student. Only QuestGo admins can see it.
               </p>
+              <FieldError id="idPhoto-error" message={fieldErrors.idPhoto} />
             </div>
           </div>
 
-          <label className="flex items-start gap-2 font-inter text-[13px] text-muted cursor-pointer">
+          <label className={`flex min-h-11 items-start gap-2 font-inter text-[13px] cursor-pointer ${fieldErrors.terms ? "text-maroon" : "text-muted"}`}>
             <input
               type="checkbox"
               checked={hasAgreedToTerms}
               onChange={(event) => {
                 setHasAgreedToTerms(event.target.checked);
                 setFormMessage("");
+                setFieldErrors((current) => ({ ...current, terms: undefined }));
               }}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-maroon cursor-pointer"
+              id="agree-terms"
+              aria-invalid={Boolean(fieldErrors.terms) || undefined}
+              className="mt-0.5 h-5 w-5 shrink-0 accent-maroon cursor-pointer"
             />
             <span>
               I agree to the{" "}
               <a
                 href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-semibold text-maroon underline-offset-2 hover:underline"
               >
                 Terms &amp; Conditions
@@ -365,6 +389,8 @@ export function RegisterForm() {
               and{" "}
               <a
                 href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-semibold text-maroon underline-offset-2 hover:underline"
               >
                 Privacy Policy
@@ -412,7 +438,7 @@ type PasswordFieldProps = {
   onToggle: () => void;
 };
 
-function PasswordField({ id, label, value, visible, onChange, onToggle }: PasswordFieldProps) {
+function PasswordField({ id, label, value, visible, onChange, onToggle, error }: PasswordFieldProps & { error?: string }) {
   return (
     <label className="flex flex-col gap-1.5 font-inter text-sm font-semibold text-dark">
       {label}
@@ -428,11 +454,13 @@ function PasswordField({ id, label, value, visible, onChange, onToggle }: Passwo
           className="h-full min-w-0 flex-1 bg-transparent font-normal outline-none"
           required
           minLength={8}
+          aria-invalid={Boolean(error) || undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
         />
         <button
           type="button"
           onClick={onToggle}
-          className="ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#e8e7e3] bg-white text-muted transition-all hover:text-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#7a1f3233]"
+          className="ml-1 -mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#e8e7e3] bg-white text-muted transition-all hover:text-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#7a1f3233]"
           aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
           aria-pressed={visible}
         >
@@ -441,6 +469,7 @@ function PasswordField({ id, label, value, visible, onChange, onToggle }: Passwo
           </span>
         </button>
       </span>
+      <FieldError id={`${id}-error`} message={error} />
     </label>
   );
 }

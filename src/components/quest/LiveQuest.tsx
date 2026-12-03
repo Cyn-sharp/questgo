@@ -18,18 +18,23 @@ import { RunnerMap } from "./RunnerMap";
 import { HandoverQr } from "./HandoverQr";
 import { QuestDetailSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
+import { useIdStatus } from "@/hooks/useIdStatus";
+import { ErrorCard } from "@/components/ui/ErrorCard";
+import { idLockedMessage } from "@/lib/auth/id-check";
 
 export function LiveQuest({ id, participantsOnly = false }: { id: string; participantsOnly?: boolean }) {
   const { user, quest, loading: dataLoading, error } = useQuest(id);
   const loading = useMinimumLoading(dataLoading) && !error;
   const now = useQuestClock();
   const router = useRouter();
+  const idStatus = useIdStatus();
   const [pending, setPending] = useState(false);
   const [actionError, setActionError] = useState("");
   const prevStatusRef = useRef<string | undefined>(undefined);
 
   const questId = quest?.id;
   const questRequesterId = quest?.requesterId;
+  const questRunnerId = quest?.questRunnerId;
   const questStatus = quest?.status;
   const userId = user?.uid;
 
@@ -38,16 +43,17 @@ export function LiveQuest({ id, participantsOnly = false }: { id: string; partic
     const prev = prevStatusRef.current;
     prevStatusRef.current = questStatus;
 
-    if (userId && questRequesterId === userId && prev && prev !== "completed" && questStatus === "completed") {
+    // Both sides are asked to rate right after the handover completes.
+    if (userId && (questRequesterId === userId || questRunnerId === userId) && prev && prev !== "completed" && questStatus === "completed") {
       router.replace(`/requests/rate?id=${encodeURIComponent(questId)}`);
     }
-  }, [questId, questRequesterId, questStatus, router, userId]);
+  }, [questId, questRequesterId, questRunnerId, questStatus, router, userId]);
 
   if (loading) return <QuestDetailSkeleton />;
-  if (error || !quest || !user) return <div className="page-container py-10 text-white"><p role="alert">{error || "Quest not found or you are signed out."}</p><Link href="/requests">Back to My Quests</Link></div>;
+  if (error || !quest || !user) return <ErrorCard message={error || "Quest not found or you are signed out."} backHref="/requests" backLabel="Back to My Quests" />;
   const requester = user.uid === quest.requesterId;
   const runner = user.uid === quest.questRunnerId;
-  if (participantsOnly && !requester && !runner) return <p role="alert" className="page-container py-10 text-white">Only this quest’s participants can open its active workspace.</p>;
+  if (participantsOnly && !requester && !runner) return <ErrorCard message="Only this quest’s participants can open its active workspace." backHref="/quests" backLabel="Find Quests" />;
   const remaining = Math.max(0, (getQuestExpirationMillis(quest) ?? 0) - now);
   const expired = quest.status === "available" && remaining === 0;
   const status = expired ? "expired" : quest.status;
@@ -68,15 +74,17 @@ export function LiveQuest({ id, participantsOnly = false }: { id: string; partic
     } catch (error) { setActionError(error instanceof Error ? error.message : "Unable to update quest."); }
     finally { setPending(false); }
   }
+  // Say up front when the ID check blocks accepting, instead of after a failed tap.
+  const acceptLocked = !requester && status === "available" && idStatus.status !== "loading" && !idStatus.approved;
   // The one action that moves this quest forward. On phones it sits in a bar above the tab bar.
   const primary =
-    !requester && status === "available" ? { action: "accept", label: "Accept Quest" }
+    !requester && status === "available" && !acceptLocked ? { action: "accept", label: "Accept Quest" }
     : !quest.cancellationRequestedBy && !quest.issueRequestedBy && runner && status === "accepted" ? { action: "start", label: "Start Quest" }
     : !quest.cancellationRequestedBy && runner && status === "in_progress" && !quest.completionRequestedAt && (quest.workflowVersion !== 2 || Boolean(quest.committedAt)) ? { action: "request-completion", label: "Mark Work Ready" }
     : null;
   return <div className={`page-container py-8 max-w-4xl ${primary ? "pb-28 md:pb-8" : ""}`}>
     {primary && <div className="fixed inset-x-0 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-40 px-4 md:hidden"><Button className="min-h-12 w-full shadow-xl" disabled={pending} onClick={() => act(primary.action)}>{primary.label}</Button></div>}
-    <Link href="/requests" className="text-white underline">Back to My Quests</Link>
+    <Link href="/requests" onClick={(event) => { if (window.history.length > 1) { event.preventDefault(); router.back(); } }} className="inline-flex min-h-11 items-center text-white underline">Back</Link>
     <Card className="mt-5 p-6 sm:p-8 space-y-5">
       <div className="flex flex-wrap justify-between gap-3"><span className="badge-gold">{quest.category}</span><span className="font-semibold capitalize">{status.replaceAll("_", " ")}</span></div>
       <h1 className="text-3xl font-bold text-maroon">{quest.title}</h1>
@@ -117,6 +125,7 @@ export function LiveQuest({ id, participantsOnly = false }: { id: string; partic
           disabled={pending}
         />
       )}
+      {acceptLocked && idStatus.status !== "loading" && <p role="status" className="rounded-xl bg-amber-50 p-4 text-sm">{idLockedMessage(idStatus.status, "accept")} <Link className="font-semibold text-maroon underline" href="/profile/verification">Open Verification</Link></p>}
       {actionError && <p role="alert" className="text-red-700">{actionError}</p>}
       <div className="flex flex-wrap gap-3">
         {primary && <span className="hidden md:contents"><Button disabled={pending} onClick={() => act(primary.action)}>{primary.label}</Button></span>}

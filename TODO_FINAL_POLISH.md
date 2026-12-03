@@ -169,58 +169,60 @@
 
 ## Phase 3 — Customer Convenience & Workflow Streamlining
 
-- [ ] **[High] Post-quest form is lost on refresh/navigation**
+- [x] **[High] Post-quest form is lost on refresh/navigation**
   - **Target:** `src/app/(dashboard)/post-quest/page.tsx` (`form`, `requirementsByCategory` state ~L174-181; submit ~L259)
   - **Fix:** Debounced (500 ms) save to `localStorage["questgo:draft:" + uid]`; restore in the lazy `useState` initializer; clear on successful post; "Draft restored · Discard" banner; "Re-attach your file" hint. Remember last pickup/meet-up as defaults instead of `PICKUP_LOCATIONS[0]`.
   - **Why:** A 7-section form wiped by one mis-tap on the bottom nav is the biggest frustration in the app.
   - **Done when:** Fill 4 sections → reload → all fields (except file) return; draft cleared after posting.
 
-- [ ] **[High] Re-login required right after email verification**
+- [x] **[High] Re-login required right after email verification**
   - **Target:** `src/components/auth/VerificationPending.tsx` (~L28 `router.replace("/login?verified=1")`, ~L65 sign-out)
   - **Fix:** When `emailVerified` flips true, POST the ID token to `/api/auth/session` (same as `LoginForm`) and `router.replace("/dashboard")`; fall back to `/login` only on failure.
   - **Done when:** Register → click email link → land on dashboard without retyping a password.
 
-- [ ] **[High] Chat keyboard closes after every message**
+- [x] **[High] Chat keyboard closes after every message**
   - **Target:** `src/components/quest/QuestMessenger.tsx` (~L421 `disabled={sending}` on the input)
   - **Fix:** Keep the input enabled (the `send()` guard already prevents duplicates); clear the draft optimistically and `inputRef.current?.focus()` in `finally`. Consider a textarea with Enter-to-send / Shift+Enter newline.
   - **Done when:** Three messages can be sent in a row on mobile without the keyboard dropping.
 
-- [ ] **[High] Terms/Privacy links wipe the registration form (incl. ID photo)**
+- [x] **[High] Terms/Privacy links wipe the registration form (incl. ID photo)**
   - **Target:** `src/components/auth/RegisterForm.tsx` (~L360, L367 `href="/terms"`, `href="/privacy"`)
   - **Fix:** `target="_blank" rel="noopener noreferrer"`, or open in a dialog.
   - **Done when:** Tap Terms → return → all fields and the selected photo are intact.
 
-- [ ] **[High] Runner confirms payment two or three times**
+- [x] **[High] Runner confirms payment two or three times**
   - **Target:** `src/components/quest/QuestRecovery.tsx` (~L23 `window.confirm`, ~L37 acknowledge button), `src/components/quest/HandoverQr.tsx` (~L177-180 checkbox)
   - **Fix:** Hide the acknowledge button whenever `HandoverQr` is shown (`completionRequestedAt && in_progress`); the scanner checkbox is the single confirmation the server needs.
   - **Done when:** From "work ready" to completion the runner confirms payment exactly once.
 
-- [ ] **[Medium] Login forgets where the user was going**
+- [x] **[Medium] Login forgets where the user was going**
   - **Target:** `src/app/(dashboard)/layout.tsx` (~L9 `redirect("/login")`), `LoginForm.tsx` (~L179 `router.push("/dashboard")`)
   - **Fix:** `redirect("/login?next=" + encodeURIComponent(path))`; honour `next` (same-origin paths only) after login and verification.
   - **Done when:** Logged out → open a quest link → log in → land on that quest.
 
-- [ ] **[Medium] Unapproved runners discover the ID block only after tapping Accept**
+- [x] **[Medium] Unapproved runners discover the ID block only after tapping Accept**
   - **Target:** `LiveQuest.tsx` (~L106); reuse `src/hooks/useIdStatus.ts`
   - **Fix:** If not approved, render a disabled Accept with "ID pending — we'll notify you" and a link to `/profile/verification`.
   - **Done when:** A pending user never hits a server rejection by tapping Accept.
+  - **Status:** Done. Note: the hint reads the student's ID status only, so an admin account without an approved ID also sees it (admins accept quests rarely; the server still lets them).
 
-- [ ] **[Medium] Dead-end error screens**
+- [x] **[Medium] Dead-end error screens**
   - **Target:** `LiveQuest.tsx` (~L46, L48), `post-quest/page.tsx` (~L279)
   - **Fix:** Shared `ErrorCard` molecule with Retry (`router.refresh()`) + Back link (≥ 44 px).
   - **Done when:** Every error state offers at least one recovery action.
 
-- [ ] **[Medium] Register form reveals errors one at a time**
+- [x] **[Medium] Register form reveals errors one at a time**
   - **Target:** `RegisterForm.tsx` (~L112-140 sequential early returns → single `formMessage`)
   - **Fix:** Validate all fields at once; inline error under each field with `aria-invalid` + `aria-describedby`; focus the first invalid (same as post-quest).
   - **Done when:** Submitting an empty form flags every invalid field at once.
 
-- [ ] **[Medium] Location sharing stops when the runner opens chat**
+- [x] **[Medium] Location sharing stops when the runner opens chat**
   - **Target:** `src/components/quest/RunnerMap.tsx` (~L115, L138), `LiveQuest.tsx` (~L110 link to Messenger)
   - **Fix:** Embed a compact messenger drawer in the quest page, or lift the geolocation watch into a provider that survives route changes.
   - **Done when:** Location keeps updating while the runner chats.
+  - **Status:** Done with a provider in the dashboard layout; a green "Sharing location · Stop" pill shows on other pages. Stops on Stop, leaving the signed-in area, or when the server answers 403/404 (quest ended).
 
-- [ ] **[Low] Small friction fixes**
+- [x] **[Low] Small friction fixes**
   - Post-quest shows the same error up to 3× (`page.tsx` ~L364, L635, L701) → keep only the summary at L364.
   - Category hidden until the title is "meaningful" (`page.tsx` ~L402) → show it from the start.
   - Back link always says "Back to My Quests" (`LiveQuest.tsx` ~L65) → `router.back()` when history exists.

@@ -21,7 +21,13 @@ export function NotificationBell() {
 }
 
 function BellMenu({ uid }: { uid: string }) {
-  const { alerts, readAll, clear } = useAlertHistory(uid);
+  const { alerts, readAll, clear, restore } = useAlertHistory(uid);
+  const [cleared, setCleared] = useState<ReturnType<typeof clear> | null>(null);
+  useEffect(() => {
+    if (!cleared) return;
+    const timer = window.setTimeout(() => setCleared(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [cleared]);
   const [open, setOpen] = useState(false);
   // Opening the bell clears its count, but what was new stays highlighted until it closes.
   const [highlight, setHighlight] = useState<ReadonlySet<string>>(new Set());
@@ -87,8 +93,13 @@ function BellMenu({ uid }: { uid: string }) {
                 <h2 className="font-display text-[15px] font-bold tracking-wide">Notifications</h2>
                 <p className="text-[11px] text-white/50">Quest updates from the last 3 days</p>
               </div>
+              {cleared && !alerts.length && (
+                <button type="button" onClick={() => { restore(cleared); setCleared(null); }} className="min-h-11 rounded-lg px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-gold/90 transition hover:bg-white/[0.06] hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                  Undo clear
+                </button>
+              )}
               {alerts.length > 0 && (
-                <button type="button" onClick={clear} className="min-h-11 rounded-lg px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-gold/90 transition hover:bg-white/[0.06] hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                <button type="button" onClick={() => setCleared(clear())} className="min-h-11 rounded-lg px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-gold/90 transition hover:bg-white/[0.06] hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                   Clear all
                 </button>
               )}
