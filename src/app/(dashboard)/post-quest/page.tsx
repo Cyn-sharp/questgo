@@ -281,7 +281,7 @@ export default function PostQuestPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-transparent flex items-center justify-center p-6">
+      <div className="min-h-dvh bg-transparent flex items-center justify-center p-6">
         <div className="rounded-2xl bg-white border border-white/40 p-8 max-w-md text-center shadow-[0_24px_70px_rgba(0,0,0,0.35)]">
           <AlertCircle className="w-12 h-12 text-maroon mx-auto mb-4" />
           <h2 className="text-xl font-bold text-dark mb-2">Access Restricted</h2>
@@ -325,7 +325,7 @@ export default function PostQuestPage() {
 
   return (
     <div className="bg-transparent min-h-full">
-      <dialog ref={dialog} onCancel={(event) => { if (submitting) event.preventDefault(); else setReview(false); }} aria-labelledby="review-title" className="m-auto w-[calc(100%-2rem)] max-w-xl max-h-[88vh] overflow-y-auto overscroll-contain rounded-2xl bg-white p-0 text-dark shadow-[0_24px_80px_rgba(0,0,0,0.4)] backdrop:bg-black/60">
+      <dialog ref={dialog} onCancel={(event) => { if (submitting) event.preventDefault(); else setReview(false); }} aria-labelledby="review-title" className="m-auto w-[calc(100%-2rem)] max-w-xl max-h-[88dvh] overflow-y-auto overscroll-contain rounded-2xl bg-white p-0 text-dark shadow-[0_24px_80px_rgba(0,0,0,0.4)] backdrop:bg-black/60">
         <ReviewQuestDialogBody
           title={form.title}
           category={form.category}

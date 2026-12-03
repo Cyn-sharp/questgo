@@ -214,7 +214,7 @@ function QuestCard({ quest }: { quest: Quest }) {
           <Link
             href={`/quests/viewquest?id=${encodeURIComponent(quest.id)}`}
             className="
-              bg-maroon text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg
+              inline-flex min-h-11 items-center bg-maroon text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 rounded-lg
               transition-all duration-300 active:scale-95
               group-hover:bg-white group-hover:text-maroon
             "
@@ -289,7 +289,7 @@ export function QuestsMarketplace() {
               />
             </div>
 
-            <label className="mb-4 flex items-center gap-2 text-sm"><input type="checkbox" checked={zeroUpfront} onChange={(event) => setZeroUpfront(event.target.checked)} />₱0 upfront — no abono needed</label>
+            <label className="mb-4 flex min-h-11 cursor-pointer items-center gap-3 text-sm"><input type="checkbox" className="h-5 w-5 shrink-0 accent-maroon" checked={zeroUpfront} onChange={(event) => setZeroUpfront(event.target.checked)} />₱0 upfront — no abono needed</label>
             {/* Category Pills */}
             <div className="flex flex-wrap items-center gap-2">
               {CATEGORIES.map((cat) => {
@@ -300,7 +300,7 @@ export function QuestsMarketplace() {
                     type="button"
                     onClick={() => setActiveCategory(cat)}
                     className={`
-                      px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 active:scale-95
+                      px-4 min-h-11 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 active:scale-95
                       ${
                         isActive
                           ? "bg-maroon text-white shadow-[0_8px_18px_rgba(122,31,50,0.25)]"

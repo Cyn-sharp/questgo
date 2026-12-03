@@ -9,7 +9,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
 
   return (
-    <main className="flex min-h-screen flex-col bg-transparent">
+    <main className="flex min-h-dvh flex-col bg-transparent">
       <div className="flex items-start justify-center p-3 pb-6 sm:p-6 sm:pb-10 lg:flex-1 lg:items-center lg:overflow-visible lg:p-8">
         <div className="w-full max-w-[1180px]">
           <Link

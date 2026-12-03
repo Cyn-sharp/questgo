@@ -236,7 +236,7 @@ export const Navbar = (): ReactElement => {
           <Link
             href="/profile"
             aria-label={`Your profile, ${headerName}`}
-            className="flex items-center gap-2.5 rounded-full p-1 ring-1 ring-white/10 transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:pr-3.5"
+            className="flex min-h-11 min-w-11 items-center gap-2.5 rounded-full p-1.5 ring-1 ring-white/10 transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:pr-3.5"
           >
             <Avatar name={headerName} src={currentProfile?.profilePhotoUrl || firebaseUser?.photoURL} size={30} />
             <span className="hidden max-w-[9rem] truncate text-[14px] font-medium text-white lg:block">{firstName}</span>

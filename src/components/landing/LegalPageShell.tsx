@@ -14,7 +14,7 @@ export function LegalPageShell({
   updatedAt = "March 14, 2026",
 }: Props) {
   return (
-    <section className="bg-cream min-h-screen">
+    <section className="bg-cream min-h-dvh">
       <div className="mx-auto max-w-3xl px-6 md:px-16 py-14 md:py-20">
         <div className="mb-8">
           <Link

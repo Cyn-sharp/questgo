@@ -62,12 +62,12 @@ function RequesterQr({ questId, user }: { questId: string; user: User }) {
       <p className="text-sm text-gray-700">
         Inspect your item or service and pay the runner first. Then check both boxes below to show your unique QR code for the runner to scan.
       </p>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={receiptChecked} onChange={(e) => setReceiptChecked(e.target.checked)} />
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+        <input type="checkbox" className="h-5 w-5 shrink-0 accent-maroon" checked={receiptChecked} onChange={(e) => setReceiptChecked(e.target.checked)} />
         I received and checked the item or service.
       </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={paymentChecked} onChange={(e) => setPaymentChecked(e.target.checked)} />
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+        <input type="checkbox" className="h-5 w-5 shrink-0 accent-maroon" checked={paymentChecked} onChange={(e) => setPaymentChecked(e.target.checked)} />
         I paid the runner reward and any approved reimbursement.
       </label>
 
@@ -174,8 +174,8 @@ function RunnerScanner({ questId, disabled }: { questId: string; disabled: boole
       <p className="text-sm text-gray-700">
         Once you hand over the item and receive payment, scan the requester&apos;s QR code to mark the quest complete.
       </p>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={paymentConfirmed} onChange={(e) => setPaymentConfirmed(e.target.checked)} />
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+        <input type="checkbox" className="h-5 w-5 shrink-0 accent-maroon" checked={paymentConfirmed} onChange={(e) => setPaymentConfirmed(e.target.checked)} />
         I received the agreed reward and any approved reimbursement.
       </label>
 

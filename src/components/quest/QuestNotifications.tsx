@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { MessageCircle, ArrowRight, X } from "lucide-react";
 import { collection, doc, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where, type Timestamp } from "firebase/firestore";
 import { db } from "@/lib/auth/firebase";
@@ -66,6 +66,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
   const [inbox, setInbox] = useState<Inbox[]>([]);
   const [legacySeen] = useState(() => legacyReadMarkers(uid));
   const [panel, setPanel] = useState(false);
+  const pathname = usePathname() ?? "";
   const [notices, setNotices] = useState<Notice[]>([]);
   const [error, setError] = useState("");
   const [inboxLoaded, setInboxLoaded] = useState(false);
@@ -214,7 +215,8 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
       }}
     >
       {children}
-      <div className="fixed right-4 bottom-28 md:bottom-6 z-[60]">
+      {/* Hidden on Messenger (it would cover Send). On phones it only shows when there is something new, so it does not crowd the page. */}
+      {!pathname.startsWith("/messenger") && <div className={`fixed right-4 bottom-[calc(7rem+env(safe-area-inset-bottom))] md:bottom-6 z-[60] ${unread.size || panel ? "" : "hidden md:block"}`}>
         {panel && (
           <section aria-label="Messages" className="mb-3 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white p-4 text-dark shadow-2xl">
             <div className="flex items-center justify-between border-b border-border pb-3">
@@ -226,7 +228,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
                   </span>
                 )}
               </div>
-              <button type="button" aria-label="Close messages" onClick={() => setPanel(false)} className="rounded-lg p-1.5 text-muted hover:bg-stone-100 hover:text-dark">
+              <button type="button" aria-label="Close messages" onClick={() => setPanel(false)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:bg-stone-100 hover:text-dark">
                 <X size={18} />
               </button>
             </div>
@@ -301,12 +303,12 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
           <span>Messages</span>
           {unread.size > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-white bg-red-500" />}
         </button>
-      </div>
+      </div>}
       <div className="fixed top-4 left-4 right-4 z-[70] mx-auto max-w-md" role="status" aria-live="polite" aria-atomic="true">
         {notice && (
           <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-white p-4 text-dark shadow-xl">
             <Link className="flex-1 text-sm font-semibold" href={notice.href}>{notice.text}</Link>
-            <button type="button" aria-label="Dismiss notification" onClick={() => setNotices((items) => items.filter((item) => item.id !== notice.id))}>
+            <button type="button" aria-label="Dismiss notification" className="-m-2 inline-flex min-h-11 min-w-11 items-center justify-center" onClick={() => setNotices((items) => items.filter((item) => item.id !== notice.id))}>
               <X size={18} />
             </button>
           </div>

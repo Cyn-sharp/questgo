@@ -139,7 +139,7 @@ export function QuestMessenger({ id }: { id: string }) {
   if (!id) {
     return (
       <div className="page-container max-w-5xl py-6">
-        <div className="grid min-h-[70vh] overflow-hidden rounded-2xl border border-border bg-white shadow-xl lg:grid-cols-[320px_1fr]">
+        <div className="grid min-h-[70dvh] overflow-hidden rounded-2xl border border-border bg-white shadow-xl lg:grid-cols-[320px_1fr]">
           <ConversationSidebar
             selectedId=""
             uid={authUser?.uid ?? ""}
@@ -292,13 +292,13 @@ function ActiveMessenger({
           />
         </div>
 
-        <section className="flex h-[calc(100dvh-11rem)] min-h-[420px] flex-col md:h-[72vh]">
+        <section className="flex h-[calc(100dvh-13rem-env(safe-area-inset-bottom))] min-h-[380px] flex-col md:h-[72dvh]">
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-white px-4 py-3.5 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
               <Link
                 href="/messenger"
                 aria-label="All conversations"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border text-dark hover:bg-stone-100 lg:hidden"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border text-dark hover:bg-stone-100 lg:hidden"
               >
                 <ArrowLeft size={18} />
               </Link>
@@ -315,7 +315,7 @@ function ActiveMessenger({
               <StatusBadge status={quest.status} />
               <Link
                 href={`/quests/active?id=${encodeURIComponent(id)}`}
-                className="inline-flex items-center gap-1 rounded-xl border border-border px-3 py-1.5 text-xs font-semibold text-maroon hover:bg-cream"
+                className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-border px-3 text-xs font-semibold text-maroon hover:bg-cream"
               >
                 Open Quest <ExternalLink size={13} aria-hidden="true" />
               </Link>

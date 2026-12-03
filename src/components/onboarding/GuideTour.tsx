@@ -157,7 +157,7 @@ export function GuideTour() {
           style={dock.style}
           aria-label={`Replay the QuestGo tour with ${GUIDE_NAME}`}
           title="Need help? Replay the tour. Drag me to move."
-          className={`fixed z-[55] h-14 w-14 overflow-hidden rounded-full border-[3px] border-gold bg-cream shadow-lg ${dock.placed ? "" : "bottom-28 left-4 md:bottom-6"} ${dock.dragging ? "shadow-2xl" : ""}`}
+          className={`fixed z-[55] h-11 w-11 overflow-hidden rounded-full border-2 border-gold bg-cream shadow-lg md:h-14 md:w-14 md:border-[3px] ${dock.placed ? "" : "bottom-[calc(7rem+env(safe-area-inset-bottom))] left-4 md:bottom-6"} ${dock.dragging ? "shadow-2xl" : ""}`}
         >
           <Image src={GUIDE_FACE} alt="" width={56} height={56} draggable={false} className="pointer-events-none h-full w-full object-cover" />
         </button>
@@ -246,7 +246,7 @@ export function GuideTour() {
               ))}
             </div>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={finish} className="px-1 py-1.5 text-sm font-semibold text-muted underline">
+              <button type="button" onClick={finish} className="min-h-11 px-2 text-sm font-semibold text-muted underline">
                 Skip
               </button>
               <span className="flex-1" />
@@ -254,7 +254,7 @@ export function GuideTour() {
                 type="button"
                 onClick={() => setStep((value) => clampStep(value - 1))}
                 disabled={step === 0}
-                className="rounded-lg border-2 border-maroon px-3 py-1.5 text-sm font-semibold text-maroon disabled:opacity-40"
+                className="min-h-11 rounded-lg border-2 border-maroon px-4 text-sm font-semibold text-maroon disabled:opacity-40"
               >
                 Back
               </button>
@@ -262,7 +262,7 @@ export function GuideTour() {
                 ref={nextRef}
                 type="button"
                 onClick={() => (isLast ? finish() : setStep((value) => clampStep(value + 1)))}
-                className="rounded-lg border-2 border-maroon bg-maroon px-3 py-1.5 text-sm font-semibold text-white hover:bg-maroon-light"
+                className="min-h-11 rounded-lg border-2 border-maroon bg-maroon px-4 text-sm font-semibold text-white hover:bg-maroon-light"
               >
                 {isLast ? "Finish" : "Next"}
               </button>

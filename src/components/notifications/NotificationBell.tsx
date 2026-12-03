@@ -88,7 +88,7 @@ function BellMenu({ uid }: { uid: string }) {
                 <p className="text-[11px] text-white/50">Quest updates from the last 3 days</p>
               </div>
               {alerts.length > 0 && (
-                <button type="button" onClick={clear} className="rounded-lg px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-gold/90 transition hover:bg-white/[0.06] hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                <button type="button" onClick={clear} className="min-h-11 rounded-lg px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-gold/90 transition hover:bg-white/[0.06] hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                   Clear all
                 </button>
               )}

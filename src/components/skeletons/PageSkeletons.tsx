@@ -141,7 +141,7 @@ export function MessengerSkeleton() {
           <Skeleton className="h-6 w-48" />
           <Skeleton className="h-4 w-64 max-w-full" />
         </div>
-        <div className="h-[50vh] space-y-3 overflow-hidden p-5">
+        <div className="h-[50dvh] space-y-3 overflow-hidden p-5">
           {BUBBLES.map((bubble, i) => (
             <div key={i} style={waveDelay(i, 120)} className={bubble.mine ? "flex justify-end" : "flex justify-start"}>
               <div

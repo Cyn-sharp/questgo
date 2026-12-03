@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 
@@ -22,6 +22,15 @@ export const metadata: Metadata = {
   description: "Turn tasks into opportunities",
 };
 
+// viewport-fit=cover makes env(safe-area-inset-*) real on notched phones.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: "#4f101d",
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -29,7 +38,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
-      <body className="min-h-screen font-sans antialiased">
+      <body className="min-h-dvh font-sans antialiased">
         {children}
       </body>
     </html>

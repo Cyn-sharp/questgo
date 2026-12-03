@@ -30,6 +30,10 @@ export function DashboardBottomNav() {
 
   const isActive = (href: string) => {
     if (href === "/dashboard") return pathname === "/dashboard";
+    // Live quest pages belong to "Quests", not "Find".
+    const ownQuest = pathname.startsWith("/quests/active") || pathname.startsWith("/quests/activity");
+    if (href === "/quests") return pathname.startsWith("/quests") && !ownQuest;
+    if (href === "/requests") return pathname.startsWith("/requests") || ownQuest;
     return pathname.startsWith(href);
   };
 

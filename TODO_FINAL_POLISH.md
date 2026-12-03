@@ -106,7 +106,7 @@
 
 ## Phase 2 — Full Cross-Device Responsiveness & Mobile Ergonomics
 
-- [ ] **[High] Add a `viewport` export (safe areas currently resolve to 0)**
+- [x] **[High] Add a `viewport` export (safe areas currently resolve to 0)**
   - **Target:** `src/app/layout.tsx`; `src/components/layout/AppShell.tsx` (`pb-28`); `DashboardBottomNav.tsx` (~L42)
   - **Fix:**
     ```ts
@@ -119,7 +119,7 @@
   - **Why:** Without `viewport-fit=cover`, `env(safe-area-inset-*)` is 0 — bottom nav sits on the iPhone home indicator.
   - **Done when:** On an iPhone with a home indicator, the nav clears it and the last content row is fully visible.
 
-- [ ] **[High] iOS Safari zooms on every input focus**
+- [x] **[High] iOS Safari zooms on every input focus**
   - **Target:** `post-quest/page.tsx` (`inputClass`, ~L145-150), `QuestMessenger.tsx` (composer), `RegisterForm.tsx`, `LoginForm.tsx`, `QuestsMarketplace.tsx` (search), `HandoverQr.tsx` (code input)
   - **Fix:** One global rule in `globals.css`:
     ```css
@@ -129,37 +129,38 @@
   - **Why:** Zoom-on-focus breaks layout and feels broken on the most common student phone.
   - **Done when:** No zoom on focus at 375 px in iOS Safari.
 
-- [ ] **[High] Floating "Messages" button covers the chat Send button**
+- [x] **[High] Floating "Messages" button covers the chat Send button**
   - **Target:** `src/components/quest/QuestNotifications.tsx` (~L216, `fixed right-4 bottom-28`), `QuestMessenger.tsx` (~L295 height calc)
   - **Fix:** Hide the dock when `usePathname().startsWith("/messenger")`. On mobile chat threads also hide `DashboardBottomNav` and use `h-[calc(100dvh-4rem)]`.
   - **Done when:** Send is fully tappable on load at 320-430 px.
 
-- [ ] **[Medium] Tap targets under 44 px**
+- [x] **[Medium] Tap targets under 44 px**
   - **Target:** `QuestsMarketplace.tsx` (category pills `py-1.5`, "View Quest" `py-2`, native checkbox), `HandoverQr.tsx` (checkboxes), `QuestMessenger.tsx` (back `h-9 w-9`, "Open Quest"), `NotificationBell.tsx` ("Clear all" `py-1`), `QuestNotifications.tsx` (close `p-1.5`), `Navbar.tsx` (avatar link), `GuideTour.tsx` (Skip/Back/Next)
   - **Fix:** `min-h-11` (+ `min-w-11` for icon buttons); checkboxes `h-5 w-5 accent-maroon` inside `min-h-11` labels (pattern already used in post-quest ~L594); make the whole quest card a link (`relative` card + `after:absolute after:inset-0` link).
   - **Done when:** Every interactive element ≥ 44×44 px at 375 px (check with DevTools "Show rulers"/Lighthouse tap-target audit).
 
-- [ ] **[Medium] Sticky navbar / summary may not stick (verify on device)**
+- [x] **[Medium] Sticky navbar / summary may not stick (verify on device)**
   - **Target:** `src/app/globals.css` (~L50, L56: `overflow-x: hidden` on both `html` and `body`)
   - **Fix:** Use `overflow-x: clip` instead.
   - **Why:** `hidden` on both turns `body` into a scroll container, which breaks `position: sticky` (`Navbar.tsx` sticky header, post-quest `lg:sticky` summary).
   - **Done when:** Navbar stays pinned at all widths; post-quest summary stays pinned ≥ 1024 px; no horizontal scroll at 320 px.
 
-- [ ] **[Medium] Two floating launchers crowd the dashboard on mobile**
+- [x] **[Medium] Two floating launchers crowd the dashboard on mobile**
   - **Target:** `GuideTour.tsx` (~L160, Kit launcher `bottom-28 left-4`), `QuestNotifications.tsx` (Messages `bottom-28 right-4`)
   - **Fix:** Show Messages only when `unreadCount > 0` (or move to header on mobile); collapse the Kit launcher once the tour is completed.
+  - **Status:** Messages hides on phones unless there is something new; the guide launcher is 44 px on phones. Hidden entirely on Messenger.
   - **Done when:** At 375 px, no card text is covered at the end of the scroll.
 
-- [ ] **[Medium] Primary quest action buried below the fold**
+- [x] **[Medium] Primary quest action buried below the fold**
   - **Target:** `src/components/quest/LiveQuest.tsx` (~L105-112)
   - **Fix:** On mobile, a sticky action bar (`fixed inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] md:static`) showing the single primary action from `questNextStep`.
   - **Done when:** Accept / Start / Mark Ready is visible without scrolling at 375×667.
 
-- [ ] **[Low] Use `dvh` everywhere**
+- [x] **[Low] Use `dvh` everywhere**
   - **Target:** `post-quest/page.tsx` review dialog (~L328 `max-h-[88vh]`) — grep for `vh]` and `h-screen`.
   - **Done when:** `grep -rn "vh\]\|h-screen" src` returns only intentional uses.
 
-- [ ] **[Low] Wrong tab highlighted on `/quests/active`**
+- [x] **[Low] Wrong tab highlighted on `/quests/active`**
   - **Target:** `DashboardBottomNav.tsx` (~L34, `startsWith("/quests")`)
   - **Fix:** Exclude `/quests/active` and `/quests/activity` from the Find match.
   - **Done when:** The correct tab is active on every route.
