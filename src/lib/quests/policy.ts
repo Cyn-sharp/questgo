@@ -56,7 +56,16 @@ export type WorkflowQuest = {
   cancellationRequestedBy?: string;
   workflowVersion?: number;
   committedAt?: unknown;
+  acceptedAt?: { toMillis(): number };
 };
+
+// If a runner accepts but doesn't start within this time, the requester may cancel alone.
+export const START_GRACE_MS = 15 * 60 * 1000;
+
+export function canCancelUnstarted(quest: WorkflowQuest, uid: string, now: number) {
+  return quest.requesterId === uid && quest.status === "accepted" && !quest.committedAt
+    && Boolean(quest.acceptedAt) && now - quest.acceptedAt!.toMillis() >= START_GRACE_MS;
+}
 
 export function isActiveQuest(quest: WorkflowQuest, now: number) {
   return quest.status === "accepted" || quest.status === "in_progress" ||
@@ -81,6 +90,7 @@ export function transitionQuest(quest: WorkflowQuest, uid: string, action: strin
     return "accepted";
   }
   if (action === "cancel" && quest.requesterId === uid && quest.status === "available") return "cancelled";
+  if (action === "cancel" && canCancelUnstarted(quest, uid, now)) return "cancelled";
   if (action === "start" && quest.questRunnerId === uid && quest.status === "accepted") return "in_progress";
   if (action === "request-completion" && quest.questRunnerId === uid && quest.status === "in_progress" && !quest.completionRequestedAt) return "in_progress";
   if (action === "complete" && quest.requesterId === uid && quest.status === "in_progress" && quest.completionRequestedAt) return "completed";

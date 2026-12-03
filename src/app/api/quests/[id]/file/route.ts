@@ -1,7 +1,7 @@
 import { apiError, questId, verifiedActor } from "@/lib/quests/api";
 import { adminDb } from "@/lib/auth/firebase-admin";
 import { QuestError } from "@/lib/quests/policy";
-import { questBucket } from "@/lib/quests/storage";
+import { printFiles } from "@/lib/quests/storage";
 
 export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   try {
@@ -12,8 +12,8 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
     if (!quest) throw new QuestError("Quest not found.", 404);
     if (quest.requesterId !== actor.uid && quest.questRunnerId !== actor.uid) throw new QuestError("Only the requester and assigned runner can open this file.", 403);
     if (!quest.attachment) throw new QuestError(quest.attachmentRemovedAt ? "This printing file was deleted after the 7-day retention period." : "No printing file is attached.", quest.attachmentRemovedAt ? 410 : 404);
-    const [buffer] = await questBucket().file(quest.attachment.path).download();
-    return new Response(new Uint8Array(buffer), { headers: {
+    const body = await printFiles.read(quest.attachment.path);
+    return new Response(body as BodyInit, { headers: {
       "Content-Type": quest.attachment.contentType,
       "Content-Disposition": `attachment; filename*=UTF-8''${encodeURIComponent(quest.attachment.name)}`,
       "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",

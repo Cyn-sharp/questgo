@@ -8,6 +8,11 @@ import { FieldValue, Timestamp, type Firestore } from "firebase-admin/firestore"
 import { canMessage, isActiveQuest, QuestError, QUEST_WINDOW_MS, transitionQuest, validateQuest, type WorkflowQuest } from "./policy";
 import { canShareLocation, MIN_LOCATION_INTERVAL_MS, TRACKING_STATUSES, validateLocation } from "./tracking";
 
+// A runner may hold this many accepted / in-progress quests at once.
+export const MAX_ACTIVE_RUNS = 2;
+// Wrong 6-digit backup codes allowed before only the QR token is accepted.
+export const MAX_HANDOVER_CODE_ATTEMPTS = 5;
+
 function matchesSecret(given: unknown, expected: unknown) {
   if (typeof given !== "string" || typeof expected !== "string") return false;
   const a = Buffer.from(given.trim());
@@ -54,11 +59,28 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
     },
     async act(uid: string, name: string, id: string, action: string, input: Record<string, unknown> = {}) {
       const ref = db.collection("quests").doc(id);
+      const handoverRef = ref.collection("private").doc("handover");
+      // A wrong handover code is recorded (not thrown) inside the transaction so the
+      // attempt counter is saved; the error is raised once the transaction commits.
+      let handoverError: QuestError | undefined;
       await db.runTransaction(async (tx) => {
+        handoverError = undefined;
         const snapshot = await tx.get(ref);
         if (!snapshot.exists) throw new QuestError("Quest not found.", 404);
-        const handoverSnap = action === "complete-by-qr" ? await tx.get(ref.collection("private").doc("handover")) : null;
+        const handoverSnap = action === "complete-by-qr" ? await tx.get(handoverRef) : null;
         const quest = snapshot.data() as WorkflowQuest;
+        // Every accept by this runner reads and writes the same lock document, so two
+        // accepts racing each other are serialised and the active-quest cap holds.
+        const runnerLock = db.collection("runnerLocks").doc(uid);
+        if (action === "accept") {
+          const [, running] = await Promise.all([
+            tx.get(runnerLock),
+            tx.get(db.collection("quests").where("questRunnerId", "==", uid).where("status", "in", ["accepted", "in_progress"]).limit(MAX_ACTIVE_RUNS)),
+          ]);
+          if (running.size >= MAX_ACTIVE_RUNS) {
+            throw new QuestError(`You already have ${MAX_ACTIVE_RUNS} quests underway. Finish one before accepting another.`, 409);
+          }
+        }
         // Deliberately vague so a user cannot discover who has blocked them.
         if (action === "accept" && safety && await safety.eitherBlocked(tx, uid, quest.requesterId)) throw new QuestError("You can't accept this quest.", 403);
         if (quest.cancellationRequestedBy && ["record-expense", "record-receipt", "approve-expense", "commit"].includes(action)) throw new QuestError("Resolve cancellation before committing work.", 409);
@@ -84,8 +106,22 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
             throw new QuestError("Confirm that you received the agreed reward and any reimbursement.", 400);
           }
           const secret = handoverSnap?.data();
-          if (!secret || (!matchesSecret(input.token, secret.token) && !matchesSecret(input.shortCode, secret.shortCode))) {
-            throw new QuestError("Invalid handover QR code or backup code.", 403);
+          if (!secret) throw new QuestError("Invalid handover QR code or backup code.", 403);
+          const failures = Number(secret.failedAttempts) || 0;
+          const codeLocked = failures >= MAX_HANDOVER_CODE_ATTEMPTS;
+          const tokenOk = matchesSecret(input.token, secret.token);
+          const codeOk = !codeLocked && matchesSecret(input.shortCode, secret.shortCode);
+          if (!tokenOk && !codeOk) {
+            if (codeLocked) {
+              handoverError = new QuestError("Too many wrong backup codes. Scan the requester's QR code to finish this quest.", 423);
+            } else {
+              const left = MAX_HANDOVER_CODE_ATTEMPTS - failures - 1;
+              tx.update(handoverRef, { failedAttempts: failures + 1, lastFailedAt: Timestamp.now() });
+              handoverError = new QuestError(left > 0
+                ? `That code didn't match. ${left} ${left === 1 ? "try" : "tries"} left before the backup code is switched off.`
+                : "That code didn't match. The backup code is now switched off — scan the requester's QR code instead.", 403);
+            }
+            return;
           }
         }
         const changes: Record<string, unknown> = { ...recovery, status, updatedAt: FieldValue.serverTimestamp() };
@@ -114,9 +150,11 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
         }
         if (action === "cancel") changes.cancelledAt = FieldValue.serverTimestamp();
         tx.update(ref, changes);
+        if (action === "accept") tx.set(runnerLock, { questId: id, updatedAt: Timestamp.now() });
         if (!TRACKING_STATUSES.includes(String(status))) tx.delete(ref.collection("tracking").doc("runner"));
-        tx.create(ref.collection("events").doc(), { actorId: uid, actorName: name, action, fromStatus: quest.status, toStatus: status, reason: typeof input.reason === "string" ? input.reason.trim() : "", ...(["record-expense", "record-receipt"].includes(action) ? { amount: changes.actualExpense, evidence: changes.expenseEvidence } : {}), createdAt: FieldValue.serverTimestamp() });
+        tx.create(ref.collection("events").doc(), { actorId: uid, actorName: name, action, fromStatus: quest.status, toStatus: status, reason: typeof input.reason === "string" ? input.reason.trim().slice(0, 1000) : "", ...(["record-expense", "record-receipt"].includes(action) ? { amount: changes.actualExpense, evidence: changes.expenseEvidence } : {}), createdAt: FieldValue.serverTimestamp() });
       });
+      if (handoverError) throw handoverError;
     },
     // Closes or escalates every open quest of a suspended user. Idempotent: each quest is re-read in its own transaction.
     async suspendUser(adminId: string, uid: string) {

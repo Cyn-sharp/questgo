@@ -64,12 +64,31 @@ service cloud.firestore {
             && request.resource.data.fullName.size() <= 100))
         && (!('course' in request.resource.data)
           || (request.resource.data.course is string
-            && request.resource.data.course.size() <= 80));
+            && request.resource.data.course.size() <= 80))
+        // Same rule as isAllowedPhotoUrl: an https Firebase Storage link, or removed.
+        && (!('profilePhotoUrl' in request.resource.data)
+          || request.resource.data.profilePhotoUrl == ''
+          || (request.resource.data.profilePhotoUrl is string
+            && request.resource.data.profilePhotoUrl.size() <= 600
+            && request.resource.data.profilePhotoUrl.matches('^https://(firebasestorage[.]googleapis[.]com|storage[.]googleapis[.]com|[a-z0-9-]+[.]firebasestorage[.]app)/.*')));
+    }
+
+    // Only school (or test Gmail) accounts may read quests. Gmail sign-in itself is
+    // switched off on the server unless NEXT_PUBLIC_ALLOW_TEST_GMAIL is set.
+    function campusAccount() {
+      return verified()
+        && request.auth.token.email.lower().matches('.*@(cit[.]edu|gmail[.]com)$');
     }
 
     match /quests/{questId} {
 
-      allow read: if verified();
+      // Open quests are public to students (the marketplace). Anything else — accepted,
+      // in progress, disputed, closed — is visible only to its requester and runner.
+      allow read: if campusAccount() && (
+        resource.data.status == 'available'
+        || resource.data.requesterId == request.auth.uid
+        || resource.data.get('questRunnerId', '') == request.auth.uid
+      );
 
       // All mutations go through authenticated server transactions.
       allow create, update, delete: if false;

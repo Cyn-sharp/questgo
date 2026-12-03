@@ -70,3 +70,14 @@ test("messaging is limited to both participants during accepted work", () => {
   assert.equal(canMessage(accepted, "stranger"), false);
   assert.equal(canMessage({ ...accepted, status: "completed" }, "runner"), false);
 });
+
+test("requester can cancel alone only when the runner hasn't started after the grace period", async () => {
+  const { START_GRACE_MS } = await import("../src/lib/quests/policy.ts");
+  const acceptedAt = 10_000;
+  const quest = { requesterId: "requester", questRunnerId: "runner", status: "accepted", acceptedAt: { toMillis: () => acceptedAt } };
+  assert.throws(() => transitionQuest(quest, "requester", "cancel", acceptedAt + START_GRACE_MS - 1), /current quest stage/);
+  assert.equal(transitionQuest(quest, "requester", "cancel", acceptedAt + START_GRACE_MS), "cancelled");
+  assert.throws(() => transitionQuest(quest, "runner", "cancel", acceptedAt + START_GRACE_MS), /current quest stage/);
+  assert.throws(() => transitionQuest({ ...quest, status: "in_progress" }, "requester", "cancel", acceptedAt + START_GRACE_MS), /current quest stage/);
+  assert.throws(() => transitionQuest({ ...quest, committedAt: true }, "requester", "cancel", acceptedAt + START_GRACE_MS), /current quest stage/);
+});

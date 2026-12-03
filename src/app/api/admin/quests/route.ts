@@ -23,6 +23,7 @@ export async function POST(request: Request) {
     const actor = await verifiedAdmin(request), body = await readBody(request), id = questId(String(body.id || ""));
     if (typeof body.note !== "string" || body.note.trim().length < 10 || body.note.trim().length > 2000) throw new QuestError("Explain the decision in 10–2,000 characters.");
     if (body.settlementVerified !== true) throw new QuestError("Confirm that you reviewed and resolved the outstanding obligations.");
+    body.note = body.note.trim();
     const ref = adminDb.doc("quests/" + id);
     await adminDb.runTransaction(async (tx) => {
       const q = (await tx.get(ref)).data();

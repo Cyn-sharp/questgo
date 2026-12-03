@@ -7,6 +7,7 @@ import { useQuest, useQuestClock } from "@/hooks/useQuests";
 import { getQuestExpirationMillis } from "@/lib/db/quests";
 import { questRequest } from "@/lib/quests/client";
 import { questNextStep } from "@/lib/quests/progress";
+import { canCancelUnstarted, type WorkflowQuest } from "@/lib/quests/policy";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { CATEGORY_FIELDS } from "@/lib/quests/requirements";
@@ -55,8 +56,10 @@ export function LiveQuest({ id, participantsOnly = false }: { id: string; partic
     const confirmations: Record<string, string> = {
       "request-cancellation": "Ask to cancel this quest? The other person must agree. Discuss any work already done or money spent in chat first.",
       "approve-cancellation": "Agree to cancel this quest? Make sure you have settled any work or money spent. This does not issue a refund and will make chat read-only.",
+      "cancel-unstarted": "The runner accepted but hasn't started for 15 minutes. Cancel this quest? You can post it again afterwards.",
     };
     if (confirmations[action] && !window.confirm(confirmations[action])) return;
+    if (action === "cancel-unstarted") action = "cancel";
     if (action === "accept" && quest?.fundingMethod === "abono" && !window.confirm(`This quest requires you to advance up to ₱${quest.purchaseBudget}. The requester owes the approved actual cost plus ₱${quest.reward} reward at handover. Accept this abono arrangement?`)) return;
     setPending(true); setActionError("");
     try {
@@ -111,6 +114,7 @@ export function LiveQuest({ id, participantsOnly = false }: { id: string; partic
       <div className="flex flex-wrap gap-3">
         {!requester && status === "available" && <Button disabled={pending} onClick={() => act("accept")}>Accept Quest</Button>}
         {requester && status === "available" && <Button variant="outline" disabled={pending} onClick={() => act("cancel")}>Cancel Quest</Button>}
+        {canCancelUnstarted(quest as WorkflowQuest, user.uid, now) && !quest.cancellationRequestedBy && <Button variant="outline" disabled={pending} onClick={() => act("cancel-unstarted")}>Runner hasn&apos;t started: Cancel Quest</Button>}
         {!quest.cancellationRequestedBy && !quest.issueRequestedBy && runner && status === "accepted" && <Button disabled={pending} onClick={() => act("start")}>Start Quest</Button>}
         {!quest.cancellationRequestedBy && runner && status === "in_progress" && !quest.completionRequestedAt && (quest.workflowVersion !== 2 || Boolean(quest.committedAt)) && <Button disabled={pending} onClick={() => act("request-completion")}>Mark Work Ready</Button>}
         {(requester || runner) && status === "completed" && <Link className="btn-primary" href={`/requests/rate?id=${encodeURIComponent(id)}`}>Rate {requester ? "Runner" : "Requester"}</Link>}

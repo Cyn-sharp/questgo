@@ -101,7 +101,7 @@ function defaultMeetup() {
 
 const initialForm = (): FormState => ({
   title: "",
-  category: "Printing",
+  category: "Pickup",
   description: "",
   reward: "30",
   fundingMethod: "prepaid",
