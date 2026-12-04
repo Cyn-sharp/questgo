@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect, useRef } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Search,
@@ -18,52 +18,11 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import type { Quest as FirestoreQuest } from "@/types/quest";
 import { QuestGridSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 /* ─────────────────────────────────────────────────────────
    SCROLL REVEAL UTILITY
 ───────────────────────────────────────────────────────── */
-function ScrollReveal({
-  children,
-  className = "",
-  delayMs = 0,
-  variant = "fade-up",
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delayMs?: number;
-  variant?: "fade-up" | "scale";
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-visible");
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={`${variant === "scale" ? "reveal-scale" : "reveal"} ${className}`}
-      style={{ ["--reveal-delay" as string]: `${delayMs}ms` }}
-    >
-      {children}
-    </div>
-  );
-}
-
 /* ─────────────────────────────────────────────────────────
   TYPES & DISPLAY DATA
 ───────────────────────────────────────────────────────── */

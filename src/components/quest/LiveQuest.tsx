@@ -14,8 +14,10 @@ import { CATEGORY_FIELDS } from "@/lib/quests/requirements";
 import { QuestRecovery } from "./QuestRecovery";
 import { PrintingFile } from "./PrintingFile";
 import { SafetyActions } from "./SafetyActions";
-import { RunnerMap } from "./RunnerMap";
-import { HandoverQr } from "./HandoverQr";
+import dynamic from "next/dynamic";
+// Map and QR code are heavy and only needed on active quests: load them on demand.
+const RunnerMap = dynamic(() => import("./RunnerMap").then((m) => m.RunnerMap), { ssr: false, loading: () => <div className="h-64 animate-pulse rounded-xl bg-stone-100" /> });
+const HandoverQr = dynamic(() => import("./HandoverQr").then((m) => m.HandoverQr), { ssr: false, loading: () => <div className="h-40 animate-pulse rounded-xl bg-amber-50" /> });
 import { QuestDetailSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
 import { useIdStatus } from "@/hooks/useIdStatus";

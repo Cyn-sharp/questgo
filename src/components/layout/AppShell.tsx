@@ -1,6 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import { DashboardBottomNav } from "@/components/layout/DashboardBottomNav";
-import { GuideTour } from "@/components/onboarding/GuideTour";
+import { GuideTourLazy as GuideTour } from "@/components/onboarding/GuideTourLazy";
 
 // Template: the signed-in app frame. Header on top, page content, and the
 // bottom tab bar on phones (the header carries the links from tablet width up).

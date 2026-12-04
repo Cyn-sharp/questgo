@@ -30,6 +30,7 @@ import { clearDraft, loadDraft, loadLastPlaces, saveDraft, saveLastPlaces } from
 import { ReviewQuestDialogBody } from "@/components/quest/ReviewQuestDialogBody";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PostQuestSkeleton } from "@/components/skeletons/PageSkeletons";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 import {
   MEETUP_GROUPS,
@@ -39,48 +40,6 @@ import {
   formatMeetupLocation,
   parseMeetupLocation,
 } from "@/lib/campus/locations";
-
-function ScrollReveal({
-  children,
-  className = "",
-  delayMs = 0,
-  variant = "fade-up" as "fade-up" | "scale",
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delayMs?: number;
-  variant?: "fade-up" | "scale";
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-visible");
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={`${variant === "scale" ? "reveal-scale" : "reveal"} ${className}`}
-      style={{ ["--reveal-delay" as string]: `${delayMs}ms` }}
-    >
-      {children}
-    </div>
-  );
-}
 
 const CATEGORIES = ["Printing", "Pickup", "Delivery", "Shopping", "Other"] as const;
 

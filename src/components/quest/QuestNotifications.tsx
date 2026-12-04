@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { MessageCircle, ArrowRight, X } from "lucide-react";
-import { collection, doc, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where, type Timestamp } from "firebase/firestore";
+import { collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, Timestamp, updateDoc, where } from "firebase/firestore";
 import { db } from "@/lib/auth/firebase";
 import { useAuth } from "@/hooks/useAuth";
 import { useBlockedUsers, useNotificationQuests } from "@/hooks/useQuests";
@@ -131,7 +131,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
   useEffect(() => {
     if (!prefs.newQuests) return;
     let seen: Set<string> | null = null;
-    return onSnapshot(query(collection(db, "quests"), where("status", "==", "available")), (snapshot) => {
+    return onSnapshot(query(collection(db, "quests"), where("status", "==", "available"), where("expiresAt", ">", Timestamp.now()), orderBy("expiresAt"), limit(50)), (snapshot) => {
       if (seen) for (const change of snapshot.docChanges()) {
         if (change.type !== "added" || seen.has(change.doc.id)) continue;
         const quest = { ...change.doc.data(), id: change.doc.id } as Quest & { expiresAt?: Timestamp };

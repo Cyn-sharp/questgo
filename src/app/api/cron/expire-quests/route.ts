@@ -10,10 +10,18 @@ async function run(request: Request) {
     const given = Buffer.from(request.headers.get("authorization") ?? "");
     const expected = Buffer.from(`Bearer ${secret}`);
     if (given.length !== expected.length || !timingSafeEqual(given, expected)) throw new QuestError("Unauthorized.", 401);
-    const expired = await quests.expireStale();
-    const abandoned = await quests.abandonStale();
-    const attachmentsRemoved = await quests.cleanAttachments();
-    return Response.json({ expired, abandoned, attachmentsRemoved });
+    // Each job runs on its own, so one failure does not skip the others.
+    const jobs = { expired: () => quests.expireStale(), abandoned: () => quests.abandonStale(), attachmentsRemoved: () => quests.cleanAttachments() };
+    const results: Record<string, number | { error: string }> = {};
+    for (const [name, job] of Object.entries(jobs)) {
+      try { results[name] = await job(); }
+      catch (error) {
+        console.error(`Scheduled job "${name}" failed`, error);
+        results[name] = { error: "failed" };
+      }
+    }
+    const failed = Object.values(results).some((value) => typeof value === "object");
+    return Response.json(results, { status: failed ? 500 : 200 });
   } catch (error) { return apiError(error); }
 }
 export const GET = run;

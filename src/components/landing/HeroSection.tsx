@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { QuestCard } from "./QuestCard";
 
@@ -173,15 +174,6 @@ export const HeroSection = () => {
       onMouseLeave={onMouseLeave}
       className="relative w-full bg-transparent px-4 sm:px-6 md:px-16 py-12 md:py-24 overflow-hidden"
     >
-      {/* Floating particles */}
-      <div className="particles hidden md:block" aria-hidden="true">
-        <span className="particle" />
-        <span className="particle" />
-        <span className="particle" />
-        <span className="particle" />
-        <span className="particle" />
-      </div>
-
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8 items-center relative z-10">
         {/* Text column — static text, no vertical movement on touch */}
         <div className="flex flex-col items-start gap-4 sm:gap-6 max-w-xl text-left">
@@ -224,9 +216,9 @@ export const HeroSection = () => {
             className="w-full sm:w-auto"
           >
             <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-2">
-              <a
+              <Link
                 href="/login"
-                className="btn-glow inline-flex items-center justify-center gap-2 bg-gold active:scale-95 text-dark px-6 py-3.5 rounded-xl font-bold text-[15px] shadow-[0_4px_20px_rgba(201,162,39,0.25)] transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 bg-gold active:scale-95 text-dark px-6 py-3.5 rounded-xl font-bold text-[15px] shadow-[0_4px_20px_rgba(201,162,39,0.25)] transition-all duration-200"
               >
                 Find a Quest
                 <svg
@@ -242,13 +234,13 @@ export const HeroSection = () => {
                   <path d="M5 12h14" />
                   <path d="M12 5l7 7-7 7" />
                 </svg>
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/login"
                 className="inline-flex items-center justify-center border-2 border-solid border-white/20 active:scale-95 text-white px-6 py-3.5 rounded-xl transition-all duration-200 font-semibold text-[15px]"
               >
                 Post a Quest
-              </a>
+              </Link>
             </div>
           </div>
         </div>

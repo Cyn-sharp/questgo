@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { Html5Qrcode } from "html5-qrcode";
+import type { Html5Qrcode } from "html5-qrcode";
 import type { User } from "firebase/auth";
 import { questRequest } from "@/lib/quests/client";
 import { Button } from "@/components/ui/Button";
@@ -144,6 +144,8 @@ function RunnerScanner({ questId, disabled }: { questId: string; disabled: boole
     setScanning(true);
     await new Promise((r) => setTimeout(r, 0));
     try {
+      // Loaded only when the runner opens the camera (it is a large library).
+      const { Html5Qrcode } = await import("html5-qrcode");
       const scanner = new Html5Qrcode(scannerRegionId);
       scannerRef.current = scanner;
       await scanner.start(

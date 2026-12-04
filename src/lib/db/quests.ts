@@ -9,6 +9,8 @@ import {
   sum,
   query,
   where,
+  orderBy,
+  limit,
   Timestamp,
 } from "firebase/firestore";
 
@@ -70,9 +72,13 @@ export async function createQuest(
 }
 
 export async function getAvailableQuests(): Promise<Quest[]> {
+  // Unexpired open quests only, soonest-expiring first, capped at 50.
   const q = query(
     questsCollection,
     where("status", "==", "available"),
+    where("expiresAt", ">", Timestamp.now()),
+    orderBy("expiresAt"),
+    limit(50),
   );
 
   const snapshot = await getDocs(q);
@@ -142,8 +148,8 @@ export async function markQuestCompleted(questId: string) {
 
 // Count of available (open) quests on the platform
 export async function getAvailableQuestsCount(): Promise<number> {
-  const quests = await getAvailableQuests();
-  return quests.length;
+  const result = await getCountFromServer(query(questsCollection, where("status", "==", "available"), where("expiresAt", ">", Timestamp.now())));
+  return result.data().count;
 }
 
 // Count of quests the logged-in user has POSTED and is still active
@@ -167,23 +173,14 @@ export async function getMyActiveRequestsCount(userId: string): Promise<number> 
 
 // Count of all quests the logged-in user has posted
 export async function getMyPostedQuestsCount(userId: string): Promise<number> {
-  const q = query(
-    questsCollection,
-    where("requesterId", "==", userId),
-  );
-  const snapshot = await getDocs(q);
-  return snapshot.size;
+  const result = await getCountFromServer(query(questsCollection, where("requesterId", "==", userId)));
+  return result.data().count;
 }
 
 // Count of quests the logged-in user has COMPLETED (as a runner)
 export async function getCompletedQuestsCount(userId: string): Promise<number> {
-  const q = query(
-    questsCollection,
-    where("questRunnerId", "==", userId),
-    where("status", "==", "completed"),
-  );
-  const snapshot = await getDocs(q);
-  return snapshot.size;
+  const result = await getCountFromServer(query(questsCollection, where("questRunnerId", "==", userId), where("status", "==", "completed")));
+  return result.data().count;
 }
 
 // Total earnings from completed quests (as a runner)
@@ -193,14 +190,9 @@ export async function getQuestEarnings(userId: string): Promise<number> {
     where("questRunnerId", "==", userId),
     where("status", "==", "completed"),
   );
-  const snapshot = await getDocs(q);
-
-  let total = 0;
-  snapshot.forEach((doc) => {
-    const data = doc.data() as Quest;
-    total += Number(data.reward) || 0;
-  });
-  return total;
+  // Summed on the server instead of downloading every completed quest.
+  const result = await getAggregateFromServer(q, { total: sum("reward") });
+  return Number(result.data().total) || 0;
 }
 
 // Fetch a limited number of recent available quests (for home preview)

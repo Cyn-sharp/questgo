@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
 import Image from "next/image";
 import Link from "next/link";
@@ -35,52 +35,11 @@ import {
 import type { User as UserProfile } from "@/types/user";
 import { ProfileSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useIdStatus } from "@/hooks/useIdStatus";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 /* ─────────────────────────────────────────────────────────
    SCROLL REVEAL
 ───────────────────────────────────────────────────────── */
-function ScrollReveal({
-  children,
-  className = "",
-  delayMs = 0,
-  variant = "fade-up" as "fade-up" | "scale",
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delayMs?: number;
-  variant?: "fade-up" | "scale";
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-visible");
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={`${variant === "scale" ? "reveal-scale" : "reveal"} ${className}`}
-      style={{ ["--reveal-delay" as string]: `${delayMs}ms` }}
-    >
-      {children}
-    </div>
-  );
-}
-
 
 // What the Verification row says, from the admin's decision on the student's CIT-U ID.
 const ID_STATUS_TEXT = {

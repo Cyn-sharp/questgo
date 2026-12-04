@@ -2,6 +2,8 @@ import { FieldValue } from "firebase-admin/firestore";
 import { adminAuth, adminDb } from "@/lib/auth/firebase-admin";
 import { EMAIL_POLICY_MESSAGE, isAllowedEmail } from "@/lib/auth/email-policy";
 import { STUDENT_ID_MAX_BYTES, detectStudentIdImage } from "@/lib/auth/student-id";
+import { limiter } from "@/lib/quests/api";
+import { QuestError } from "@/lib/quests/policy";
 
 // POST /api/student-id — a student sends (or re-sends) a photo of their CIT-U ID.
 // It runs right after sign-up, so the email doesn't need to be verified yet.
@@ -22,6 +24,12 @@ export async function POST(request: Request) {
     uid = token.uid;
   } catch {
     return fail(401, "Your session has expired. Please log in again.");
+  }
+  try {
+    await limiter.hit(uid, "student-id", 5, 24 * 60 * 60 * 1000);
+  } catch (error) {
+    if (error instanceof QuestError) return fail(error.status, error.message);
+    throw error;
   }
 
   // Read the upload, stopping early if it is too big.

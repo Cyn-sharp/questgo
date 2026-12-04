@@ -10,6 +10,8 @@ import { canShareLocation, MIN_LOCATION_INTERVAL_MS, TRACKING_STATUSES, validate
 
 // A runner may hold this many accepted / in-progress quests at once.
 export const MAX_ACTIVE_RUNS = 2;
+// Statuses that can still block a new post (expired "available" ones are filtered by isActiveQuest).
+const ACTIVE_STATUSES = ["available", "accepted", "in_progress"];
 // Wrong 6-digit backup codes allowed before only the QR token is accepted.
 export const MAX_HANDOVER_CODE_ATTEMPTS = 5;
 
@@ -40,7 +42,7 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
         // Every create for this requester reads/writes the same document.
         // The query also covers quests created before locks were introduced.
         await tx.get(lockRef);
-        const existing = await tx.get(db.collection("quests").where("requesterId", "==", uid));
+        const existing = await tx.get(db.collection("quests").where("requesterId", "==", uid).where("status", "in", ACTIVE_STATUSES).limit(10));
         const now = Timestamp.now();
         if (existing.docs.some((record) => isActiveQuest(record.data() as WorkflowQuest, now.toMillis()))) {
           throw new QuestError("You already have an active quest. Open My Requests to manage it before posting another.", 409);
@@ -257,7 +259,7 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
     async repost(uid: string, id: string) {
       const source = db.collection("quests").doc(id), target = db.collection("quests").doc(), lock = db.collection("requesterLocks").doc(uid);
       await db.runTransaction(async (tx) => {
-        const [snapshot, , existing] = await Promise.all([tx.get(source), tx.get(lock), tx.get(db.collection("quests").where("requesterId", "==", uid))]);
+        const [snapshot, , existing] = await Promise.all([tx.get(source), tx.get(lock), tx.get(db.collection("quests").where("requesterId", "==", uid).where("status", "in", ACTIVE_STATUSES).limit(10))]);
         const old = snapshot.data();
         if (!old || old.requesterId !== uid || !["cancelled", "available", "expired"].includes(old.status) || old.workflowVersion !== 2 || old.committedAt || old.replacementQuestId) throw new QuestError("Only an uncommitted closed or expired quest can be posted again.", 409);
         const now = Timestamp.now();
