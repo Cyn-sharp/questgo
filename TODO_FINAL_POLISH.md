@@ -15,7 +15,7 @@
 | 1 Security & transactions | ✅ Done, committed | `d42b2ea` |
 | 2 Mobile & responsiveness | ✅ Done, committed | `71cb11a` |
 | 3 Convenience & workflow | ✅ Done, committed | `bb1881c` |
-| 4 Resilience, speed, refactor | 🟡 **Partly done, NOT committed** (files are on disk) | — |
+| 4 Resilience, speed, refactor | 🟡 Core + dashboard loading.tsx committed; atoms / god-component splits / TTL still open (lastMessageAt skipped: not needed) | `c87f91a` |
 | 5 Typography & visual system | ⏳ Not started. **Pause and show the design direction before building.** No generic "AI template" look. | — |
 | 6 Motion & wow-factor | ⏳ Not started | — |
 
@@ -32,7 +32,7 @@
 - Checks passed before the stop: tsc, lint, 126 unit tests, build.
 
 ### Phase 4 — still to do
-1. **Run `npm run test:workflow` (emulator tests).** It was interrupted, so it has NOT been verified. The quest-create query changed, and the new `status in [...]` + `requesterId` query may need a composite index in `firestore.indexes.json` (add `requesterId ASC, status ASC` if missing, then `firebase deploy --only firestore:indexes`).
+1. ✅ DONE 2026-12-04: `npm run test:workflow` passes 15/15; `requesterId+status` index already exists. Core Phase 4 committed as `c87f91a`. The quest-create query changed, and the new `status in [...]` + `requesterId` query may need a composite index in `firestore.indexes.json` (add `requesterId ASC, status ASC` if missing, then `firebase deploy --only firestore:indexes`).
 2. The new `expiresAt` listeners need the existing `status + expiresAt` index (already in `firestore.indexes.json`).
 3. Commit Phase 4 (`git add -A`, message `perf/resilience: Phase 4 …`).
 4. Not started: `Atoms exist but aren't used` (Button/Field/Input/PasswordInput), `God components` split, remaining items in the Phase 4 list below, parallax via CSS variables, `loading.tsx` for dashboard, Firestore TTL on `rateLimits.expiresAt`, `lastMessageAt` in `send()`. Tick the boxes below as each is finished.
