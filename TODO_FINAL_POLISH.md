@@ -6,43 +6,44 @@
 
 ---
 
-## ▶ RESUME HERE — progress log (updated 2026-12-03)
+## ▶ RESUME HERE — progress log (updated 2026-12-04, handoff to Sean)
 
-**To continue, tell Claude:** "Continue TODO_FINAL_POLISH.md from the progress log." Branch: `ADFTTFU`.
+**To continue, tell Claude:** "Continue TODO_FINAL_POLISH.md from the progress log." Branch: `ADFTTFU` (nothing pushed yet; `dev` is protected, so use a PR).
+
+**Rules from the owner (keep following them):** no "AI template" look; keep replies short; ask before long multi-step jobs; Windows + PowerShell/Git Bash, files use CRLF (use the Edit tool, no Python installed).
+**Before every commit run:** `npx tsc --noEmit`, `npm run lint`, `npm test` (126 tests), `npm run build`. Firestore changes: also `npm run test:workflow` (needs Java 21; 15 tests).
 
 | Phase | State | Commit |
 |---|---|---|
-| 1 Security & transactions | ✅ Done, committed | `d42b2ea` |
-| 2 Mobile & responsiveness | ✅ Done, committed | `71cb11a` |
-| 3 Convenience & workflow | ✅ Done, committed | `bb1881c` |
-| 4 Resilience, speed, refactor | 🟡 Core + dashboard loading.tsx committed; atoms / god-component splits / TTL still open (lastMessageAt skipped: not needed) | `c87f91a` |
-| 5 Typography & visual system | ⏳ Not started. **Pause and show the design direction before building.** No generic "AI template" look. | — |
+| 1 Security & transactions | ✅ Done | `d42b2ea` |
+| 2 Mobile & responsiveness | ✅ Done | `71cb11a` |
+| 3 Convenience & workflow | ✅ Done | `bb1881c` |
+| 4 Resilience, speed, refactor | ✅ Core done and verified (emulator tests 15/15). Leftovers below. | `c87f91a`, `349159b` |
+| 5 Typography & visual system | ⏸ **STOPPED HERE: waiting for the owner to approve the design direction.** Nothing built. | — |
 | 6 Motion & wow-factor | ⏳ Not started | — |
 
-### Phase 4 — done in the working tree (uncommitted)
-- Error boundaries: `global-error.tsx`, `not-found.tsx`, `(dashboard)/error.tsx`, `(admin)/error.tsx`, shared `ErrorScreen` (uses `retry`, the Next 16 prop).
-- Cron: each job isolated with its own try/catch; `.github/workflows/quest-maintenance.yml` runs it every 15 min (needs repo secrets `APP_URL`, `CRON_SECRET`).
-- Rate limits + 16 KB body cap on register, session, student-id (5/day).
-- `next.config.ts`: security headers, `reactCompiler: true`, dev origins moved to `ALLOWED_DEV_ORIGINS`; `.env.example` updated.
-- Skeleton delay cut from 2.5 s to a 300 ms linger (`useMinimumLoading`).
-- Lazy loading: `RunnerMap`, `HandoverQr`, `GuideTour`; `html5-qrcode` loads only when Scan is pressed.
-- Listeners capped (`expiresAt > now`, `orderBy`, `limit(50)`); dashboard counts use server aggregates.
-- Quest-create / repost transactions read only active quests (`ACTIVE_STATUSES`, `limit(10)`).
-- One shared `ScrollReveal` (with `threshold`); dead `quest/QuestCard.tsx` deleted; HeroSection: undefined classes removed, `Link` used.
-- Checks passed before the stop: tsc, lint, 126 unit tests, build.
+### ▶ NEXT STEP: Phase 5 design direction (needs approval before building)
+Claude proposed "campus noticeboard, not SaaS". Ask the owner to confirm or change it, then build:
+- **Type:** Bricolage Grotesque (display) + Inter (body/UI, already used) + JetBrains Mono tabular numerals for every ₱ amount, countdown and handover code. Real type scale (see the Phase 5 section below), 11px minimum, replace the arbitrary `text-[Npx]` sizes.
+- **Colour:** keep maroon/gold tokens, fix the measured WCAG contrast failures, one warm off-white "paper" tone, gold as accent only (rewards, calls to action).
+- **Surfaces:** flat paper cards, thin border, hard offset shadow (pinned-note feel); quest cards like a ticket stub with a perforated divider; ₱ sign smaller and raised in mono.
+- **Avoid (reads as AI template):** purple/blue gradients, glassmorphism, glow, floating blobs, sparkle emoji, identical big-soft-shadow rounded cards, gradient text.
+- **Scope:** fonts, tokens, contrast, font-size cleanup, restyle shared `Card`, `Button`, badge. No page layout redesign in Phase 5. Motion belongs to Phase 6 and must respect reduced-motion.
 
-### Phase 4 — still to do
-1. ✅ DONE 2026-12-04: `npm run test:workflow` passes 15/15; `requesterId+status` index already exists. Core Phase 4 committed as `c87f91a`. The quest-create query changed, and the new `status in [...]` + `requesterId` query may need a composite index in `firestore.indexes.json` (add `requesterId ASC, status ASC` if missing, then `firebase deploy --only firestore:indexes`).
-2. The new `expiresAt` listeners need the existing `status + expiresAt` index (already in `firestore.indexes.json`).
-3. Commit Phase 4 (`git add -A`, message `perf/resilience: Phase 4 …`).
-4. Not started: `Atoms exist but aren't used` (Button/Field/Input/PasswordInput), `God components` split, remaining items in the Phase 4 list below, parallax via CSS variables, `loading.tsx` for dashboard, Firestore TTL on `rateLimits.expiresAt`, `lastMessageAt` in `send()`. Tick the boxes below as each is finished.
+### Phase 4 leftovers (optional, lower value, regression risk)
+- Use the `Button`/`Field`/`Input`/`PasswordInput` atoms in forms (they exist but are barely used).
+- Split the three components over 400 lines.
+- Parallax via CSS variables.
+- Firestore TTL on `rateLimits.expiresAt` (a console setting the owner must do).
+- Skipped on purpose: `lastMessageAt` in `send()` (the code already reads the latest message cheaply).
+- Tick the Phase 4 boxes below when finished.
 
-### Manual steps for the owner
-- `firebase deploy --only firestore:rules` (Phase 1 rules are not live until you do).
+### Manual steps for the owner (not done by code)
+- `firebase deploy --only firestore:rules` (Phase 1 rules are not live until then).
 - Vercel → Storage → Create → Blob → connect to the project, then redeploy.
 - GitHub repo → Settings → Secrets: add `APP_URL` and `CRON_SECRET` for the 15-minute job.
 - Remove `NEXT_PUBLIC_ALLOW_TEST_GMAIL` in Vercel when Gmail testing ends.
-- Push branch `ADFTTFU` and open a PR when ready (`dev` is protected).
+- Push `ADFTTFU` and open a PR to `dev` when ready.
 
 ---
 
