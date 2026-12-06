@@ -93,7 +93,7 @@ export function ReviewQuestDialogBody({ title, category, description, reward, pi
 
       {error && <div className="mx-5 mb-4 sm:mx-7"><FormNotice>{error}</FormNotice></div>}
 
-      <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-border bg-white px-5 py-4 sm:flex-row sm:justify-end sm:px-7">
+      <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-border bg-card px-5 py-4 sm:flex-row sm:justify-end sm:px-7">
         <button type="button" disabled={submitting} onClick={onBack} className="btn-outline w-full sm:w-auto">Go back and edit</button>
         <button type="button" disabled={submitting} onClick={onConfirm} className="btn-primary w-full sm:w-auto">{submitting ? "Uploading and posting…" : "Confirm and post"}</button>
       </div>

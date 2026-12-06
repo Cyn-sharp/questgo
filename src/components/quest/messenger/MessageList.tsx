@@ -22,7 +22,7 @@ export function MessageList({ messages, uid, otherName }: { messages: Message[];
               </div>
             )}
             <div className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-[82%] rounded-card px-4 py-2.5 sm:max-w-[75%] ${mine ? "rounded-br-md bg-maroon text-white" : "rounded-bl-md border border-dark/10 bg-white text-dark shadow-xs"}`}>
+              <div className={`max-w-[82%] rounded-card px-4 py-2.5 sm:max-w-[75%] ${mine ? "rounded-br-md bg-maroon text-white" : "rounded-bl-md border-[1.5px] border-dark bg-card text-dark shadow-xs"}`}>
                 {!sameSender && <span className={`mb-0.5 block text-xs font-semibold ${mine ? "text-parchment" : "text-maroon"}`}>{mine ? "You" : otherName}</span>}
                 <p className="whitespace-pre-wrap break-words text-md leading-relaxed">{message.text}</p>
                 <time className={`mt-1 block text-right font-mono text-2xs ${mine ? "text-white/75" : "text-muted"}`}>{messageTime(message.createdAt)}</time>

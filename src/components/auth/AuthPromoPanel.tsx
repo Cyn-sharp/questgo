@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { PinMark } from "@/components/ui/BrandMark";
 import { AnimatePresence, m } from "framer-motion";
 import { usePathname } from "next/navigation";
 
@@ -52,13 +52,7 @@ export function AuthPromoPanel() {
       aria-label="QuestGo community highlights"
     >
       <header className="inline-flex items-center gap-3 sm:gap-4">
-        <div
-          className="relative h-[52px] w-[52px] shrink-0 overflow-hidden rounded-xl bg-maroon sm:h-[60px] sm:w-[60px]"
-          role="img"
-          aria-label="QuestGo logo"
-        >
-          <Image src="/logo.svg" alt="" fill sizes="60px" className="object-contain" />
-        </div>
+        <PinMark size={56} />
         <div className="inline-flex min-w-0 flex-col gap-0.5">
           <span className="font-display text-xl font-extrabold text-white sm:text-2xl">QuestGo</span>
           <span

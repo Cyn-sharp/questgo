@@ -18,6 +18,7 @@ import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { useQuestNotifications } from "@/components/quest/QuestNotifications";
 import { unreadLabel } from "@/lib/quests/conversations";
 import { PALETTE_EVENT } from "@/components/layout/CommandPalette";
+import { ModeSwitch } from "@/components/layout/ModeSwitch";
 
 // --- MARKETING NAVBAR (Unauthenticated / Public Landing Page) ---
 // Anchors use /#path so they work from every subroute.
@@ -57,7 +58,7 @@ export const HeaderContainer = (): ReactElement => {
   }, [isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 flex w-full flex-col items-start border-b border-white/[0.08] bg-dark/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 flex w-full flex-col items-start border-b-[1.5px] border-dark bg-maroon">
       <div className="mx-auto flex h-16 w-full max-w-screen-2xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
         <Link href="/#home" aria-label="QuestGo CIT-U Campus home" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
           <BrandMark />
@@ -87,7 +88,7 @@ export const HeaderContainer = (): ReactElement => {
           </Link>
           <Link
             href="/register"
-            className="hidden h-10 items-center justify-center rounded-xl bg-gold px-4 text-sm font-semibold text-dark shadow-brand transition hover:bg-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-dark sm:inline-flex"
+            className="hidden h-10 items-center justify-center rounded-xl border-[1.5px] border-dark bg-gold px-4 text-sm font-bold text-dark shadow-pin-sm transition hover:-translate-x-px hover:-translate-y-px hover:shadow-pin active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-dark sm:inline-flex"
           >
             Register
           </Link>
@@ -117,7 +118,7 @@ export const HeaderContainer = (): ReactElement => {
             animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
             exit={{ opacity: 0, y: -8, clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
-            className="w-full overflow-hidden border-t border-white/10 bg-dark px-4 pb-4 pt-2 sm:px-6 md:hidden"
+            className="w-full overflow-hidden border-t border-white/15 bg-maroon-dark px-4 pb-4 pt-2 sm:px-6 md:hidden"
           >
             <ul className="flex flex-col gap-1">
               {marketingNavItems.map((item) => (
@@ -204,7 +205,7 @@ export const Navbar = (): ReactElement => {
   return (
     // Shown at every width: phones get the brand and avatar (links live in the bottom bar),
     // tablets and up get the full link row.
-    <header className="sticky top-0 z-[62] w-full border-b border-white/[0.08] bg-dark/95 backdrop-blur-md">
+    <header className="sticky top-0 z-[62] w-full border-b-[1.5px] border-dark bg-maroon">
       <div className="mx-auto flex h-16 w-full max-w-screen-2xl items-center gap-4 px-4 sm:px-6 lg:px-10">
         <Link href="/dashboard" aria-label="QuestGo home" className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
           <BrandMark />
@@ -217,7 +218,7 @@ export const Navbar = (): ReactElement => {
                 {item.href === "/requests" ? (
                   <NavLink href={item.href} active={isActive(item.href)} label={unreadLabel(item.label, unreadCount)}>
                     {item.label}
-                    <UnreadBadge count={unreadCount} className="ml-1.5 ring-dark" />
+                    <UnreadBadge count={unreadCount} className="ml-1.5 ring-maroon" />
                   </NavLink>
                 ) : (
                   <NavLink href={item.href} active={isActive(item.href)}>{item.label}</NavLink>
@@ -243,6 +244,7 @@ export const Navbar = (): ReactElement => {
             <Search aria-hidden className="h-4 w-4" />
             <kbd className="font-mono text-2xs">Ctrl K</kbd>
           </button>
+          <ModeSwitch />
           <NotificationBell />
           <Link
             href="/profile"

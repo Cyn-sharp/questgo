@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandMark } from "@/components/ui/BrandMark";
 import Link from "next/link";
 
 const exploreLinks = [
@@ -19,16 +19,7 @@ export const Footer = () => {
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-12 px-6 md:px-16 py-12 md:py-16 max-w-screen-2xl mx-auto">
         <div className="flex flex-col gap-4 max-w-sm">
           <Link href="/#home" className="inline-flex items-center gap-3">
-            <Image
-              src="/logo.svg"
-              alt="QuestGo logo"
-              width={36}
-              height={36}
-              className="rounded-control object-contain"
-            />
-            <span className="font-bold text-xl tracking-tight text-white">
-              QuestGo
-            </span>
+            <BrandMark subtitle={false} />
           </Link>
           <p className="font-normal text-sm leading-relaxed text-gold-bright">
             Turn Tasks Into Opportunities. Cebu Institute of Technology -

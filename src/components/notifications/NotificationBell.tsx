@@ -83,10 +83,9 @@ function BellMenu({ uid }: { uid: string }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-            className="fixed inset-x-4 top-[4.75rem] z-50 flex max-h-[calc(100dvh-6rem)] flex-col origin-top overflow-hidden rounded-2xl border border-white/15 bg-dark text-white shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.75rem)] sm:w-[23rem] sm:max-h-[min(32rem,calc(100dvh-6rem))] sm:origin-top-right"
+            className="fixed inset-x-4 top-[4.75rem] z-50 flex max-h-[calc(100dvh-6rem)] flex-col origin-top overflow-hidden rounded-2xl border border-white/15 bg-dark text-white shadow-pin sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.75rem)] sm:w-[23rem] sm:max-h-[min(32rem,calc(100dvh-6rem))] sm:origin-top-right"
           >
             {/* Gold hairline, like the bottom bar's specular edge */}
-            <div aria-hidden className="pointer-events-none absolute left-[10%] right-[10%] top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
             <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-40 w-40 rounded-full bg-maroon/30 blur-3xl" />
 
             <header className="relative flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3.5">

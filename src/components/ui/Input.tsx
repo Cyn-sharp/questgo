@@ -16,8 +16,8 @@ export const fieldBox = (invalid = false) =>
     "w-full rounded-control border font-sans text-md text-dark outline-none transition-colors placeholder:text-muted/80",
     "disabled:cursor-not-allowed disabled:opacity-60",
     invalid
-      ? "border-danger/60 bg-danger-bg focus:border-danger focus:bg-white focus:ring-2 focus:ring-danger/20"
-      : "border-field bg-cream focus:border-maroon focus:bg-white focus:ring-2 focus:ring-maroon/20",
+      ? "border-danger/60 bg-danger-bg focus:border-danger focus:bg-card focus:ring-2 focus:ring-danger/20"
+      : "border-field bg-cream focus:border-maroon focus:bg-card focus:ring-2 focus:ring-maroon/20",
   );
 
 const describedBy = (id: string, hint?: ReactNode, error?: string) =>

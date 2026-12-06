@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <main className="flex min-h-dvh items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-card border border-dark/10 bg-white p-6 text-center text-dark shadow-pin sm:p-8">
+      <div className="w-full max-w-md rounded-card border-[1.5px] border-dark bg-card p-6 text-center text-dark shadow-pin sm:p-8">
         <Image src="/mascot/pose-think.png" alt="" width={120} height={120} className="mx-auto h-28 w-auto" priority />
         <p className="mt-4 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-muted">404</p>
         <h1 className="mt-1 font-display text-2xl font-bold text-maroon">This page took a wrong turn</h1>

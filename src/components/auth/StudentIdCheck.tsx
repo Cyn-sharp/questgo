@@ -80,7 +80,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
 
   return (
     <section
-      className="mt-6 rounded-2xl border border-border bg-white p-6 text-center shadow-sm sm:p-8"
+      className="mt-6 rounded-2xl border border-border bg-card p-6 text-center shadow-sm sm:p-8"
       aria-labelledby="id-check-heading"
     >
       <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-maroon">
@@ -143,7 +143,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
             className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-cream active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon disabled:opacity-60 ${photo ? "border-maroon bg-cream" : "border-maroon/30 bg-cream"}`}
             aria-label="Choose a photo of your CIT-U ID"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card">
               <IdCard className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1">
@@ -169,7 +169,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
           type="button"
           onClick={sendPhoto}
           disabled={busy}
-          className="mx-auto mt-4 block h-11 w-full max-w-md rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+          className="mx-auto mt-4 block h-11 w-full max-w-md rounded-lg bg-maroon font-sans text-xs font-semibold text-white border-[1.5px] border-dark shadow-pin-sm transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
           {isUploading ? "SENDING..." : view === "missing" ? "SEND ID PHOTO" : "SEND NEW PHOTO"}
         </button>

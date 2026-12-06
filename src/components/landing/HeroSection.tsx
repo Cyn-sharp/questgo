@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useRef, useState } from "react";
 import { QuestCard } from "./QuestCard";
 import { Money } from "@/components/ui/Money";
@@ -81,60 +82,11 @@ const FloatingCard = ({
             animation: dragging ? "none" : `float ${duration}s ease-in-out ${delay}s infinite`,
           }}
         >
-          <div className="glass-shine rounded-lg px-4 py-3" style={{ width }}>
+          <div className="paper-shine rounded-xl px-4 py-3" style={{ width }}>
             {children}
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .glass-shine {
-          position: relative;
-          overflow: hidden;
-          isolation: isolate;
-          background: rgba(255, 255, 255, 0.9);
-          backdrop-filter: blur(14px) saturate(180%);
-          -webkit-backdrop-filter: blur(14px) saturate(180%);
-          border: 1px solid rgba(255, 255, 255, 0.7);
-          box-shadow:
-            0 10px 26px -12px rgba(22, 20, 20, 0.25),
-            inset 0 1px 0 rgba(255, 255, 255, 0.9);
-        }
-        .glass-shine::after {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 55%;
-          height: 100%;
-          background: linear-gradient(
-            105deg,
-            transparent 20%,
-            rgba(255, 255, 255, 0.95) 50%,
-            transparent 80%
-          );
-          transform: translateX(-160%) skewX(-18deg);
-          pointer-events: none;
-        }
-        @media (hover: hover) {
-          .glass-shine:hover::after {
-            animation: glass-sweep 1.3s ease forwards;
-          }
-        }
-        @keyframes glass-sweep {
-          to {
-            transform: translateX(260%) skewX(-18deg);
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .glass-shine {
-            animation: none !important;
-          }
-          .glass-shine::after {
-            display: none;
-          }
-        }
-      `}</style>
     </div>
   );
 };
@@ -155,10 +107,7 @@ export const HeroSection = () => {
     if (!rect) return;
     const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    target.current = {
-      x: Math.max(-1, Math.min(1, x)),
-      y: Math.max(-1, Math.min(1, y)),
-    };
+    target.current = { x: Math.max(-1, Math.min(1, x)), y: Math.max(-1, Math.min(1, y)) };
     if (rafId.current == null) rafId.current = requestAnimationFrame(flush);
   };
 
@@ -173,180 +122,110 @@ export const HeroSection = () => {
       ref={sectionRef}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      className="relative w-full bg-transparent px-4 sm:px-6 md:px-16 py-12 md:py-24 overflow-hidden"
+      className="grid-paper relative w-full overflow-hidden border-b-[1.5px] border-dark bg-cream px-4 pb-16 pt-10 sm:px-6 md:px-12 md:pb-24 md:pt-14"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8 items-center relative z-10">
-        {/* Text column — static text, no vertical movement on touch */}
-        <div className="flex flex-col items-start gap-4 sm:gap-6 max-w-xl text-left">
-          <div className="animate-fade-up inline-flex items-center gap-2 bg-white/10 border border-white/10 px-3.5 py-1.5 rounded-full">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#c9a227"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="M9 12l2 2 4-4" />
-            </svg>
-            <span className="font-semibold text-xs sm:text-xs tracking-[0.08em] uppercase text-parchment">
-              Exclusive to verified CIT-U students
-            </span>
-          </div>
-
-          <h1 className="animate-fade-up delay-100 font-extrabold text-3xl sm:text-5xl md:text-6xl leading-[1.1] tracking-tight text-white">
-            <span>Turn Tasks Into </span>
-            <span className="text-gold-bright">Opportunities</span>
-          </h1>
-
-          <p className="animate-fade-up delay-200 font-normal text-sm sm:text-base md:text-lg leading-relaxed text-cream/85 max-w-md">
-            Need a quick favor? Post a Quest. Want to earn extra cash? Complete
-            one. QuestGo connects CIT-U students who need help with everyday
-            tasks with verified students who are ready to help.
+      <div className="relative z-10 mx-auto grid max-w-[1400px] grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-12">
+        {/* Headline */}
+        <div className="lg:col-span-7">
+          <p className="animate-fade-up inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-maroon">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-maroon animate-soft-pulse" />
+            CIT-U campus errands · for verified students
           </p>
 
-          {/* CTA buttons — only these drift slightly with the mouse */}
+          <h1 className="hd mt-5 text-dark" style={{ fontSize: "clamp(3.4rem, 9.4vw, 8.6rem)" }}>
+            <span className="line-mask"><span style={{ ["--d" as string]: "100ms" }}>Pin it.</span></span>
+            <span className="line-mask"><span style={{ ["--d" as string]: "230ms" }}>Someone will</span></span>
+            <span className="line-mask">
+              <span style={{ ["--d" as string]: "360ms" }}>
+                <span className="relative inline-block">
+                  <span className="lt text-maroon" style={{ fontSize: "1.04em" }}>run</span>
+                  <svg viewBox="0 0 160 30" preserveAspectRatio="none" aria-hidden className="absolute -bottom-[0.1em] -left-[0.04em] h-[0.2em] w-[calc(100%+0.1em)]" fill="none">
+                    <path className="pen" pathLength={1} style={{ ["--d" as string]: "1000ms" }} d="M3 20 C40 6, 90 4, 156 14" stroke="#e0b33a" strokeWidth="7" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                  </svg>
+                </span>{" "}
+                it.
+              </span>
+            </span>
+          </h1>
+
+          <p className="animate-fade-up delay-300 mt-8 max-w-md text-md leading-relaxed text-dark sm:text-lg">
+            Need a quick favor? Post a quest. Want extra cash? Run one. QuestGo connects CIT-U students who need help with everyday errands to verified students who are free to do them.
+          </p>
+
           <div
-            style={{
-              transform: `translate3d(${mouse.x * 6}px, ${mouse.y * 4}px, 0)`,
-              transition: "transform 0.25s ease-out",
-            }}
-            className="w-full sm:w-auto"
+            className="animate-fade-up delay-300 mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
+            style={{ transform: `translate3d(${mouse.x * 6}px, ${mouse.y * 4}px, 0)`, transition: "transform 0.25s ease-out" }}
           >
-            <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-2">
-              <Link
-                href="/login"
-                className="inline-flex items-center justify-center gap-2 bg-gold active:scale-95 text-dark px-6 py-3.5 rounded-xl font-bold text-md shadow-brand transition-surface duration-200"
-              >
-                Find a Quest
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M5 12h14" />
-                  <path d="M12 5l7 7-7 7" />
-                </svg>
-              </Link>
-              <Link
-                href="/login"
-                className="inline-flex items-center justify-center border-2 border-solid border-white/20 active:scale-95 text-white px-6 py-3.5 rounded-xl transition-surface duration-200 font-semibold text-md"
-              >
-                Post a Quest
-              </Link>
-            </div>
+            <Link
+              href="/login"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-control border-[1.5px] border-dark bg-gold px-6 py-3.5 text-md font-bold text-dark shadow-pin-sm transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-pin active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+            >
+              Find a quest
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex min-h-12 items-center justify-center rounded-control border-[1.5px] border-dark bg-card px-6 py-3.5 text-md font-bold text-dark shadow-pin-sm transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-pin active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+            >
+              Post a quest
+            </Link>
           </div>
         </div>
 
-        {/* Stage for the floating card cluster — cards stack and adapt nicely on mobile */}
-        <div className="relative flex justify-center md:justify-end py-8 md:py-16 px-2 w-full max-w-lg mx-auto md:max-w-none">
-          {/* Reward payout — top-left */}
-          <div className="animate-fade-up delay-200 absolute left-0 top-0 sm:left-4 z-10 scale-90 sm:scale-100">
-            <FloatingCard
-              width={150}
-              rotate={-6}
-              duration={5}
-              delay={0}
-              mouseX={mouse.x}
-              mouseY={mouse.y}
-              depth={0.6}
-            >
-              <p className="text-xs font-bold tracking-[0.06em] uppercase text-gold-deep">
-                Quest reward
-              </p>
-              <p className="mt-0.5 font-extrabold text-lg text-maroon">
-                <Money amount="250.00" />
-              </p>
-              <p className="mt-0.5 text-xs text-muted font-medium leading-tight">
-                Print &amp; deliver docs
-              </p>
-            </FloatingCard>
-          </div>
-
-          {/* Verified helper — top-right */}
-          <div className="animate-fade-up delay-300 absolute right-0 top-4 sm:right-4 z-20 scale-90 sm:scale-100">
-            <FloatingCard
-              width={160}
-              rotate={4}
-              duration={6}
-              delay={0.5}
-              mouseX={mouse.x}
-              mouseY={mouse.y}
-              depth={0.8}
-            >
-              <div className="flex items-center gap-2">
-                <div className="h-6 w-6 rounded-full flex items-center justify-center text-xs font-bold bg-maroon/10 text-maroon">
-                  MJ
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-dark leading-tight">Abejo C.</p>
-                  <p className="text-xs font-semibold text-gold-deep leading-tight">BS CpE</p>
-                </div>
-              </div>
-              <div className="mt-1.5 flex items-center gap-1">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="#c9a227">
-                  <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 6.9L12 17.3 5.7 20.8l1.7-6.9L2 9.2l7.1-.6z" />
-                </svg>
-                <span className="text-xs font-bold text-muted">4.9 · 32 quests</span>
-              </div>
-            </FloatingCard>
-          </div>
-
-          {/* Quest completed — bottom-left */}
-          <div className="animate-fade-up delay-300 absolute left-2 bottom-0 sm:left-6 z-20 scale-90 sm:scale-100">
-            <FloatingCard
-              width={140}
-              rotate={4}
-              duration={4.5}
-              delay={0.9}
-              mouseX={mouse.x}
-              mouseY={mouse.y}
-              depth={0.7}
-            >
-              <div className="flex items-center gap-1">
-                <div className="h-3.5 w-3.5 rounded-full bg-success flex items-center justify-center shrink-0">
-                  <svg
-                    width="8"
-                    height="8"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="white"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M20 6L9 17l-5-5" />
-                  </svg>
-                </div>
-                <span className="text-xs font-extrabold tracking-[0.04em] uppercase text-success">
-                  Completed
-                </span>
-              </div>
-              <p className="mt-0.5 text-xs font-bold leading-tight text-dark">
-                Printing - GLE - BUILDING
-              </p>
-            </FloatingCard>
-          </div>
-
-          {/* Main card — centers perfectly and scales down gracefully on small devices */}
+        {/* Stage: floating cards, the Print CPE ticket in the middle */}
+        <div className="relative mx-auto flex min-h-[520px] w-full max-w-md items-center justify-center lg:col-span-5 lg:max-w-none">
           <div
-            className="relative z-15 scale-95 sm:scale-100 w-full flex justify-center"
+            className="relative z-10 flex w-full justify-center"
             style={{
-              transform: `perspective(900px) rotateX(${-mouse.y * 4}deg) rotateY(${
-                mouse.x * 4
-              }deg) translate3d(${mouse.x * 8}px, ${mouse.y * 8}px, 0)`,
+              transform: `perspective(900px) rotateX(${-mouse.y * 4}deg) rotateY(${mouse.x * 4}deg) translate3d(${mouse.x * 8}px, ${mouse.y * 8}px, 0)`,
               transition: "transform 0.25s ease-out",
             }}
           >
-            <QuestCard />
+            <div className="pin-land" style={{ ["--d" as string]: "450ms" }}>
+              <QuestCard />
+            </div>
+          </div>
+
+          <div className="pin-land absolute left-0 top-2 z-20 scale-90 sm:scale-100 lg:-left-6" style={{ ["--d" as string]: "700ms" }}>
+            <FloatingCard width={156} rotate={-6} duration={5} delay={0} mouseX={mouse.x} mouseY={mouse.y} depth={0.6}>
+              <p className="font-mono text-2xs font-medium uppercase tracking-[0.1em] text-gold-ink">Quest reward</p>
+              <p className="mt-0.5 text-xl font-medium text-maroon"><Money amount="250.00" /></p>
+              <p className="mt-0.5 text-xs font-semibold leading-tight text-muted">Print &amp; deliver docs</p>
+            </FloatingCard>
+          </div>
+
+          <div className="pin-land absolute right-0 top-10 z-20 scale-90 sm:scale-100 lg:-right-2" style={{ ["--d" as string]: "850ms" }}>
+            <FloatingCard width={168} rotate={4} duration={6} delay={0.5} mouseX={mouse.x} mouseY={mouse.y} depth={0.8}>
+              <div className="flex items-center gap-2">
+                <div className="flex h-7 w-7 items-center justify-center rounded-full border-[1.5px] border-dark bg-gold text-xs font-extrabold text-dark">AC</div>
+                <div>
+                  <p className="text-xs font-bold leading-tight text-dark">Abejo C.</p>
+                  <p className="font-mono text-2xs font-medium leading-tight text-gold-ink">BS CpE</p>
+                </div>
+              </div>
+              <div className="mt-2 flex items-center gap-1">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="#e0b33a" stroke="#1b1416" strokeWidth="2" aria-hidden>
+                  <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 6.9L12 17.3 5.7 20.8l1.7-6.9L2 9.2l7.1-.6z" />
+                </svg>
+                <span className="font-mono text-2xs font-medium text-dark">4.9 · 32 quests</span>
+              </div>
+            </FloatingCard>
+          </div>
+
+          <div className="pin-land absolute bottom-4 left-2 z-20 scale-90 sm:scale-100 lg:left-0" style={{ ["--d" as string]: "1000ms" }}>
+            <FloatingCard width={150} rotate={4} duration={4.5} delay={0.9} mouseX={mouse.x} mouseY={mouse.y} depth={0.7}>
+              <div className="flex items-center gap-1.5">
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-success">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 6L9 17l-5-5" /></svg>
+                </span>
+                <span className="font-mono text-2xs font-medium uppercase tracking-[0.08em] text-success">Completed</span>
+              </div>
+              <p className="mt-1 text-xs font-bold leading-tight text-dark">Printing · GLE Building</p>
+            </FloatingCard>
+          </div>
+
+          <div className="stamp-slap pointer-events-none absolute bottom-6 right-2 z-30 rounded-md border-[3px] border-maroon px-3 py-1.5 font-mono text-sm font-medium uppercase tracking-[0.14em] text-maroon" style={{ ["--d" as string]: "1700ms" }}>
+            Done ✓
           </div>
         </div>
       </div>

@@ -230,7 +230,7 @@ export function RegisterForm() {
         </header>
 
         <form
-          className="flex flex-col gap-4 rounded-card border border-dark/10 bg-white p-5 shadow-pin-sm sm:p-6"
+          className="flex flex-col gap-4 rounded-card border-[1.5px] border-dark bg-card p-5 shadow-pin-sm sm:p-6"
           onSubmit={handleSubmit}
           noValidate
           aria-describedby={formMessage ? "registration-status" : undefined}
@@ -325,7 +325,7 @@ export function RegisterForm() {
                 aria-describedby={fieldErrors.idPhoto ? "student-id-help idPhoto-error" : "student-id-help"}
                 id="student-id-button"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card">
                   <span className="h-5 w-5">
                     <IdCardIcon />
                   </span>

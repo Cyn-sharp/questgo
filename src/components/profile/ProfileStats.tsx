@@ -15,7 +15,7 @@ export function ProfileStats({ completed, posted, earnings }: { completed: numbe
         const Icon = stat.icon;
         return (
           <ScrollReveal key={stat.label} delayMs={i * 80} variant="scale">
-            <article className="h-full rounded-card border border-dark/10 bg-white p-3 shadow-pin-sm sm:p-5">
+            <article className="h-full rounded-card border-[1.5px] border-dark bg-card p-3 shadow-pin-sm sm:p-5">
               <div className={`mb-2 flex h-8 w-8 items-center justify-center rounded-control sm:mb-3 sm:h-10 sm:w-10 ${stat.bg}`}>
                 <Icon aria-hidden className={`h-4 w-4 sm:h-5 sm:w-5 ${stat.color}`} />
               </div>

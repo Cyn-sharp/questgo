@@ -9,7 +9,7 @@ export function ProfileHero({ name, course, rating, ratingCount, photo, verified
 }) {
   const rated = rating !== undefined && ratingCount !== 0;
   return (
-    <section className="relative mb-5 overflow-hidden rounded-card border border-dark/10 bg-white shadow-pin">
+    <section className="relative mb-5 overflow-hidden rounded-card border-[1.5px] border-dark bg-card shadow-pin">
       <div aria-hidden className="relative h-16 bg-maroon sm:h-20">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_40%,rgb(201_162_39/0.28),transparent_55%)]" />
         <p className="absolute right-4 top-3 font-mono text-2xs font-bold uppercase tracking-[0.2em] text-parchment/70">CIT-U · QuestGo</p>

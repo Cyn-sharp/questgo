@@ -71,7 +71,7 @@ export default function AdminAuditPage() {
             type="button"
             onClick={() => void refresh()}
             disabled={status === "loading"}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon disabled:opacity-50"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-300 bg-card px-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon disabled:opacity-50"
           >
             <RefreshCw size={15} aria-hidden="true" /> Refresh
           </button>
@@ -92,7 +92,7 @@ export default function AdminAuditPage() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setFilter(option.id)}
-                  className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon ${active ? "border-maroon bg-maroon text-white" : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"}`}
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon ${active ? "border-maroon bg-maroon text-white" : "border-slate-300 bg-card text-slate-700 hover:border-slate-400"}`}
                 >
                   {option.label}
                   <span className={`rounded-full px-1.5 text-xs ${active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}`}>{counts[option.id] ?? 0}</span>

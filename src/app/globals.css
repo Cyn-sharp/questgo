@@ -5,18 +5,18 @@
    ========================================================= */
 
 @theme {
-  --color-cream: #fbf8f0;
-  --color-dark: #161414;
+  --color-cream: #f7f1e4;
+  --color-dark: #1b1416;
   --color-maroon: #7a1f32;
   --color-maroon-light: #942940;
   --color-maroon-dark: #5f1727;
   --color-maroon-deep: #380913;
-  --color-gold: #c9a227;
+  --color-gold: #e0b33a;
   --color-gold-deep: #8a6a1f;
   /* Gold for TEXT: bright on maroon/dark surfaces (5.7:1 on maroon), ink on white/cream (6.3:1).
      --color-gold stays for fills, borders and decoration only. */
-  --color-gold-bright: #e3bf45;
-  --color-gold-ink: #7a5b12;
+  --color-gold-bright: #e0b33a;
+  --color-gold-ink: #7a5a12;
   --color-gold-star: #a8820f;
   --color-field: #8d8984;
   --color-parchment: #f6ecc8;
@@ -25,7 +25,10 @@
   --color-border: #e5e0d8;
   --color-white: #ffffff;
   /* Paper and status tones. --color-cream is the one warm "paper" off-white. */
-  --color-surface-2: #f4f2ef;
+  --color-surface-2: #efe7d6;
+  --color-paper-2: #efe7d6;
+  --color-card: #fffdf8;
+  --color-ink: #1b1416;
   --color-line: #e8e7e3;
   --color-maroon-wash: #fdf0f2;
   --color-success: #1f7a4c;
@@ -34,7 +37,7 @@
   --color-danger-bg: #fdecec;
 
   /* One name per font: display for headings, sans for body/UI, mono for numbers. */
-  --font-sans: var(--font-inter-face), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hanken-face), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage-face), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-face), ui-monospace, "Cascadia Mono", monospace;
 
@@ -63,8 +66,8 @@
   --shadow-md: 0 8px 24px rgb(22 20 20 / 0.12);
   --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.3);
   --shadow-brand: 0 8px 18px rgb(122 31 50 / 0.22);
-  --shadow-pin: 4px 4px 0 rgb(56 9 19 / 0.55);
-  --shadow-pin-sm: 2px 2px 0 rgb(56 9 19 / 0.45);
+  --shadow-pin: 4px 4px 0 #1b1416;
+  --shadow-pin-sm: 3px 3px 0 #1b1416;
   --shadow-card: var(--shadow-sm);
   --shadow-glow: var(--shadow-brand);
   --shadow-red-glow: var(--shadow-lg);
@@ -91,24 +94,9 @@
     margin: 0;
     min-height: 100dvh;
     overflow-x: clip;
-    background-color: #4f101d;
+    background-color: var(--color-cream);
     color: var(--color-dark);
     @apply font-sans font-normal text-base leading-relaxed;
-  }
-
-  /* Fixed gradient lives on a pseudo-element: background-attachment: fixed
-     forces a full repaint on every scroll frame on mobile browsers. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(circle at 10% 15%, rgba(186, 45, 73, 0.35) 0%, transparent 45%),
-      radial-gradient(circle at 90% 65%, rgba(201, 162, 39, 0.18) 0%, transparent 40%),
-      radial-gradient(circle at 50% 90%, rgba(122, 31, 50, 0.45) 0%, transparent 50%),
-      linear-gradient(160deg, #4f101d 0%, #7a1f32 35%, #5f1727 70%, #2f0710 100%);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -167,26 +155,26 @@
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-control px-5 py-3.5
       font-semibold text-md min-h-[48px];
-    border: 1.5px solid var(--color-maroon-deep);
-    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    border: 1.5px solid var(--color-dark);
+    box-shadow: var(--shadow-pin-sm);
+    transition: transform 120ms cubic-bezier(0.3, 0.7, 0.3, 1), box-shadow 120ms cubic-bezier(0.3, 0.7, 0.3, 1), background-color 150ms ease;
   }
 
   .btn-primary {
-    color: var(--color-white);
+    color: var(--color-cream);
     background-color: var(--color-maroon);
   }
 
   .btn-outline {
-    color: var(--color-maroon);
-    background-color: var(--color-white);
-    border-color: var(--color-maroon);
+    color: var(--color-dark);
+    background-color: var(--color-card);
   }
 
   @media (hover: hover) {
     .btn-primary:hover,
     .btn-outline:hover {
       transform: translate(-1px, -1px);
-      box-shadow: var(--shadow-pin-sm);
+      box-shadow: var(--shadow-pin);
     }
 
     .btn-outline:hover {
@@ -196,7 +184,7 @@
 
   .btn-primary:active,
   .btn-outline:active {
-    transform: translate(0, 0);
+    transform: translate(3px, 3px);
     box-shadow: none;
   }
 
@@ -215,8 +203,8 @@
 
   /* A paper note pinned to the board. */
   .card-surface {
-    @apply rounded-card border bg-white;
-    border-color: rgb(22 20 20 / 0.15);
+    @apply rounded-card bg-card;
+    border: 1.5px solid var(--color-dark);
     box-shadow: var(--shadow-pin);
   }
 
@@ -235,8 +223,8 @@
     position: relative;
     padding: var(--ticket-pad);
     border-radius: var(--radius-card);
-    border: 1px solid rgb(22 20 20 / 0.15);
-    background-color: var(--color-white);
+    border: 1.5px solid var(--color-dark);
+    background-color: var(--color-card);
     box-shadow: var(--shadow-pin);
     transition: transform 150ms ease, box-shadow 150ms ease;
   }
@@ -250,7 +238,7 @@
   @media (hover: hover) {
     .ticket:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 rgb(56 9 19 / 0.6);
+      box-shadow: 6px 6px 0 var(--color-dark);
     }
   }
 
@@ -268,8 +256,8 @@
     width: 16px;
     height: 16px;
     border-radius: 9999px;
-    background-color: var(--color-maroon-dark);
-    box-shadow: inset 0 0 0 1px rgb(22 20 20 / 0.15);
+    background-color: var(--color-cream);
+    box-shadow: inset 0 0 0 1.5px var(--color-dark);
   }
 
   .perforation::before {
@@ -658,3 +646,116 @@ select:focus-visible {
   100% { opacity: 1; transform: translateY(0) rotate(0); }
 }
 @media (prefers-reduced-motion: reduce) { .mascot-bob { animation: none; } }
+
+/* =========================================================
+   LANDING: poster type, pen mark, pins that land, paper cards
+   ========================================================= */
+
+.hd {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 78;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+  word-spacing: 0.08em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.lt {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100;
+  font-weight: 200;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(rgb(27 20 22 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(27 20 22 / 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.grid-maroon {
+  background-image:
+    linear-gradient(rgb(247 241 228 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(247 241 228 / 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Headline lines rise out of a mask, one after another. */
+.line-mask { display: block; overflow: hidden; padding: 0.04em 0.06em 0.1em; margin: -0.04em -0.06em -0.1em; }
+.line-mask > span { display: block; transform: translateY(110%); animation: line-rise 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: var(--d, 0ms); }
+@keyframes line-rise { to { transform: translateY(0); } }
+
+/* The gold pen stroke draws itself under the emphasised word. */
+.pen { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pen-draw 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: var(--d, 1000ms); }
+@keyframes pen-draw { to { stroke-dashoffset: 0; } }
+
+/* Cards land on the board like pins being pressed in. */
+.pin-land { opacity: 0; animation: pin-land 0.75s cubic-bezier(0.3, 0.7, 0.3, 1) forwards; animation-delay: var(--d, 0ms); }
+@keyframes pin-land {
+  0% { opacity: 0; transform: translateY(-56px) scale(1.18) rotate(-5deg); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+
+/* A rubber stamp slapped on. */
+.stamp-slap { opacity: 0; animation: stamp-slap 0.45s cubic-bezier(0.3, 0.7, 0.3, 1) forwards; animation-delay: var(--d, 1600ms); }
+@keyframes stamp-slap {
+  0% { opacity: 0; transform: scale(2.4) rotate(-18deg); }
+  70% { opacity: 1; transform: scale(0.94) rotate(-7deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-7deg); }
+}
+
+/* Paper cards: ink edge, hard shadow, and a light sheen across on hover. */
+.paper-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-card);
+  border: 1.5px solid var(--color-dark);
+  box-shadow: var(--shadow-pin-sm);
+}
+
+.paper-shine::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 34%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(224 179 58 / 0.35), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+}
+
+@media (hover: hover) {
+  .paper-shine:hover::after { animation: paper-sweep 1.1s ease forwards; }
+}
+@keyframes paper-sweep { to { transform: translateX(380%) skewX(-18deg); } }
+
+/* Tickets on the landing lift and straighten on hover. */
+.note-card { transition: transform 220ms cubic-bezier(0.3, 0.7, 0.3, 1), box-shadow 220ms cubic-bezier(0.3, 0.7, 0.3, 1); }
+@media (hover: hover) {
+  .note-card:hover { transform: translate(-3px, -4px) rotate(0deg) !important; box-shadow: 8px 8px 0 var(--color-dark); }
+}
+
+@keyframes pin-drop {
+  0% { opacity: 0; transform: translateY(-120px) rotate(-24deg) scale(1.3); }
+  50% { opacity: 1; }
+  62% { transform: translateY(0) rotate(0) scale(1); }
+  74% { transform: translateY(-14px); }
+  86%, 100% { transform: translateY(0); }
+}
+.pin-drop { animation: pin-drop 1.4s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .line-mask > span { transform: none; animation: none; }
+  .pen { stroke-dashoffset: 0; animation: none; }
+  .pin-land, .stamp-slap { opacity: 1; animation: none; }
+  .stamp-slap { transform: rotate(-7deg); }
+  .paper-shine::after { display: none; }
+  .pin-drop { animation: none; }
+}

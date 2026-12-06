@@ -8,7 +8,7 @@ import { useQuestNotifications } from "@/components/quest/QuestNotifications";
 import { NOTIFICATION_CATEGORIES, toggleCategory, type NotificationPrefs } from "@/lib/notifications/preferences";
 import { deviceAlertState, disableDeviceAlerts, enableDeviceAlerts, showDeviceAlert, subscribeDeviceAlerts, type DeviceAlertState } from "@/lib/notifications/device";
 
-const card = "overflow-hidden rounded-card border border-dark/15 bg-white shadow-pin";
+const card = "overflow-hidden rounded-card border border-dark/15 bg-card shadow-pin";
 
 export function NotificationSettings() {
   const { prefs, prefsLoaded, prefsError, savePrefs } = useQuestNotifications();
@@ -28,12 +28,12 @@ export function NotificationSettings() {
 
   return (
     <div className="page-container max-w-3xl py-6 sm:py-10">
-      <Link href="/profile" className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -ml-2 text-sm font-semibold text-white/85 transition hover:bg-white/10 hover:text-white">
+      <Link href="/profile" className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -ml-2 text-sm font-semibold text-maroon transition hover:underline">
         <ArrowLeft className="h-4 w-4" /> Profile
       </Link>
 
       {/* Hero */}
-      <section className="relative mt-3 mb-4 sm:mb-5 overflow-hidden rounded-card border border-dark/15 bg-white shadow-pin">
+      <section className="relative mt-3 mb-4 sm:mb-5 overflow-hidden rounded-card border border-dark/15 bg-card shadow-pin">
         <div className="relative border-b-2 border-dashed border-white/25 bg-maroon px-5 sm:px-6 py-6 sm:py-7 text-white">
           <div className="relative flex items-center gap-4">
             <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
@@ -45,7 +45,7 @@ export function NotificationSettings() {
             </div>
           </div>
         </div>
-        <div className="flex items-start gap-2.5 bg-white px-5 sm:px-6 py-3.5 text-xs sm:text-sm text-muted">
+        <div className="flex items-start gap-2.5 bg-card px-5 sm:px-6 py-3.5 text-xs sm:text-sm text-muted">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold-ink" />
           <p>Unread badges on <span className="font-semibold text-dark">My Quests</span> and <span className="font-semibold text-dark">Messages</span> always stay on, so you never miss a conversation.</p>
         </div>
@@ -93,7 +93,7 @@ export function NotificationSettings() {
                       const selected = prefs.newQuestCategories.includes(category);
                       return (
                         <button key={category} type="button" aria-pressed={selected} onClick={() => update(toggleCategory(prefs, category))}
-                          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs sm:text-sm font-semibold transition-surface duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${selected ? "border-maroon bg-maroon text-white shadow-brand" : "border-subtle bg-white text-muted hover:border-maroon hover:text-maroon"}`}>
+                          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs sm:text-sm font-semibold transition-surface duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${selected ? "border-maroon bg-maroon text-white border-[1.5px] border-dark shadow-pin-sm" : "border-subtle bg-card text-muted hover:border-maroon hover:text-maroon"}`}>
                           {selected && <Check aria-hidden="true" className="h-3.5 w-3.5" />}{category}
                         </button>
                       );
@@ -117,7 +117,7 @@ export function NotificationSettings() {
 
       <DeviceAlerts />
 
-      <p className="mt-6 text-center text-2xs font-medium text-white/60">Alerts work while QuestGo is open in a browser tab.</p>
+      <p className="mt-6 text-center text-2xs font-medium text-muted">Alerts work while QuestGo is open in a browser tab.</p>
     </div>
   );
 }
@@ -186,7 +186,7 @@ function DeviceAlerts() {
             <BellRing className="h-4 w-4 text-gold-ink" /> Check that pop-ups reach you
           </div>
           <button type="button" onClick={test}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-sm font-bold text-white shadow-brand transition-surface duration-300 hover:bg-maroon-dark active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2">
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-sm font-bold text-white border-[1.5px] border-dark shadow-pin-sm transition-surface duration-300 hover:bg-maroon-dark active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2">
             <Send className="h-4 w-4" /> Send a test
           </button>
         </div>

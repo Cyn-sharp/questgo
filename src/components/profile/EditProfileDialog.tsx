@@ -50,7 +50,7 @@ export function EditProfileDialog({ name, course, onSave, onClose }: {
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 420, damping: 30 }}
-        className="rounded-card border border-dark/15 bg-white p-5 text-dark shadow-pin sm:p-6"
+        className="rounded-card border border-dark/15 bg-card p-5 text-dark shadow-pin sm:p-6"
       >
         <h2 id="edit-profile-title" className="font-display text-h3 font-bold text-maroon">Edit profile</h2>
         <p className="mt-1 text-sm text-muted">Runners and requesters see these on your quests.</p>

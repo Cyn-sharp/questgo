@@ -63,7 +63,7 @@ function Shell({ pathname, name, email, children }: ShellProps & { pathname: str
   return (
     <div className="min-h-dvh bg-stone-50 text-slate-900">
       {/* Phones and tablets: a bar pinned to the top of the screen, with the menu button. */}
-      <header className="fixed left-0 right-0 top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-maroon-deep to-slate-900 px-4 text-white lg:hidden">
+      <header className="fixed left-0 right-0 top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-white/10 bg-maroon-deep px-4 text-white lg:hidden">
         <Link href="/admin" aria-label="Admin console home" className={`rounded-lg ${focusRing}`}>
           <BrandMark subtitle={false} />
         </Link>
@@ -83,7 +83,7 @@ function Shell({ pathname, name, email, children }: ShellProps & { pathname: str
           a left column on computers, a full-screen panel under the top bar on phones. */}
       <aside
         id="admin-sidebar"
-        className={`${menuOpen ? "block" : "hidden"} fixed bottom-0 left-0 right-0 top-16 z-40 overflow-y-auto overscroll-contain bg-gradient-to-b from-maroon-deep to-slate-900 text-white lg:right-auto lg:top-0 lg:block lg:w-64 lg:border-r lg:border-white/10`}
+        className={`${menuOpen ? "block" : "hidden"} fixed bottom-0 left-0 right-0 top-16 z-40 overflow-y-auto overscroll-contain bg-maroon-deep text-white lg:right-auto lg:top-0 lg:block lg:w-64 lg:border-r lg:border-white/10`}
       >
         <div className="flex min-h-full flex-col p-5">
           <div className="hidden border-b border-white/15 pb-5 lg:block">
@@ -109,7 +109,7 @@ function Shell({ pathname, name, email, children }: ShellProps & { pathname: str
                           href={href}
                           aria-current={current ? "page" : undefined}
                           onClick={() => setMenuOpen(false)}
-                          className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors motion-reduce:transition-none ${focusRing} ${current ? "bg-white text-maroon shadow-sm" : "text-white/90 hover:bg-white/10 hover:text-white"}`}
+                          className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors motion-reduce:transition-none ${focusRing} ${current ? "bg-card text-maroon shadow-sm" : "text-white/90 hover:bg-white/10 hover:text-white"}`}
                         >
                           <Icon size={18} aria-hidden="true" />
                           {label}

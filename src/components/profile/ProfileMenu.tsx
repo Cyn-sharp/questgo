@@ -28,7 +28,7 @@ export function ProfileMenu({ idStatus, signingOut, signOutError, onSignOut }: {
   idStatus: keyof typeof ID_STATUS_TEXT; signingOut: boolean; signOutError: string; onSignOut: () => void;
 }) {
   return (
-    <nav aria-label="Profile" className="overflow-hidden rounded-card border border-dark/10 bg-white shadow-pin">
+    <nav aria-label="Profile" className="overflow-hidden rounded-card border-[1.5px] border-dark bg-card shadow-pin">
       <ul className="divide-y divide-line">
         {ITEMS.map((item) => {
           const Icon = item.icon;

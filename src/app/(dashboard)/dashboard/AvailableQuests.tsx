@@ -60,14 +60,14 @@ export default function AvailableQuests() {
   return (
     <section className="bg-transparent">
       <div className="page-container py-10 sm:py-12 lg:py-14">
-        {hasError && <p role="alert" className="text-white">Unable to load quests. <button onClick={retry} className="underline">Retry</button></p>}
+        {hasError && <p role="alert" className="text-dark">Unable to load quests. <button onClick={retry} className="underline">Retry</button></p>}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6 sm:mb-8">
           <ScrollReveal>
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white mb-1">
+              <h2 className="text-xl sm:text-2xl font-bold text-dark mb-1">
                 Available Quests Near You
               </h2>
-              <p className="text-xs sm:text-sm text-parchment/85">
+              <p className="text-xs sm:text-sm text-muted">
                 Active quests on campus waiting for a runner
               </p>
             </div>
@@ -76,7 +76,7 @@ export default function AvailableQuests() {
           <ScrollReveal delayMs={100}>
             <Link
               href="/quests"
-              className="text-gold-bright font-semibold text-sm inline-flex items-center gap-1 hover:underline shrink-0 transition-surface duration-300 hover:-translate-y-0.5 active:scale-95"
+              className="text-maroon font-semibold text-sm inline-flex items-center gap-1 hover:underline shrink-0 transition-surface duration-300 hover:-translate-y-0.5 active:scale-95"
             >
               See All Quests
               <ArrowRight className="w-4 h-4" />
@@ -87,8 +87,8 @@ export default function AvailableQuests() {
         {isLoading ? (
           <QuestGridSkeleton count={3}/>
         ) : quests.length === 0 ? (
-          <div className="text-center py-16 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm">
-            <p className="text-parchment/85 text-sm sm:text-base">
+          <div className="text-center py-16 rounded-2xl border-[1.5px] border-dark bg-card shadow-pin">
+            <p className="text-muted text-sm sm:text-base">
               No available quests right now. Check back soon!
             </p>
           </div>

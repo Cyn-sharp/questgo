@@ -217,7 +217,7 @@ export function QuestsMarketplace() {
 
         {/* Search & Category Filter Card */}
         <ScrollReveal delayMs={80}>
-          <div className="rounded-card border border-dark/10 bg-white p-4 sm:p-5 mb-6 sm:mb-8 shadow-pin">
+          <div className="rounded-card border-[1.5px] border-dark bg-card p-4 sm:p-5 mb-6 sm:mb-8 shadow-pin">
             {/* Search Input */}
             <div className="relative mb-4">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted/80" />
@@ -241,7 +241,7 @@ export function QuestsMarketplace() {
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`px-4 min-h-11 rounded-full text-xs sm:text-sm font-semibold transition-surface duration-300 active:scale-95 ${ isActive ? "bg-maroon text-white shadow-brand" : "bg-white text-muted border border-border hover:border-maroon hover:text-maroon" }`}
+                    className={`px-4 min-h-11 rounded-full text-xs sm:text-sm font-semibold transition-surface duration-300 active:scale-95 ${ isActive ? "bg-maroon text-white border-[1.5px] border-dark shadow-pin-sm" : "bg-card text-muted border border-border hover:border-maroon hover:text-maroon" }`}
                   >
                     {cat}
                   </button>
@@ -255,7 +255,7 @@ export function QuestsMarketplace() {
         {isLoading ? (
           <QuestGridSkeleton count={6} withDescription />
         ) : hasError ? (
-          <div className="rounded-card border border-dark/10 bg-white p-10 text-center shadow-pin">
+          <div className="rounded-card border-[1.5px] border-dark bg-card p-10 text-center shadow-pin">
             <p className="text-base sm:text-lg font-bold text-dark mb-2">
               Unable to load quests right now.
             </p>
@@ -263,7 +263,7 @@ export function QuestsMarketplace() {
             <button
               type="button"
               onClick={() => void loadQuests()}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold active:scale-95 transition-surface shadow-brand"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold active:scale-95 transition-surface border-[1.5px] border-dark shadow-pin-sm"
             >
               Try again
             </button>

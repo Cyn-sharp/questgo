@@ -232,7 +232,7 @@ export function LoginForm() {
         </header>
 
         <form
-          className={`flex flex-col gap-5 rounded-card border border-dark/10 bg-white p-5 shadow-pin-sm sm:p-8 ${ shake ? "animate-form-shake" : "" }`}
+          className={`flex flex-col gap-5 rounded-card border-[1.5px] border-dark bg-card p-5 shadow-pin-sm sm:p-8 ${ shake ? "animate-form-shake" : "" }`}
           onSubmit={handleSubmit}
           noValidate
         >

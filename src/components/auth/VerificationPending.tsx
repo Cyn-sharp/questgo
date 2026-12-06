@@ -81,7 +81,7 @@ export function VerificationPending({ email }: VerificationPendingProps) {
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-transparent p-4 sm:p-6">
-      <section className="w-full max-w-[400px] rounded-card border border-dark/10 bg-white p-6 text-center shadow-pin sm:p-8">
+      <section className="w-full max-w-[400px] rounded-card border-[1.5px] border-dark bg-card p-6 text-center shadow-pin sm:p-8">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-maroon">
           <svg viewBox="0 0 32 32" className="h-8 w-8" fill="none" aria-hidden="true">
             <rect x="4" y="8" width="24" height="17" rx="2" stroke="currentColor" strokeWidth="1.8" />
@@ -113,7 +113,7 @@ export function VerificationPending({ email }: VerificationPendingProps) {
           type="button"
           onClick={resend}
           disabled={isSending || isVerified}
-          className="mt-5 h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+          className="mt-5 h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white border-[1.5px] border-dark shadow-pin-sm transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
           {isSending ? "SENDING..." : "RESEND VERIFICATION EMAIL"}
         </button>

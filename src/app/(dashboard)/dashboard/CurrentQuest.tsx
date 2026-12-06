@@ -35,7 +35,7 @@ export default function CurrentQuest() {
   const href = `/quests/active?id=${encodeURIComponent(quest.id)}`;
 
   return (
-    <article className="flex flex-col gap-4 rounded-2xl border border-gold/40 bg-white p-5 shadow-md sm:flex-row sm:items-center sm:p-6">
+    <article className="flex flex-col gap-4 rounded-2xl border border-gold/40 bg-card p-5 shadow-md sm:flex-row sm:items-center sm:p-6">
       <div className="min-w-0 flex-1 space-y-1.5">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide">
           <span className="text-maroon">{requester ? "Your request" : "You're running"}</span>

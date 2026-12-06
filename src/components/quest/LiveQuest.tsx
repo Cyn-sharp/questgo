@@ -99,8 +99,8 @@ export function LiveQuest({ id, participantsOnly = false }: { id: string; partic
     : !quest.cancellationRequestedBy && runner && status === "in_progress" && !quest.completionRequestedAt && (quest.workflowVersion !== 2 || Boolean(quest.committedAt)) ? { action: "request-completion", label: "Mark Work Ready" }
     : null;
   return <div className={`page-container py-8 max-w-4xl ${primary ? "pb-28 md:pb-8" : ""}`}>
-    {primary && <div className="fixed inset-x-0 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-40 px-4 md:hidden"><Button className="min-h-12 w-full shadow-xl" disabled={pending} onClick={() => act(primary.action)}>{primary.label}</Button></div>}
-    <Link href="/requests" onClick={(event) => { if (window.history.length > 1) { event.preventDefault(); router.back(); } }} className="inline-flex min-h-11 items-center text-white underline">Back</Link>
+    {primary && <div className="fixed inset-x-0 bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-40 px-4 md:hidden"><Button className="min-h-12 w-full" disabled={pending} onClick={() => act(primary.action)}>{primary.label}</Button></div>}
+    <Link href="/requests" onClick={(event) => { if (window.history.length > 1) { event.preventDefault(); router.back(); } }} className="inline-flex min-h-11 items-center text-maroon underline">Back</Link>
     <Card className="mt-5 p-6 sm:p-8 space-y-5">
       <div className="flex flex-wrap justify-between gap-3"><span className="badge-gold">{quest.category}</span><span className="font-semibold capitalize">{status.replaceAll("_", " ")}</span></div>
       <h1 className="font-display text-h2 font-bold text-maroon">{quest.title}</h1>

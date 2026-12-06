@@ -125,7 +125,7 @@ export default function ProfilePage() {
           <ProfileMenu idStatus={idStatus} signingOut={isSigningOut} signOutError={signOutError} onSignOut={handleSignOut} />
         </ScrollReveal>
 
-        <p className="mt-6 text-center text-xs font-medium text-white/60">QuestGo v1.0 · CIT-U Campus</p>
+        <p className="mt-6 text-center text-xs font-medium text-muted">QuestGo v1.0 · CIT-U Campus</p>
       </div>
 
       {editOpen && (

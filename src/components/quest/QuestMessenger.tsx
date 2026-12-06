@@ -19,7 +19,7 @@ import { ConversationList } from "./messenger/ConversationList";
 import { MessageList } from "./messenger/MessageList";
 import { MessageComposer } from "./messenger/MessageComposer";
 
-const frame = "grid overflow-hidden rounded-card border border-dark/10 bg-white shadow-pin";
+const frame = "grid overflow-hidden rounded-card border-[1.5px] border-dark bg-card shadow-pin";
 
 export function QuestMessenger({ id }: { id: string }) {
   const { user } = useAuth();
@@ -96,7 +96,7 @@ function ChatView({ quest, uid, sidebar, feed }: { quest: Quest; uid?: string; s
         <div className="hidden lg:block">{sidebar}</div>
 
         <section className="flex h-[calc(100dvh-13rem-env(safe-area-inset-bottom))] min-h-[380px] flex-col md:h-[72dvh]">
-          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-white px-4 py-3.5 sm:px-5">
+          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-card px-4 py-3.5 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
               <Link href="/messenger" aria-label="All conversations" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-line text-dark hover:bg-surface-2 lg:hidden">
                 <ArrowLeft size={18} aria-hidden />

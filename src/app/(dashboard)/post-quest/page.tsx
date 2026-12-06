@@ -194,7 +194,7 @@ export default function PostQuestPage() {
 
   return (
     <div className="min-h-full bg-transparent">
-      <dialog ref={dialog} onCancel={(event) => { if (submitting) event.preventDefault(); else setReview(false); }} aria-labelledby="review-title" className="m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto overscroll-contain rounded-card border border-dark/15 bg-white p-0 text-dark shadow-pin backdrop:bg-dark/60">
+      <dialog ref={dialog} onCancel={(event) => { if (submitting) event.preventDefault(); else setReview(false); }} aria-labelledby="review-title" className="m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto overscroll-contain rounded-card border border-dark/15 bg-card p-0 text-dark shadow-pin backdrop:bg-dark/60">
         <ReviewQuestDialogBody
           title={form.title}
           category={form.category}

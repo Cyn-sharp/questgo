@@ -53,7 +53,7 @@ export function ResetPasswordForm({ code }: { code: string }) {
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-transparent p-4 sm:p-6">
-      <section className="w-full max-w-[420px] rounded-card border border-dark/10 bg-white p-6 shadow-pin sm:p-8">
+      <section className="w-full max-w-[420px] rounded-card border-[1.5px] border-dark bg-card p-6 shadow-pin sm:p-8">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 bg-cream text-gold-deep">
           <svg viewBox="0 0 32 32" className="h-7 w-7" fill="none" aria-hidden="true">
             <rect x="7" y="14" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.8" />

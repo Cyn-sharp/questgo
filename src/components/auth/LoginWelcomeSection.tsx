@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PinMark } from "@/components/ui/BrandMark";
 
 export function LoginWelcomeSection() {
   return (
@@ -7,13 +7,7 @@ export function LoginWelcomeSection() {
       aria-labelledby="welcome-heading"
     >
       <header className="inline-flex items-center gap-4">
-        <div
-          className="relative h-[60px] w-[60px] overflow-hidden rounded-xl bg-maroon"
-          role="img"
-          aria-label="QuestGo logo"
-        >
-          <Image src="/logo.svg" alt="" fill sizes="60px" className="object-contain" />
-        </div>
+        <PinMark size={56} />
         <div className="inline-flex flex-col gap-0.5">
           <span className="font-display text-2xl font-extrabold text-white">QuestGo</span>
           <span className="font-sans text-xs font-semibold tracking-[0.18px] text-gold-deep">

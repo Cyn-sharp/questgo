@@ -51,7 +51,7 @@ export function IdVerificationCardView({ status, reason }: { status: IdCheckStat
 
   return (
     <section aria-labelledby="id-card-title" className="page-container pb-8">
-      <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-dark shadow-lg sm:rounded-3xl">
+      <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-dark shadow-pin sm:rounded-2xl">
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(122,31,50,0.75)_0%,transparent_60%),radial-gradient(circle_at_0%_100%,rgba(201,162,39,0.10)_0%,transparent_45%)]" />
 
         <div className="relative grid items-center gap-6 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:gap-12 md:px-12 md:py-10">

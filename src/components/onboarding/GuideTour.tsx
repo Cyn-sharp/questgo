@@ -157,7 +157,7 @@ export function GuideTour() {
           style={dock.style}
           aria-label={`Replay the QuestGo tour with ${GUIDE_NAME}`}
           title="Need help? Replay the tour. Drag me to move."
-          className={`fixed z-[55] h-11 w-11 overflow-hidden rounded-full border-2 border-gold bg-cream shadow-lg md:h-14 md:w-14 md:border-[3px] ${dock.placed ? "" : "bottom-[calc(7rem+env(safe-area-inset-bottom))] left-4 md:bottom-6"} ${dock.dragging ? "shadow-2xl" : ""}`}
+          className={`fixed z-[55] h-11 w-11 overflow-hidden rounded-full border-2 border-gold bg-cream shadow-pin md:h-14 md:w-14 md:border-[3px] ${dock.placed ? "" : "bottom-[calc(7rem+env(safe-area-inset-bottom))] left-4 md:bottom-6"} ${dock.dragging ? "shadow-2xl" : ""}`}
         >
           <Image src={GUIDE_FACE} alt="" width={56} height={56} draggable={false} className="pointer-events-none h-full w-full object-cover" />
         </button>

@@ -31,7 +31,7 @@ export default async function PostQuestLayout({ children }: { children: React.Re
   return (
     <div className="page-container max-w-2xl py-10">
       <section
-        className="rounded-2xl border border-border bg-white p-6 text-center shadow-sm sm:p-8"
+        className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm sm:p-8"
         aria-labelledby="post-locked-heading"
       >
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-maroon">

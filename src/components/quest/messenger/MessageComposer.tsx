@@ -39,7 +39,7 @@ export function MessageComposer({ questId, status, rateLabel, onSent }: {
 
   if (status === "completed" || status === "cancelled") {
     return (
-      <div className="border-t border-line bg-white p-3 sm:p-4">
+      <div className="border-t border-line bg-card p-3 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-dashed border-line bg-surface-2 px-4 py-3 text-sm text-muted">
           <span className="inline-flex items-center gap-2 font-medium"><Lock size={14} aria-hidden />This quest is {status}. The conversation is read-only.</span>
           {status === "completed" && <Link href={`/requests/rate?id=${encodeURIComponent(questId)}`} className="font-semibold text-maroon underline underline-offset-2">{rateLabel}</Link>}
@@ -49,7 +49,7 @@ export function MessageComposer({ questId, status, rateLabel, onSent }: {
   }
 
   return (
-    <form onSubmit={send} className="space-y-1.5 border-t border-line bg-white p-3 sm:p-4">
+    <form onSubmit={send} className="space-y-1.5 border-t border-line bg-card p-3 sm:p-4">
       {error && <p role="alert" className="rounded-control bg-danger-bg px-3 py-2 text-sm font-medium text-danger">{error}</p>}
       <div className="flex items-center gap-2">
         <label className="sr-only" htmlFor="message">Message</label>

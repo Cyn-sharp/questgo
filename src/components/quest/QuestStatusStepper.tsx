@@ -18,7 +18,7 @@ export function QuestStatusStepper({ state }: { state: QuestStepState }) {
                 <span aria-hidden className={`absolute right-1/2 top-[13px] h-0.5 w-full ${index <= current ? "bg-maroon" : "border-t-2 border-dashed border-line bg-transparent"}`} />
               )}
               <span
-                className={`relative z-[1] flex h-7 w-7 items-center justify-center rounded-full border-2 font-mono text-xs font-bold ${ stopped ? "border-danger bg-danger-bg text-danger" : done ? "border-maroon bg-maroon text-white" : here ? "border-gold bg-parchment text-gold-ink shadow-pin-sm" : "border-line bg-white text-muted" }`}
+                className={`relative z-[1] flex h-7 w-7 items-center justify-center rounded-full border-2 font-mono text-xs font-bold ${ stopped ? "border-danger bg-danger-bg text-danger" : done ? "border-maroon bg-maroon text-white" : here ? "border-gold bg-parchment text-gold-ink shadow-pin-sm" : "border-line bg-card text-muted" }`}
               >
                 {stopped ? <X aria-hidden className="h-3.5 w-3.5" /> : done ? <Check aria-hidden className="h-3.5 w-3.5" /> : index + 1}
               </span>

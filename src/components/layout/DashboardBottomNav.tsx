@@ -51,11 +51,8 @@ export function DashboardBottomNav() {
           damping: 30,
           delay: 0.15,
         }}
-        className="pointer-events-auto relative mx-4 mb-4 w-[calc(100%-2rem)] max-w-[420px] rounded-[28px] bg-white/90 backdrop-blur-2xl border border-white/60 shadow-lg"
+        className="pointer-events-auto relative w-full border-t-[1.5px] border-dark bg-card"
       >
-        {/* Subtle top specular line — NOT clipped because no overflow-hidden */}
-        <div className="absolute top-0 left-[12%] right-[12%] h-[1px] bg-gradient-to-r from-transparent via-white/80 to-transparent rounded-full pointer-events-none" />
-
         <ul className="flex items-stretch justify-around px-2 py-2">
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -74,11 +71,6 @@ export function DashboardBottomNav() {
                     aria-current={active ? "page" : undefined}
                     className="absolute -top-8 flex flex-col items-center group"
                   >
-                    {/* Soft ambient gold glow */}
-                    <div
-                      className="absolute -inset-3 bg-gold/20 rounded-full blur-xl pointer-events-none transition-opacity duration-300 opacity-60 group-hover:opacity-100"
-                    />
-
                     <m.div
                       whileTap={{ scale: 0.85 }}
                       whileHover={{ scale: 1.08 }}
@@ -87,14 +79,10 @@ export function DashboardBottomNav() {
                         stiffness: 400,
                         damping: 18,
                       }}
-                      className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-gold-bright via-gold to-gold-deep shadow-brand border-[3px] border-white transition-shadow duration-300 group-hover:shadow-brand"
+                      className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gold border-[1.5px] border-dark shadow-pin-sm"
                     >
-                      {/* Inner specular highlight */}
-                      <div
-                        className="absolute inset-[3px] rounded-full bg-gradient-to-br from-white/35 via-white/5 to-transparent pointer-events-none"
-                      />
                       <Icon
-                        className="h-6 w-6 text-white relative z-10"
+                        className="h-6 w-6 text-dark relative z-10"
                         strokeWidth={2.5}
                       />
                     </m.div>
@@ -145,7 +133,7 @@ export function DashboardBottomNav() {
                   {active && (
                     <m.span
                       layoutId="floating-nav-indicator"
-                      className="absolute top-0 h-[3px] w-6 rounded-full bg-gold"
+                      className="absolute top-0 h-[3px] w-8 rounded-b-full bg-maroon"
                       transition={{
                         type: "spring",
                         stiffness: 380,
@@ -161,7 +149,7 @@ export function DashboardBottomNav() {
                       stiffness: 400,
                       damping: 18,
                     }}
-                    className={`relative flex items-center justify-center rounded-xl transition-surface duration-300 ${ active ? "text-maroon drop-shadow-brand" : "text-muted/80 group-hover:text-maroon" }`}
+                    className={`relative flex items-center justify-center rounded-xl transition-surface duration-300 ${ active ? "text-maroon" : "text-muted/80 group-hover:text-maroon" }`}
                   >
                     <Icon
                       className="h-5 w-5"

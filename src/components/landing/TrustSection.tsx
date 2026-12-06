@@ -1,127 +1,39 @@
-"use client";
-
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { useMouseParallax } from "@/hooks/useMouseParallax";
 
 const trustCards = [
-  {
-    title: "CIT-U Verified",
-    description:
-      "Students register using their official @cit.edu email to guarantee security.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M9 12l2 2 4-4"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    title: "Safer Quest System",
-    description:
-      "Each Quest can only be accepted by one Quest Runner at a time to prevent disputes.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" strokeWidth="2" />
-        <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="2" />
-      </svg>
-    ),
-  },
-  {
-    title: "Cash on Delivery",
-    description:
-      "Quest payments are made directly through COD upon verified completion.",
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" strokeWidth="2" />
-        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
-      </svg>
-    ),
-  },
+  { tag: "A", title: "CIT-U verified", description: "Students register with their official @cit.edu email, and an administrator checks their ID.", tilt: -1.5 },
+  { tag: "B", title: "One runner per quest", description: "Each quest can only be accepted by one runner at a time, which prevents disputes.", tilt: 1 },
+  { tag: "C", title: "Cash on delivery", description: "Payment is made directly, in person, once the quest is verified complete.", tilt: -0.8 },
 ];
 
-export const TrustSection = () => {
-  const { ref, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
-
-  return (
-    <section
-      ref={ref}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      className="flex flex-col items-start gap-8 px-6 md:px-16 py-16 bg-transparent border-b border-white/10"
-      aria-labelledby="trust-section-heading"
-    >
-      {/* Header reveal — static text, no parallax */}
-      <ScrollReveal className="w-full">
-        <header className="flex flex-col items-center gap-2 self-stretch w-full text-center">
-          <h2
-            id="trust-section-heading"
-            className="font-bold text-3xl md:text-h2 tracking-tight text-white"
-          >
-            Built for the CIT-U Student Community
+export const TrustSection = () => (
+  <section className="grid-paper border-b-[1.5px] border-dark bg-cream px-4 py-20 sm:px-6 md:px-12 md:py-28" aria-labelledby="trust-section-heading">
+    <div className="mx-auto max-w-[1400px]">
+      <ScrollReveal>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <h2 id="trust-section-heading" className="hd max-w-3xl text-dark" style={{ fontSize: "clamp(2.8rem, 7vw, 6rem)" }}>
+            Built for the <span className="lt text-maroon" style={{ fontSize: "1.04em" }}>CIT-U</span> student community
           </h2>
-          <p className="font-normal text-base text-parchment/85 max-w-2xl">
-            Safer, local peer-to-peer exchanges designed around university life
-          </p>
-        </header>
+          <p className="max-w-xs text-md leading-relaxed text-muted">Safer, local, student-to-student exchanges designed around university life.</p>
+        </div>
       </ScrollReveal>
 
-      {/* Cards reveal (staggered) — cards still drift with depth */}
-      <div className="flex flex-col md:flex-row items-stretch gap-6 self-stretch w-full">
-        {trustCards.map((card, index) => {
-          const depth = 0.7 + index * 0.15;
-
-          return (
-            <ScrollReveal
-              key={card.title}
-              delayMs={index * 120}
-              variant="scale"
-              className="flex-1"
+      <div className="mt-14 grid gap-8 md:grid-cols-3">
+        {trustCards.map((card, index) => (
+          <ScrollReveal key={card.title} delayMs={index * 110}>
+            <article
+              className="note-card flex h-full min-h-[260px] flex-col justify-between rounded-2xl border-[1.5px] border-dark bg-card p-7"
+              style={{ boxShadow: "6px 6px 0 #1b1416", transform: `rotate(${card.tilt}deg)` }}
             >
-              <div
-                style={{
-                  transform: `translate3d(calc(var(--px, 0) * ${12 * depth}px), calc(var(--py, 0) * ${10 * depth}px), 0)`,
-                  transition: "transform 0.25s ease-out",
-                }}
-              >
-                <article
-                  className="group shine-wrap card-interactive flex h-full flex-col items-start gap-4 p-6 rounded-2xl border border-white/15 bg-white shadow-lg hover:bg-maroon-dark hover:border-gold/50 hover:shadow-lg"
-                >
-                  <div
-                    className="relative z-[1] w-12 h-12 flex items-center justify-center rounded-xl bg-maroon/10 text-maroon transition-surface duration-500 group-hover:bg-white/10 group-hover:text-gold-bright group-hover:scale-110"
-                    aria-hidden="true"
-                  >
-                    {card.icon}
-                  </div>
-
-                  <h3
-                    className="relative z-[1] font-bold text-xl tracking-tight text-dark transition-colors duration-500 group-hover:text-white"
-                  >
-                    {card.title}
-                  </h3>
-
-                  <p
-                    className="relative z-[1] self-stretch font-normal text-sm leading-relaxed text-muted transition-colors duration-500 group-hover:text-white/90"
-                  >
-                    {card.description}
-                  </p>
-                </article>
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-dark bg-gold font-mono text-lg font-medium text-dark">{card.tag}</span>
+              <div>
+                <h3 className="hd mt-10 text-4xl text-dark">{card.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-md">{card.description}</p>
               </div>
-            </ScrollReveal>
-          );
-        })}
+            </article>
+          </ScrollReveal>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);

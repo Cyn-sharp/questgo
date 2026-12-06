@@ -77,7 +77,7 @@ function RequesterQr({ questId, user }: { questId: string; user: User }) {
       {error && <div role="alert" className="flex flex-wrap items-center gap-3 text-sm font-medium text-danger"><span>{error}</span><button type="button" onClick={() => { setError(""); setAttempt((n) => n + 1); }} className="min-h-11 rounded-lg border border-danger/30 px-3 font-semibold">Retry</button></div>}
 
       {unlocked && data && (
-        <div className="flex flex-col items-center gap-2 rounded-xl border bg-white p-4 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-xl border bg-card p-4 text-center">
           <canvas ref={canvasRef} aria-label="Quest handover QR code" />
           <p className="text-xs text-muted">Backup code (if camera fails):</p>
           <p className="font-mono text-xl font-bold tracking-widest text-maroon">{data.shortCode}</p>

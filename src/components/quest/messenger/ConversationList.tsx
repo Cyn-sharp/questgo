@@ -28,7 +28,7 @@ export function ConversationList({ selectedId, uid, active, closed, unreadIds, l
           </div>
         )}
         {!loading && empty && (
-          <div className="rounded-control border border-dashed border-line bg-white p-4 text-center">
+          <div className="rounded-control border border-dashed border-line bg-card p-4 text-center">
             <MessageCircle className="mx-auto h-7 w-7 text-maroon/60" aria-hidden />
             <p className="mt-2 text-sm font-semibold text-dark">No conversations yet</p>
             <p className="mt-1 text-xs text-muted">Messaging unlocks once a quest is accepted.</p>
@@ -49,7 +49,7 @@ export function ConversationList({ selectedId, uid, active, closed, unreadIds, l
                     <Link
                       href={`/messenger?id=${encodeURIComponent(item.id)}`}
                       aria-current={selected ? "page" : undefined}
-                      className={`flex items-center gap-3 rounded-control border px-3 py-2.5 transition-colors ${ selected ? "border-maroon/40 bg-white shadow-pin-sm" : group.muted ? "border-transparent opacity-80 hover:bg-white/70" : "border-transparent bg-white/60 hover:bg-white" }`}
+                      className={`flex items-center gap-3 rounded-control border px-3 py-2.5 transition-colors ${ selected ? "border-maroon/40 bg-card shadow-pin-sm" : group.muted ? "border-transparent opacity-80 hover:bg-white/70" : "border-transparent bg-white/60 hover:bg-card" }`}
                     >
                       <Avatar name={other} size={36} className={group.muted ? "bg-subtle" : undefined} />
                       <div className="min-w-0 flex-1">

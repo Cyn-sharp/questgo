@@ -82,7 +82,7 @@ export function MyQuests() {
       </div>
 
       {loading && <MyQuestsSkeleton />}
-      {error && <p role="alert" className="rounded-2xl bg-white p-4 text-sm font-medium text-danger">{error}</p>}
+      {error && <p role="alert" className="rounded-2xl bg-card p-4 text-sm font-medium text-danger">{error}</p>}
       {!loading && !error && !records.length && (
         <EmptyState
           icon={ClipboardList}
@@ -94,7 +94,7 @@ export function MyQuests() {
 
       <div className="grid gap-4 md:grid-cols-2">
         {!loading && records.map((quest) => (
-          <article key={quest.id} className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-5 shadow-md sm:p-6">
+          <article key={quest.id} className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 shadow-md sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <StatusBadge status={expired(quest) ? "expired" : quest.status} />
               <Money amount={quest.reward} className="text-xl font-bold text-maroon" />
@@ -113,7 +113,7 @@ export function MyQuests() {
       </div>
 
       {isAdmin && (
-        <Link href="/admin" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-parchment/80 underline-offset-4 hover:text-white hover:underline">
+        <Link href="/admin" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-maroon underline-offset-4 hover:underline">
           <ShieldCheck className="h-4 w-4" aria-hidden /> Administrator review queue
         </Link>
       )}

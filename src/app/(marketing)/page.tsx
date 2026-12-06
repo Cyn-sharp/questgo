@@ -5,22 +5,18 @@ import { SafetyChecklist } from "@/components/landing/SafetyChecklist";
 import { TestimonialsSection } from "@/components/landing/TestimonialsSection";
 import { FinalCta } from "@/components/landing/FinalCta";
 import { RunnerCta } from "@/components/landing/RunnerCta";
+import { ScrollProgress } from "@/components/landing/ScrollProgress";
 
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <HeroSection />
-      <TrustSection />
       <HowItWorks />
+      <TrustSection />
       <SafetyChecklist />
       <RunnerCta />
-      
-      {/* 
-        This acts as the final emotional validation. 
-        It fades into your gradient background right before the closing CTA.
-      */}
       <TestimonialsSection />
-      
       <FinalCta />
     </>
   );

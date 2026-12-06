@@ -1,75 +1,69 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Money } from "@/components/ui/Money";
+import { PinMark } from "@/components/ui/BrandMark";
+
+// The Print CPE Module quest ticket from the hero. The countdown is a demo:
+// it starts from a fixed time after mount, so server and client HTML match.
 export const QuestCard = () => {
+  const [left, setLeft] = useState(27 * 60 + 42);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setLeft((s) => (s <= 1 ? 30 * 60 : s - 1)), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const mm = String(Math.floor(left / 60)).padStart(2, "0");
+  const ss = String(left % 60).padStart(2, "0");
+
   return (
-    <div className="relative animate-float animate-fade-up delay-300">
-      {/* Soft gold glow behind card */}
-      <div className="absolute -inset-4 rounded-[40px] bg-gold/10 blur-2xl animate-glow pointer-events-none" />
+    <div className="relative w-full max-w-[360px]">
+      <div className="absolute -top-5 left-1/2 z-10 -translate-x-1/2 pin-drop" style={{ animationDelay: "700ms" }}>
+        <PinMark size={44} tone="paper" />
+      </div>
 
-      <div className="relative bg-cream border border-solid border-line p-8 md:p-12 rounded-[32px] w-full max-w-[480px] shine-wrap card-lift">
-        <div className="bg-white rounded-2xl p-6 shadow-md">
-          <div className="flex justify-between items-center mb-4">
-            <span className="bg-danger-bg text-maroon text-xs font-semibold tracking-[0.1em] uppercase px-3 py-1 rounded-full">
-              Printing
-            </span>
-            <div className="flex items-center gap-1 text-maroon text-sm font-semibold animate-soft-pulse">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-              27:42
-            </div>
-          </div>
+      <div className="paper-shine rounded-2xl p-6 pt-9" style={{ boxShadow: "7px 7px 0 var(--color-dark)" }}>
+        <div className="mb-4 flex items-center justify-between">
+          <span className="rounded-md border-[1.5px] border-dark bg-gold px-2.5 py-1 font-mono text-2xs font-medium uppercase tracking-[0.12em] text-dark">
+            Printing · Open
+          </span>
+          <span className="flex items-center gap-1.5 font-mono text-sm font-medium tabular-nums text-maroon" aria-label="Time left on this sample quest">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-maroon animate-soft-pulse" />
+            {mm}:{ss}
+          </span>
+        </div>
 
-          <h3 className="font-bold text-xl tracking-tight text-dark mb-2">
-            Print CPE Module
-          </h3>
+        <h3 className="font-display text-[1.6rem] font-extrabold leading-none tracking-tight text-dark" style={{ fontVariationSettings: "'wdth' 85" }}>
+          Print CPE Module
+        </h3>
 
-          <div className="flex items-center gap-2 mb-5">
-            <Money amount={30} className="font-bold text-2xl text-gold-ink" />
-            <span className="font-medium text-sm text-muted">
-              Cash on Delivery
-            </span>
-          </div>
+        <div className="mt-3 flex items-baseline gap-2">
+          <Money amount={30} className="text-3xl font-medium text-maroon" />
+          <span className="text-sm font-medium text-muted">Cash on delivery</span>
+        </div>
 
-          <hr className="border-line mb-5" />
+        <div className="relative my-5 border-t-2 border-dashed border-dark/30">
+          <span aria-hidden className="absolute -left-9 -top-3 h-6 w-6 rounded-full border-[1.5px] border-dark bg-cream" />
+          <span aria-hidden className="absolute -right-9 -top-3 h-6 w-6 rounded-full border-[1.5px] border-dark bg-cream" />
+        </div>
 
-          <div className="flex items-center gap-2 text-sm font-medium text-muted mb-6">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
+        <div className="flex items-center gap-2 text-sm font-semibold text-dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          CIT-U Library
+        </div>
+
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <span className="inline-flex items-center gap-1.5 font-mono text-2xs font-medium uppercase tracking-[0.1em] text-dark">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#e0b33a" stroke="#1b1416" strokeWidth="2" aria-hidden>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
-            CIT-U Library
-          </div>
-
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-1.5 bg-cream border border-solid border-parchment text-maroon text-xs font-semibold tracking-wide px-3 py-1.5 rounded-full">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="#c9a227">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-              CIT-U VERIFIED
-            </div>
-            <button className="btn-glow bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold px-5 py-2.5 rounded-lg">
-              View Quest
-            </button>
-          </div>
+            CIT-U verified
+          </span>
+          <span className="rounded-lg border-[1.5px] border-dark bg-maroon px-4 py-2 text-sm font-bold text-cream shadow-pin-sm">View quest</span>
         </div>
       </div>
     </div>

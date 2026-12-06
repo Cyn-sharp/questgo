@@ -11,7 +11,7 @@ export function ErrorScreen({ error, retry, homeHref = "/dashboard" }: { error: 
   }, [error]);
   return (
     <div className="page-container flex min-h-[60dvh] items-center justify-center py-10">
-      <div role="alert" className="w-full max-w-md rounded-card border border-dark/10 bg-white p-6 text-center text-dark shadow-pin sm:p-8">
+      <div role="alert" className="w-full max-w-md rounded-card border-[1.5px] border-dark bg-card p-6 text-center text-dark shadow-pin sm:p-8">
         <Image src="/mascot/pose-think.png" alt="" width={120} height={120} className="mx-auto h-28 w-auto" />
         <h1 className="mt-4 font-display text-xl font-bold text-maroon">That didn&apos;t load</h1>
         <p className="mt-2 text-sm text-muted">Something went wrong on our side. Your quests and messages are safe. Try again, or head back home.</p>

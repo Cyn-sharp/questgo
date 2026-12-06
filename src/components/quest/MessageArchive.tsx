@@ -12,7 +12,7 @@ import { useMinimumLoading } from "@/hooks/useMinimumLoading";
 export function MessageArchive() {
   const { user } = useAuth();
   const [role, setRole] = useState<"requesterId" | "questRunnerId">("requesterId");
-  return <div className="page-container max-w-4xl py-8 text-white">
+  return <div className="page-container max-w-4xl py-8 text-dark">
     <Link href="/profile" className="underline">Back to Profile</Link>
     <h1 className="mt-4 text-3xl font-bold">Message Archive</h1>
     <p className="mt-2">Past completed and cancelled quests. Conversations stay saved and read-only.</p>

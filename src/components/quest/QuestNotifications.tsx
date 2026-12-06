@@ -219,7 +219,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
       {/* Hidden on Messenger (it would cover Send). On phones it only shows when there is something new, so it does not crowd the page. */}
       {!pathname.startsWith("/messenger") && <div className={`fixed right-4 bottom-[calc(7rem+env(safe-area-inset-bottom))] md:bottom-6 z-[60] ${unread.size || panel ? "" : "hidden md:block"}`}>
         {panel && (
-          <section aria-label="Messages" className="mb-3 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white p-4 text-dark shadow-2xl">
+          <section aria-label="Messages" className="mb-3 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-border bg-card p-4 text-dark shadow-2xl">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
                 <h2 className="font-display text-base font-bold text-dark">Messages</h2>
@@ -292,7 +292,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
           aria-label={`Messages${unread.size ? `, ${unread.size} unread conversations` : ""}`}
           aria-expanded={panel}
           onClick={() => setPanel((open) => !open)}
-          className="relative ml-auto flex items-center gap-2 rounded-full border border-white/30 bg-maroon px-5 py-3 text-sm font-semibold text-white shadow-xl transition hover:bg-maroon-dark"
+          className="relative ml-auto flex items-center gap-2 rounded-full border border-white/30 bg-maroon px-5 py-3 text-sm font-semibold text-white shadow-pin transition hover:bg-maroon-dark"
         >
           <MessageCircle size={20} />
           <span>Messages</span>
@@ -308,7 +308,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
               animate={{ opacity: 1, y: 0, rotate: 0 }}
               exit={{ opacity: 0, y: -12, transition: { duration: 0.15 } }}
               transition={{ type: "spring", stiffness: 420, damping: 30 }}
-              className="relative flex items-start gap-3 overflow-hidden rounded-control border border-dark/15 bg-white py-3 pl-5 pr-2 text-dark shadow-pin-sm"
+              className="relative flex items-start gap-3 overflow-hidden rounded-control border border-dark/15 bg-card py-3 pl-5 pr-2 text-dark shadow-pin-sm"
             >
               <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-gold" />
               <Link className="flex-1 py-1 text-sm font-semibold" href={notice.href}>{notice.text}</Link>

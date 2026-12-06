@@ -9,7 +9,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
 
   return (
-    <main className="flex min-h-dvh flex-col bg-transparent">
+    <main className="flex min-h-dvh flex-col bg-maroon">
       <div className="flex items-start justify-center p-3 pb-6 sm:p-6 sm:pb-10 lg:flex-1 lg:items-center lg:overflow-visible lg:p-8">
         <div className="w-full max-w-[1180px]">
           <Link
@@ -24,7 +24,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </Link>
 
           <div
-            className="relative flex h-[calc(100vh-2rem)] max-h-[760px] min-h-[620px] w-full overflow-hidden rounded-2xl border border-white/40 bg-cream shadow-lg max-lg:h-auto max-lg:max-h-none max-lg:min-h-0 max-lg:rounded-xl max-lg:flex-col max-lg:overflow-visible"
+            className="relative flex h-[calc(100vh-2rem)] max-h-[760px] min-h-[620px] w-full overflow-hidden rounded-2xl border border-white/40 bg-cream shadow-pin max-lg:h-auto max-lg:max-h-none max-lg:min-h-0 max-lg:rounded-xl max-lg:flex-col max-lg:overflow-visible"
           >
             <AuthPromoPanel />
             <AnimatePresence mode="wait" initial={false}>

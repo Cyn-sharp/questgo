@@ -83,7 +83,7 @@ function ConfirmDialog({ options, onAnswer }: { options: ConfirmOptions; onAnswe
         initial={{ opacity: 0, scale: 0.94, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 420, damping: 30 }}
-        className="rounded-card border border-dark/15 bg-white p-5 text-dark shadow-pin sm:p-6"
+        className="rounded-card border border-dark/15 bg-card p-5 text-dark shadow-pin sm:p-6"
       >
         <h2 id="confirm-title" className={`font-display text-h3 font-bold ${danger ? "text-danger" : "text-maroon"}`}>{options.title}</h2>
         <p id="confirm-message" className="mt-2 text-sm leading-relaxed text-muted">{options.message}</p>
@@ -123,7 +123,7 @@ function Toaster({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id: numbe
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.6}
               onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 80) onDismiss(item.id); }}
-              className="pointer-events-auto relative flex w-full max-w-sm cursor-grab items-start gap-3 overflow-hidden rounded-control border border-dark/15 bg-white py-3 pl-4 pr-2 text-dark shadow-pin-sm active:cursor-grabbing"
+              className="pointer-events-auto relative flex w-full max-w-sm cursor-grab items-start gap-3 overflow-hidden rounded-control border border-dark/15 bg-card py-3 pl-4 pr-2 text-dark shadow-pin-sm active:cursor-grabbing"
             >
               <span aria-hidden className={`absolute inset-y-0 left-0 w-1.5 ${tone.bar}`} />
               <Icon aria-hidden className={`mt-0.5 h-4 w-4 shrink-0 ${tone.color}`} />

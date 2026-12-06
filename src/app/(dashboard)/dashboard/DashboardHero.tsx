@@ -50,7 +50,7 @@ export default function DashboardHero() {
     return (
       <section className="bg-transparent pt-5 pb-2 sm:pt-6">
         <div className="page-container">
-          <div className="h-[260px] animate-pulse rounded-2xl border border-white/15 bg-dark/80 sm:rounded-3xl" />
+          <div className="h-[260px] animate-pulse rounded-2xl border border-white/15 bg-dark/80 sm:rounded-2xl" />
         </div>
       </section>
     );
@@ -68,7 +68,7 @@ export default function DashboardHero() {
       <section className="bg-transparent pt-5 pb-2 sm:pt-6">
         <div className="page-container">
           <ScrollReveal>
-            <div className="relative overflow-hidden rounded-2xl border border-gold/30 bg-dark p-6 text-white shadow-lg sm:rounded-3xl sm:p-8">
+            <div className="relative overflow-hidden rounded-2xl border border-gold/30 bg-dark p-6 text-white shadow-pin sm:rounded-2xl sm:p-8">
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(122,31,50,0.55)_0%,transparent_60%),radial-gradient(circle_at_100%_0%,rgba(201,162,39,0.16)_0%,transparent_45%)]" />
 
               <div className="relative z-10 space-y-5">
@@ -129,7 +129,7 @@ export default function DashboardHero() {
                   <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:shrink-0">
                     <Link
                       href={activeHref}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 text-md font-bold text-dark shadow-brand transition hover:bg-gold-ink active:scale-[0.98]"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 text-md font-bold text-dark border-[1.5px] border-dark shadow-pin-sm transition hover:bg-gold-ink active:scale-[0.98]"
                     >
                       Open Quest
                       <ArrowRight className="h-4 w-4" />
@@ -197,7 +197,7 @@ export default function DashboardHero() {
     <section className="bg-transparent pt-5 pb-2 sm:pt-6">
       <div className="page-container">
         <ScrollReveal>
-          <div className="relative grid overflow-hidden rounded-2xl border border-white/15 bg-dark shadow-lg sm:rounded-3xl md:grid-cols-[1.35fr_1fr]">
+          <div className="relative grid overflow-hidden rounded-2xl border border-white/15 bg-dark shadow-pin sm:rounded-2xl md:grid-cols-[1.35fr_1fr]">
             {/* Photo: a banner strip on mobile, a side panel on desktop */}
             <div className="relative h-36 sm:h-44 md:order-last md:h-auto md:min-h-[260px]">
               <Image
@@ -229,7 +229,7 @@ export default function DashboardHero() {
               <div className="flex flex-col gap-3 pt-1 sm:flex-row">
                 <Link
                   href="/quests"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-md font-bold text-dark shadow-brand transition-surface duration-200 hover:bg-gold-ink active:scale-[0.98]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-md font-bold text-dark border-[1.5px] border-dark shadow-pin-sm transition-surface duration-200 hover:bg-gold-ink active:scale-[0.98]"
                 >
                   Find a Quest
                   <ArrowRight className="h-4 w-4" />

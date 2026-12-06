@@ -75,8 +75,8 @@ export function LocationShareProvider({ children }: { children: ReactNode }) {
     <Context.Provider value={{ questId, error, start, stop }}>
       {children}
       {questId && !onQuestPage && (
-        <div role="status" className="fixed left-1/2 top-[4.75rem] z-[61] flex -translate-x-1/2 items-center gap-1 rounded-full bg-success py-1 pl-3 pr-1 text-xs font-semibold text-white shadow-lg">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-white" aria-hidden="true" />
+        <div role="status" className="fixed left-1/2 top-[4.75rem] z-[61] flex -translate-x-1/2 items-center gap-1 rounded-full bg-success py-1 pl-3 pr-1 text-xs font-semibold text-white shadow-pin">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-card" aria-hidden="true" />
           <Link href={`/quests/active?id=${encodeURIComponent(questId)}#runner-map`} className="inline-flex min-h-9 items-center px-1">Sharing location</Link>
           <button type="button" onClick={stop} className="inline-flex min-h-9 items-center rounded-full bg-white/15 px-3 hover:bg-white/25">Stop</button>
         </div>
