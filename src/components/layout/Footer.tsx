@@ -46,7 +46,7 @@ export const Footer = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="font-medium text-sm text-gray-400 hover:text-gold-bright transition"
+                    className="font-medium text-sm text-white/60 hover:text-gold-bright transition"
                   >
                     {link.label}
                   </Link>
@@ -64,7 +64,7 @@ export const Footer = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="font-medium text-sm text-gray-400 hover:text-gold-bright transition"
+                    className="font-medium text-sm text-white/60 hover:text-gold-bright transition"
                   >
                     {link.label}
                   </Link>
@@ -79,7 +79,7 @@ export const Footer = () => {
         <p className="font-normal text-xs md:text-sm text-gold-bright">
           © 2026 QuestGo. Designed for the CIT-U student community.
         </p>
-        <p className="font-medium text-xs md:text-sm text-gray-400">
+        <p className="font-medium text-xs md:text-sm text-white/60">
           Cebu Institute of Technology - University
         </p>
       </div>

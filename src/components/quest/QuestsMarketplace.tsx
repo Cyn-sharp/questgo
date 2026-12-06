@@ -228,7 +228,7 @@ export function QuestsMarketplace() {
 
         {/* Search & Category Filter Card */}
         <ScrollReveal delayMs={80}>
-          <div className="rounded-2xl bg-white border border-white/40 p-4 sm:p-5 mb-6 sm:mb-8 shadow-lg">
+          <div className="rounded-card border border-dark/10 bg-white p-4 sm:p-5 mb-6 sm:mb-8 shadow-pin">
             {/* Search Input */}
             <div className="relative mb-4">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted/80" />
@@ -278,7 +278,7 @@ export function QuestsMarketplace() {
         {isLoading ? (
           <QuestGridSkeleton count={6} withDescription />
         ) : hasError ? (
-          <div className="rounded-2xl bg-white border border-white/40 p-10 text-center shadow-lg">
+          <div className="rounded-card border border-dark/10 bg-white p-10 text-center shadow-pin">
             <p className="text-base sm:text-lg font-bold text-dark mb-2">
               Unable to load quests right now.
             </p>

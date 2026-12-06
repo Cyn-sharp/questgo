@@ -46,13 +46,20 @@ All six phases are built. Left: the Phase 4 leftovers (optional), the owner's ma
 - **Needs a look on a real device** (not checked in a browser by the AI): the tear-line notches assume the dark maroon page behind the cards.
 
 ### Phase 4 leftovers (optional, lower value, regression risk)
-- 🟡 Form atoms: `src/components/ui/Input.tsx` now has `Field`, `Input`, `PasswordInput`, `Select`, `Textarea`, `FormNotice` (label/hint/error wired with aria-describedby; optional `leading` icon). ✅ Login, Register, Reset, Forgot and post-quest use them and `Button`. Next: the rest.
+- 🟡 Form atoms: `src/components/ui/Input.tsx` now has `Field`, `Input`, `PasswordInput`, `Select`, `Textarea`, `FormNotice` (label/hint/error wired with aria-describedby; optional `leading` icon). ✅ Login, Register, Reset, Forgot, post-quest, rate, settings, report form and profile edit use them; recovery and handover fields use `fieldBox()`. Only admin keeps its own controls.
 - ✅ Split the big components. post-quest 698 → 257 (steps in `src/components/quest/post/`, rules in `src/lib/quests/post-form.ts`, tested); profile 592 → 136 (`src/components/profile/`: hero, stats, menu, native-dialog edit); QuestMessenger 450 → 146 (`useMessageFeed` hook, `src/components/quest/messenger/`, day/time labels in `src/lib/quests/message-time.ts`, tested). Only RegisterForm is left just over 400 (403).
 - ✅ `Avatar` draws initials locally; the dicebear.com fallback (it received students' names) is gone.
 - ✅ Parallax via CSS variables: `useMouseParallax` writes `--px`/`--py` on the section; no re-render per mouse frame.
 - Firestore TTL on `rateLimits.expiresAt` (a console setting the owner must do).
 - Skipped on purpose: `lastMessageAt` in `send()` (the code already reads the latest message cheaply).
 - Tick the Phase 4 boxes below when finished.
+
+### Final sweep (done)
+- No raw Tailwind palette colours (red/gray/green/amber/stone/sky…) left outside admin: 86 mapped to tokens (`danger`, `success`, `muted`, `surface-2`, `line`, `parchment`, `gold-*`). Admin keeps its slate console look on purpose.
+- No arbitrary hex colours left outside admin (was 8).
+- `StatusBadge` uses tokens: waiting = gold, accepted = maroon wash, in progress = solid maroon, settlement = danger, completed = success, closed = grey.
+- Old glass cards (`border-white/40 shadow-lg`) became the pinned-paper card on error/404/verification/profile sub-pages, marketplace and matching skeletons.
+- The rate page used its own copy of `ScrollReveal`; it now uses the shared one.
 
 ### Manual steps for the owner (not done by code)
 - `firebase deploy --only firestore:rules` (Phase 1 rules are not live until then).

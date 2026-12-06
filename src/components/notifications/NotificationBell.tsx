@@ -12,7 +12,7 @@ import { MascotEmpty } from "@/components/ui/MascotEmpty";
 
 // Dark glass panel that drops out of the header, in the header's own colours.
 const KIND = {
-  questUpdate: { icon: Activity, tile: "bg-maroon/25 ring-1 ring-maroon-light/40", color: "text-[#f3b7c3]" },
+  questUpdate: { icon: Activity, tile: "bg-maroon/25 ring-1 ring-maroon-light/40", color: "text-maroon-wash" },
   newQuest: { icon: Sparkles, tile: "bg-gold/15 ring-1 ring-gold/30", color: "text-gold" },
 } as const;
 

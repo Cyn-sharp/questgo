@@ -17,7 +17,7 @@ export function SubPage({ title, description, children }: { title: string; descr
 
 export function Panel({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-white/40 bg-white/95 p-5 text-dark shadow-lg sm:p-6">
+    <section className="rounded-card border border-dark/10 bg-white p-5 text-dark shadow-pin sm:p-6">
       {title && <h2 className="mb-3 font-display text-lg font-bold">{title}</h2>}
       {children}
     </section>

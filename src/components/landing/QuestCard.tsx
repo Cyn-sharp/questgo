@@ -35,14 +35,14 @@ export const QuestCard = () => {
 
           <div className="flex items-center gap-2 mb-5">
             <Money amount={30} className="font-bold text-2xl text-gold-ink" />
-            <span className="font-medium text-sm text-gray-500">
+            <span className="font-medium text-sm text-muted">
               Cash on Delivery
             </span>
           </div>
 
-          <hr className="border-gray-100 mb-5" />
+          <hr className="border-line mb-5" />
 
-          <div className="flex items-center gap-2 text-sm font-medium text-gray-600 mb-6">
+          <div className="flex items-center gap-2 text-sm font-medium text-muted mb-6">
             <svg
               width="16"
               height="16"

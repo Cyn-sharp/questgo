@@ -38,7 +38,7 @@ export function RunnerMap({ quest, uid, now }: { quest: Quest; uid: string; now:
     <section ref={section} id="runner-map" aria-label="Campus map" className="scroll-mt-24 space-y-3 rounded-xl border p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 font-bold"><MapPin className="h-4 w-4 text-maroon" /> Campus map</h2>
-        {highlight.length > 0 && <span className="text-xs text-gray-600"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-gold align-middle" /> Pickup / meet-up</span>}
+        {highlight.length > 0 && <span className="text-xs text-muted"><span className="inline-block h-2.5 w-2.5 rounded-sm bg-gold align-middle" /> Pickup / meet-up</span>}
       </div>
 
       <CampusMap highlight={highlight} marker={location && { ...location, label: who, stale }} />
@@ -51,16 +51,16 @@ export function RunnerMap({ quest, uid, now }: { quest: Quest; uid: string; now:
               {onCampus
                 ? nearest && (nearest.meters === 0 ? `${runner ? "are" : "is"} at ${nearest.building.name}` : `${runner ? "are" : "is"} near ${nearest.building.name} (~${nearest.meters} m)`)
                 : `${runner ? "are" : "is"} off campus, about ${distanceFromCampus(location.lat, location.lng).toLocaleString()} m away`}
-              {" · "}<span className={stale ? "font-semibold text-amber-700" : "text-gray-600"}>updated {ago(now - location.updatedAt)}{stale && " — may be out of date"}</span>
+              {" · "}<span className={stale ? "font-semibold text-gold-ink" : "text-muted"}>updated {ago(now - location.updatedAt)}{stale && " — may be out of date"}</span>
               {" · "}<a className="text-maroon underline" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${location.lat},${location.lng}`}>Open in Google Maps</a>
             </p>
           ) : (
-            <p className="text-gray-600">{runner ? "Share your location so the requester can see you're on the way." : "The runner hasn't shared their location yet. You can ask in chat."}</p>
+            <p className="text-muted">{runner ? "Share your location so the requester can see you're on the way." : "The runner hasn't shared their location yet. You can ask in chat."}</p>
           )}
           {runner && <ShareLocation questId={quest.id} sharing={Boolean(location)} />}
         </div>
       )}
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-muted">
         Rough sketch, not to scale. Building positions are approximate{location && !onCampus ? "; positions off the map are shown at the nearest edge" : ""}.
         {debugPoint(location)}
       </p>
@@ -83,14 +83,14 @@ function ShareLocation({ questId, sharing }: { questId: string; sharing: boolean
     <div className="space-y-2">
       {enabled ? (
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 font-semibold text-green-700"><span className="h-2 w-2 animate-pulse rounded-full bg-green-600" /> Sharing live location</span>
+          <span className="inline-flex items-center gap-2 font-semibold text-success"><span className="h-2 w-2 animate-pulse rounded-full bg-success" /> Sharing live location</span>
           <Button size="sm" variant="outline" onClick={share.stop}>Stop sharing</Button>
         </div>
       ) : (
         <Button size="sm" onClick={() => share.start(questId)}><Navigation className="h-4 w-4" /> {sharing ? "Resume sharing on this device" : "Share my live location"}</Button>
       )}
-      <p className="text-xs text-gray-500">Only the requester can see it, and only until the quest ends. It keeps updating while you use Messenger or other QuestGo pages, and stops when you press Stop or close QuestGo.</p>
-      {share.error && <p role="alert" className="text-red-700">{share.error}</p>}
+      <p className="text-xs text-muted">Only the requester can see it, and only until the quest ends. It keeps updating while you use Messenger or other QuestGo pages, and stops when you press Stop or close QuestGo.</p>
+      {share.error && <p role="alert" className="text-danger">{share.error}</p>}
     </div>
   );
 }

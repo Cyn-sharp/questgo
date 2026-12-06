@@ -111,7 +111,7 @@ export function DashboardBottomNav() {
                       className="
                         relative flex h-14 w-14 items-center justify-center
                         rounded-full
-                        bg-gradient-to-br from-[#e0c353] via-gold to-[#9a7d14]
+                        bg-gradient-to-br from-gold-bright via-gold to-gold-deep
                         shadow-brand
                         border-[3px] border-white
                         transition-shadow duration-300

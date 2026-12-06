@@ -17,10 +17,10 @@ type StudentIdCheckProps = {
 };
 
 const LOOK = {
-  approved: { Icon: BadgeCheck, title: "You're Verified", pill: "Approved", pillClass: "bg-emerald-50 text-emerald-700" },
+  approved: { Icon: BadgeCheck, title: "You're Verified", pill: "Approved", pillClass: "bg-success-bg text-success" },
   admin: { Icon: ShieldCheck, title: "Admin Account", pill: "No ID check needed", pillClass: "bg-cream text-maroon" },
   pending: { Icon: Clock3, title: "We're Checking Your ID", pill: "Waiting for approval", pillClass: "bg-cream text-gold-ink" },
-  rejected: { Icon: TriangleAlert, title: "Please Send a New ID Photo", pill: "Not approved", pillClass: "bg-red-50 text-maroon" },
+  rejected: { Icon: TriangleAlert, title: "Please Send a New ID Photo", pill: "Not approved", pillClass: "bg-danger-bg text-maroon" },
   missing: { Icon: IdCard, title: "Verify Your CIT-U ID", pill: "Not verified yet", pillClass: "bg-cream text-maroon" },
 };
 
@@ -113,7 +113,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
         <>
           <p className={TEXT}>An admin couldn&apos;t approve the photo you sent. Please send a new one.</p>
           {reason ? (
-            <p className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-left font-sans text-ui leading-[18px] text-maroon">
+            <p className="mt-3 rounded-lg border border-danger/30 bg-danger-bg px-3 py-2.5 text-left font-sans text-ui leading-[18px] text-maroon">
               <span className="font-semibold">Admin&apos;s note:</span> {reason}
             </p>
           ) : null}
@@ -140,7 +140,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-cream active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon disabled:opacity-60 ${photo ? "border-maroon bg-cream" : "border-[#d9b8bf] bg-cream"}`}
+            className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-cream active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon disabled:opacity-60 ${photo ? "border-maroon bg-cream" : "border-maroon/30 bg-cream"}`}
             aria-label="Choose a photo of your CIT-U ID"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
@@ -159,7 +159,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
       ) : null}
 
       {message ? (
-        <p role="alert" className="mx-auto mt-3 max-w-md rounded-lg border border-red-200 bg-red-50 px-3 py-2 font-sans text-xs leading-4 text-maroon">
+        <p role="alert" className="mx-auto mt-3 max-w-md rounded-lg border border-danger/30 bg-danger-bg px-3 py-2 font-sans text-xs leading-4 text-maroon">
           {message}
         </p>
       ) : null}

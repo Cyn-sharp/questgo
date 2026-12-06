@@ -82,7 +82,7 @@ export function MyQuests() {
       </div>
 
       {loading && <MyQuestsSkeleton />}
-      {error && <p role="alert" className="rounded-2xl bg-white p-4 text-sm font-medium text-red-700">{error}</p>}
+      {error && <p role="alert" className="rounded-2xl bg-white p-4 text-sm font-medium text-danger">{error}</p>}
       {!loading && !error && !records.length && (
         <EmptyState
           icon={ClipboardList}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, FormEvent } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { doc, getDoc } from "firebase/firestore";
 import { Star, Info, CheckCircle2 } from "lucide-react";
@@ -10,53 +10,11 @@ import { getQuestById } from "@/lib/db/quests";
 import { submitQuestRating } from "@/lib/db/ratings";
 import type { Quest } from "@/types/quest";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { Button } from "@/components/ui/Button";
+import { FormNotice, Textarea } from "@/components/ui/Input";
 import { useToast } from "@/components/providers/FeedbackProvider";
 import { CompletionStamp } from "@/components/quest/CompletionStamp";
-
-/* ─────────────────────────────────────────────────────────
-   SCROLL REVEAL
-───────────────────────────────────────────────────────── */
-function ScrollReveal({
-  children,
-  className = "",
-  delayMs = 0,
-  variant = "fade-up" as "fade-up" | "scale",
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delayMs?: number;
-  variant?: "fade-up" | "scale";
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-visible");
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={`${variant === "scale" ? "reveal-scale" : "reveal"} ${className}`}
-      style={{ ["--reveal-delay" as string]: `${delayMs}ms` }}
-    >
-      {children}
-    </div>
-  );
-}
 
 /* ─────────────────────────────────────────────────────────
    PAGE
@@ -215,74 +173,40 @@ export default function RateQuestPage() {
 
               {/* Form */}
               <form onSubmit={handleSubmit} className="text-left space-y-6">
-                <div>
-                  <label
-                    htmlFor="comment"
-                    className="block text-sm font-semibold text-dark mb-2"
-                  >
-                    Review Comment (Optional)
-                  </label>
-                  <textarea
-                    id="comment"
-                    rows={4}
-                    value={comment}
-                    onChange={(e) => setComment(e.target.value)}
-                    placeholder="Tell us about your experience..."
-                    className="
-                      w-full rounded-2xl border border-field bg-cream/60
-                      p-4 text-sm text-dark placeholder:text-muted/80
-                      outline-none transition-surface duration-300 resize-y min-h-[110px]
-                      focus:border-gold focus:ring-2 focus:ring-gold/20
-                      focus:bg-white
-                    "
-                  />
-                </div>
+                <Textarea
+                  id="comment"
+                  label="Review comment (optional)"
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  maxLength={1000}
+                  placeholder="Tell us about your experience…"
+                />
 
-                {pageError && (
-                  <div className="rounded-xl border border-[#f1c0c0] bg-danger-bg p-3 text-sm text-danger">
-                    {pageError}
-                  </div>
-                )}
+                {pageError && <FormNotice>{pageError}</FormNotice>}
 
                 {!submitted ? (
-                  <div className="space-y-3 pt-2">
-                    <button
-                      type="submit"
-                      disabled={submitting || !quest || !revieweeId}
-                      className="btn-primary w-full justify-center py-3.5 text-md font-bold"
-                    >
-                      {submitting ? "Submitting..." : "Submit Rating"}
-                    </button>
-
-                    <div className="text-center">
-                      <button
-                        type="button"
-                        onClick={handleSkip}
-                        className="
-                          px-4 py-1.5 rounded-full border border-border bg-white
-                          text-xs font-semibold text-muted
-                          hover:border-maroon hover:text-maroon
-                          transition-surface duration-300
-                        "
-                      >
-                        Skip
-                      </button>
-                    </div>
+                  <div className="space-y-2 pt-2">
+                    <Button type="submit" disabled={submitting || !quest || !revieweeId} className="h-12 w-full">
+                      {submitting ? "Submitting…" : "Submit rating"}
+                    </Button>
+                    <Button type="button" variant="ghost" size="sm" onClick={handleSkip} className="w-full text-muted">
+                      Skip for now
+                    </Button>
                   </div>
                 ) : (
-                  <div className="rounded-xl bg-success-bg border border-green-200 p-4 text-center">
-                    <div className="flex items-center justify-center gap-2 text-green-800 font-bold text-sm">
-                      <CheckCircle2 className="w-4 h-4 text-green-600" />
+                  <FormNotice tone="success">
+                    <span className="flex items-center justify-center gap-2 font-bold">
+                      <CheckCircle2 aria-hidden className="h-4 w-4" />
                       Thank you! Rating submitted.
-                    </div>
-                  </div>
+                    </span>
+                  </FormNotice>
                 )}
               </form>
 
               {/* Bottom Notice Banner */}
-              <div className="mt-8 rounded-xl border border-[#f0e0a8] bg-cream p-3.5 text-left flex items-start gap-2.5">
-                <Info className="w-4 h-4 text-gold-deep shrink-0 mt-0.5" />
-                <p className="text-xs text-gold-deep leading-relaxed">
+              <div className="mt-8 flex items-start gap-2.5 rounded-control border border-dashed border-gold/40 bg-parchment/40 p-3.5 text-left">
+                <Info aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-gold-ink" />
+                <p className="text-xs leading-relaxed text-gold-ink">
                   Your rating helps build trust between students in the QuestGo
                   community.
                 </p>

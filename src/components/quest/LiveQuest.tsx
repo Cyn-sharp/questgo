@@ -16,7 +16,7 @@ import { PrintingFile } from "./PrintingFile";
 import { SafetyActions } from "./SafetyActions";
 import dynamic from "next/dynamic";
 // Map and QR code are heavy and only needed on active quests: load them on demand.
-const RunnerMap = dynamic(() => import("./RunnerMap").then((m) => m.RunnerMap), { ssr: false, loading: () => <div className="h-64 animate-pulse rounded-xl bg-stone-100" /> });
+const RunnerMap = dynamic(() => import("./RunnerMap").then((m) => m.RunnerMap), { ssr: false, loading: () => <div className="h-64 animate-pulse rounded-xl bg-surface-2" /> });
 const HandoverQr = dynamic(() => import("./HandoverQr").then((m) => m.HandoverQr), { ssr: false, loading: () => <div className="skeleton skeleton-gold h-40 rounded-control" /> });
 import { QuestDetailSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
@@ -142,7 +142,7 @@ export function LiveQuest({ id, participantsOnly = false }: { id: string; partic
         />
       )}
       {acceptLocked && idStatus.status !== "loading" && <p role="status" className="rounded-control border border-gold/40 bg-parchment/50 p-4 text-sm">{idLockedMessage(idStatus.status, "accept")} <Link className="font-semibold text-maroon underline" href="/profile/verification">Open Verification</Link></p>}
-      {actionError && <p role="alert" className="text-red-700">{actionError}</p>}
+      {actionError && <p role="alert" className="text-danger">{actionError}</p>}
       <div className="flex flex-wrap gap-3">
         {primary && <span className="hidden md:contents"><Button disabled={pending} onClick={() => act(primary.action)}>{primary.label}</Button></span>}
         {requester && status === "available" && <Button variant="outline" disabled={pending} onClick={() => act("cancel")}>Cancel Quest</Button>}

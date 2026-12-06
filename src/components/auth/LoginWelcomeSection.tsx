@@ -25,7 +25,7 @@ export function LoginWelcomeSection() {
       <section className="flex max-w-2xl flex-col gap-4">
         <h1 id="welcome-heading" className="font-display text-4xl font-extrabold leading-tight">
           <span className="text-white">Welcome Back to </span>
-          <span className="text-[#d9aa28]">QuestGo.</span>
+          <span className="text-gold-bright">QuestGo.</span>
         </h1>
         <p className="font-sans text-lg leading-relaxed text-cream">
           Your next Quest is waiting. Hop on to resolve pending tasks, deliver favors, or post something you need completed today.

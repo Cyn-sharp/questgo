@@ -36,19 +36,19 @@ export default function WalletPage() {
 
   return (
     <SubPage title="Quest Wallet" description="Your completed earnings. QuestGo records amounts, but cash is exchanged in person.">
-      {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-danger-bg px-4 py-3 text-sm font-semibold text-danger">{error}</p>}
       {(isLoading || (!rows && !error)) && <Panel><div aria-busy="true" aria-label="Loading wallet" className="grid gap-4 sm:grid-cols-3">{[0, 1, 2].map((item) => <div key={item} className="space-y-2"><Skeleton className="h-3 w-2/3" /><Skeleton tone="gold" className="h-7 w-1/2" /></div>)}</div><SkeletonText lines={3} className="mt-6" /></Panel>}
       {rows && (
         <>
           <Panel>
             <div className="grid gap-4 sm:grid-cols-3">
-              <div><p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Rewards earned</p><p className="font-mono tabular-nums text-2xl font-bold">{money(earned)}</p></div>
-              <div><p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Purchases reimbursed</p><p className="font-mono tabular-nums text-2xl font-bold">{money(reimbursed)}</p></div>
-              <div><p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Total received</p><p className="font-mono tabular-nums text-2xl font-bold">{money(earned + reimbursed)}</p></div>
+              <div><p className="text-xs font-semibold uppercase tracking-wide text-muted">Rewards earned</p><p className="font-mono tabular-nums text-2xl font-bold">{money(earned)}</p></div>
+              <div><p className="text-xs font-semibold uppercase tracking-wide text-muted">Purchases reimbursed</p><p className="font-mono tabular-nums text-2xl font-bold">{money(reimbursed)}</p></div>
+              <div><p className="text-xs font-semibold uppercase tracking-wide text-muted">Total received</p><p className="font-mono tabular-nums text-2xl font-bold">{money(earned + reimbursed)}</p></div>
             </div>
           </Panel>
           <Panel title="Completed quests">
-            {!rows.length && <p className="text-sm text-stone-600">No completed quests yet. Accept a quest from the <Link href="/quests" className="font-semibold text-maroon underline">marketplace</Link> to start earning.</p>}
+            {!rows.length && <p className="text-sm text-muted">No completed quests yet. Accept a quest from the <Link href="/quests" className="font-semibold text-maroon underline">marketplace</Link> to start earning.</p>}
             <ul className="divide-y divide-border">
               {rows.map((row) => (
                 <li key={row.id} className="flex items-center justify-between gap-3 py-3">
@@ -57,7 +57,7 @@ export default function WalletPage() {
                 </li>
               ))}
             </ul>
-            {rows.length === 100 && <p className="mt-3 text-xs text-stone-500">Showing your latest 100 completed quests.</p>}
+            {rows.length === 100 && <p className="mt-3 text-xs text-muted">Showing your latest 100 completed quests.</p>}
           </Panel>
         </>
       )}

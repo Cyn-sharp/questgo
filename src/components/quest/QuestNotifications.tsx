@@ -224,18 +224,18 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
               <div className="flex items-center gap-2">
                 <h2 className="font-display text-base font-bold text-dark">Messages</h2>
                 {unread.size > 0 && (
-                  <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
+                  <span className="rounded-full bg-danger px-2 py-0.5 text-xs font-bold text-white">
                     {unread.size} new
                   </span>
                 )}
               </div>
-              <button type="button" aria-label="Close messages" onClick={() => setPanel(false)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:bg-stone-100 hover:text-dark">
+              <button type="button" aria-label="Close messages" onClick={() => setPanel(false)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-dark">
                 <X size={18} />
               </button>
             </div>
 
-            {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700">{error}</p>}
-            {questError && <p role="alert" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">Some quest updates could not connect. Ongoing chats still appear below.</p>}
+            {error && <p role="alert" className="mt-3 rounded-lg bg-danger-bg px-3 py-2 text-xs font-medium text-danger">{error}</p>}
+            {questError && <p role="alert" className="mt-3 rounded-lg bg-parchment/60 px-3 py-2 text-xs font-medium text-dark">Some quest updates could not connect. Ongoing chats still appear below.</p>}
 
             {stillLoading ? (
               <InboxSkeleton />
@@ -258,10 +258,10 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
                           onClick={() => setPanel(false)}
                           className={`my-1 flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-sm transition ${
                             group.muted
-                              ? "border-stone-200 bg-stone-50 text-muted hover:bg-stone-100"
+                              ? "border-line bg-surface-2 text-muted hover:bg-surface-2"
                               : hasUnread
-                                ? "border-maroon/30 bg-amber-50 text-dark hover:bg-amber-100"
-                                : "border-border bg-cream/70 text-dark hover:bg-amber-50"
+                                ? "border-maroon/30 bg-parchment/60 text-dark hover:bg-parchment/60"
+                                : "border-border bg-cream/70 text-dark hover:bg-parchment/60"
                           }`}
                         >
                           <span className="min-w-0">
@@ -271,7 +271,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
                               {group.muted && " · Read-only"}
                             </span>
                           </span>
-                          {hasUnread && <span className="shrink-0 rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">New</span>}
+                          {hasUnread && <span className="shrink-0 rounded-full bg-danger px-2 py-0.5 text-xs font-bold text-white">New</span>}
                         </Link>
                       );
                     })}
@@ -302,7 +302,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
         >
           <MessageCircle size={20} />
           <span>Messages</span>
-          {unread.size > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-white bg-red-500" />}
+          {unread.size > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-white bg-danger" />}
         </button>
       </div>}
       <div className="fixed top-4 left-4 right-4 z-[70] mx-auto max-w-md" role="status" aria-live="polite" aria-atomic="true">
