@@ -15,6 +15,8 @@ import { StatusBadge } from "./StatusBadge";
 import { Button } from "@/components/ui/Button";
 import { LIVE_LIMIT, PAGE_SIZE, mayHaveOlder, mergeMessages } from "@/lib/quests/messagePaging";
 import type { Quest } from "@/types/quest";
+import { MascotEmpty } from "@/components/ui/MascotEmpty";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 type Message = { id: string; senderId: string; text: string; createdAt?: Timestamp; snapshot: QueryDocumentSnapshot };
 const toMessage = (record: QueryDocumentSnapshot) => ({ ...record.data(), id: record.id, snapshot: record }) as Message;
@@ -347,15 +349,17 @@ function ActiveMessenger({
               </div>
             )}
 
-            {!current && <p className="text-center text-sm text-muted">Loading messages…</p>}
+            {!current && <div aria-busy="true" aria-label="Loading messages" className="space-y-3 py-2">{["w-2/3", "ml-auto w-1/2", "w-3/5"].map((width) => <Skeleton key={width} className={`block h-10 rounded-2xl ${width}`} />)}</div>}
             {current?.error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{current.error}</p>}
 
             {current && !current.error && !current.messages.length && (
-              <div className="mx-auto my-8 max-w-sm rounded-2xl border border-border bg-white p-5 text-center shadow-sm">
-                <p className="text-sm font-semibold text-dark">No messages yet</p>
-                <p className="mt-1 text-xs text-muted">
-                  Confirm pickup instructions, meet-up spot ({quest.meetUpPoint}), and timing here.
-                </p>
+              <div className="card-surface mx-auto my-6 max-w-sm">
+                <MascotEmpty
+                  pose="wave"
+                  size={96}
+                  title="Say hello"
+                  description={<>Confirm pickup instructions, the meet-up spot ({quest.meetUpPoint}) and timing here.</>}
+                />
               </div>
             )}
 

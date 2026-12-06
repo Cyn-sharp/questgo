@@ -10,6 +10,8 @@ import { getQuestById } from "@/lib/db/quests";
 import { submitQuestRating } from "@/lib/db/ratings";
 import type { Quest } from "@/types/quest";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { useToast } from "@/components/providers/FeedbackProvider";
+import { CompletionStamp } from "@/components/quest/CompletionStamp";
 
 /* ─────────────────────────────────────────────────────────
    SCROLL REVEAL
@@ -61,6 +63,7 @@ function ScrollReveal({
 ───────────────────────────────────────────────────────── */
 export default function RateQuestPage() {
   const router = useRouter();
+  const toast = useToast();
   const searchParams = useSearchParams();
   const { user } = useAuth();
   const questId = searchParams.get("id");
@@ -142,6 +145,7 @@ export default function RateQuestPage() {
       });
 
       setSubmitted(true);
+      toast("Rating sent. Thanks for keeping QuestGo trustworthy.");
       setTimeout(() => {
         router.push("/requests");
       }, 1200);
@@ -163,6 +167,13 @@ export default function RateQuestPage() {
         <div className="flex justify-center">
           <ScrollReveal variant="scale" className="w-full max-w-lg">
             <section className="card-surface px-6 py-8 sm:px-10 sm:py-10 text-center">
+              {quest && user && (
+                <CompletionStamp
+                  amount={quest.reward}
+                  role={quest.questRunnerId === user.uid ? "runner" : "requester"}
+                />
+              )}
+
               {/* Header */}
               <h1 className="text-2xl sm:text-3xl font-extrabold text-dark mb-2">
                 Rate Your Quest Experience
@@ -220,7 +231,7 @@ export default function RateQuestPage() {
                     className="
                       w-full rounded-2xl border border-field bg-cream/60
                       p-4 text-sm text-dark placeholder:text-muted/80
-                      outline-none transition-all duration-300 resize-y min-h-[110px]
+                      outline-none transition-surface duration-300 resize-y min-h-[110px]
                       focus:border-gold focus:ring-2 focus:ring-gold/20
                       focus:bg-white
                     "
@@ -251,7 +262,7 @@ export default function RateQuestPage() {
                           px-4 py-1.5 rounded-full border border-border bg-white
                           text-xs font-semibold text-muted
                           hover:border-maroon hover:text-maroon
-                          transition-all duration-300
+                          transition-surface duration-300
                         "
                       >
                         Skip

@@ -413,7 +413,7 @@ export function RegisterForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="h-12 rounded-xl bg-maroon px-6 py-2.5 font-sans text-md font-semibold text-white shadow-brand transition-all hover:opacity-95 hover:shadow-brand active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-maroon focus:ring-offset-2 disabled:opacity-60 disabled:active:scale-100"
+            className="h-12 rounded-xl bg-maroon px-6 py-2.5 font-sans text-md font-semibold text-white shadow-brand transition-surface hover:opacity-95 hover:shadow-brand active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-maroon focus:ring-offset-2 disabled:opacity-60 disabled:active:scale-100"
           >
             {isSubmitting
               ? idUploadFailed ? "UPLOADING ID..." : "CREATING ACCOUNT..."
@@ -462,7 +462,7 @@ function PasswordField({ id, label, value, visible, onChange, onToggle, error }:
         <button
           type="button"
           onClick={onToggle}
-          className="ml-1 -mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-line bg-white text-muted transition-all hover:text-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-maroon/20"
+          className="ml-1 -mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-line bg-white text-muted transition-surface hover:text-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-maroon/20"
           aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
           aria-pressed={visible}
         >

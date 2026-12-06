@@ -41,6 +41,7 @@ import {
   parseMeetupLocation,
 } from "@/lib/campus/locations";
 import { Money } from "@/components/ui/Money";
+import { useToast } from "@/components/providers/FeedbackProvider";
 
 const CATEGORIES = ["Printing", "Pickup", "Delivery", "Shopping", "Other"] as const;
 
@@ -107,7 +108,7 @@ function FieldLabel({ children, htmlFor }: { children: React.ReactNode; htmlFor?
 const inputClass = `
   w-full rounded-xl border border-field bg-white
   px-4 py-3 text-sm text-dark placeholder:text-muted/80
-  outline-none transition-all duration-300
+  outline-none transition-surface duration-300
   focus:border-maroon focus:ring-2 focus:ring-maroon/15
 `;
 
@@ -154,6 +155,7 @@ export default function PostQuestPage() {
   const [showProblems, setShowProblems] = useState(false);
   const [reached, setReached] = useState(0);
   const router = useRouter();
+  const toast = useToast();
   const { posted, loading: requestsLoading, error: requestsError } = useMyQuests();
   const now = useQuestClock();
   useEffect(() => { if (submissionError && !review) errorSummary.current?.focus(); }, [submissionError, review]);
@@ -252,6 +254,7 @@ export default function PostQuestPage() {
       setSuccess(true);
       clearDraft();
       if (user) saveLastPlaces(user.uid, form.pickupLocation, form.meetupLocation);
+      toast("Quest posted. Runners can see it now.");
       router.replace(`/quests/active?id=${encodeURIComponent(questId)}`);
     } catch (error) {
       setSubmissionError(
@@ -283,7 +286,7 @@ export default function PostQuestPage() {
           </p>
           <Link
             href="/login"
-            className="inline-flex justify-center w-full items-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-md transition-all active:scale-[0.98]"
+            className="inline-flex justify-center w-full items-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-md transition-surface active:scale-[0.98]"
           >
             Log In Now
           </Link>
@@ -616,7 +619,7 @@ export default function PostQuestPage() {
                 <button
                   type="submit"
                   disabled={submitting || shown < 7}
-                  className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-md shadow-brand transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:opacity-100 disabled:shadow-none"
+                  className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-md shadow-brand transition-surface active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:opacity-100 disabled:shadow-none"
                 >
                   {submitting ? "Posting..." : "Review Quest"}
                 </button>
@@ -672,7 +675,7 @@ export default function PostQuestPage() {
                 type="submit"
                 disabled={submitting || shown < 7}
                 onClick={handleSubmit}
-                className="mt-6 hidden lg:inline-flex w-full items-center justify-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-md shadow-brand transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:opacity-100 disabled:shadow-none"
+                className="mt-6 hidden lg:inline-flex w-full items-center justify-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-md shadow-brand transition-surface active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:opacity-100 disabled:shadow-none"
               >
                 {submitting ? "Posting..." : "Review Quest"}
               </button>

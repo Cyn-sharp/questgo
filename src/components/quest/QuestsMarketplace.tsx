@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, m } from "framer-motion";
 import {
   Search,
   Clock,
@@ -20,6 +21,7 @@ import { QuestGridSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Money } from "@/components/ui/Money";
+import { MascotEmpty } from "@/components/ui/MascotEmpty";
 
 /* ─────────────────────────────────────────────────────────
    SCROLL REVEAL UTILITY
@@ -171,7 +173,7 @@ function QuestCard({ quest }: { quest: Quest }) {
             href={`/quests/viewquest?id=${encodeURIComponent(quest.id)}`}
             className="
               inline-flex min-h-11 items-center bg-maroon text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 rounded-lg
-              transition-all duration-300 active:scale-95
+              transition-surface duration-300 active:scale-95
             "
           >
             View Quest
@@ -239,7 +241,7 @@ export function QuestsMarketplace() {
                 className="
                   w-full rounded-full border border-field bg-cream
                   pl-12 pr-4 py-3 text-sm text-dark placeholder:text-muted/80
-                  outline-none transition-all duration-300
+                  outline-none transition-surface duration-300
                   focus:border-gold focus:ring-2 focus:ring-gold/25
                 "
               />
@@ -256,7 +258,7 @@ export function QuestsMarketplace() {
                     type="button"
                     onClick={() => setActiveCategory(cat)}
                     className={`
-                      px-4 min-h-11 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 active:scale-95
+                      px-4 min-h-11 rounded-full text-xs sm:text-sm font-semibold transition-surface duration-300 active:scale-95
                       ${
                         isActive
                           ? "bg-maroon text-white shadow-brand"
@@ -284,44 +286,54 @@ export function QuestsMarketplace() {
             <button
               type="button"
               onClick={() => void loadQuests()}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold active:scale-95 transition-all shadow-brand"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold active:scale-95 transition-surface shadow-brand"
             >
               Try again
             </button>
           </div>
         ) : filteredQuests.length > 0 ? (
+          // Filtering reshuffles the board: cards that stay slide to their new
+          // places, removed ones fold away, new ones drop in. Transform-only.
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {filteredQuests.map((quest, i) => (
-              <ScrollReveal
-                key={quest.id}
-                delayMs={i * 65}
-                variant="scale"
-                className="h-full"
-              >
-                <QuestCard quest={quest} />
-              </ScrollReveal>
-            ))}
+            <AnimatePresence mode="popLayout" initial={false}>
+              {filteredQuests.map((quest, i) => (
+                <m.div
+                  key={quest.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.94, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.15 } }}
+                  transition={{ type: "spring", stiffness: 380, damping: 32, delay: Math.min(i, 8) * 0.03 }}
+                  className="h-full"
+                >
+                  <ScrollReveal delayMs={i * 65} variant="scale" className="h-full">
+                    <QuestCard quest={quest} />
+                  </ScrollReveal>
+                </m.div>
+              ))}
+            </AnimatePresence>
           </div>
         ) : (
           <ScrollReveal>
-            <div className="rounded-2xl bg-white border border-white/40 p-10 text-center shadow-lg">
-              <p className="text-base sm:text-lg font-bold text-dark mb-2">
-                No quests available right now.
-              </p>
-              <p className="text-sm text-muted mb-5">
-                Check back later for new opportunities.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery("");
-                  setZeroUpfront(false);
-                  setActiveCategory("All");
-                }}
-                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold active:scale-95 transition-all shadow-brand"
-              >
-                Clear filters
-              </button>
+            <div className="card-surface p-6 sm:p-8">
+              <MascotEmpty
+                pose="think"
+                title="No quests on the board right now"
+                description="New quests stay up for 30 minutes. Check back soon, or widen your filters."
+                action={
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery("");
+                      setZeroUpfront(false);
+                      setActiveCategory("All");
+                    }}
+                    className="btn-primary"
+                  >
+                    Clear filters
+                  </button>
+                }
+              />
             </div>
           </ScrollReveal>
         )}

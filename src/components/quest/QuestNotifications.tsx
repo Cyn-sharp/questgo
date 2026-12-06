@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { AnimatePresence, m } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { MessageCircle, ArrowRight, X } from "lucide-react";
 import { collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, Timestamp, updateDoc, where } from "firebase/firestore";
@@ -305,14 +306,24 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
         </button>
       </div>}
       <div className="fixed top-4 left-4 right-4 z-[70] mx-auto max-w-md" role="status" aria-live="polite" aria-atomic="true">
-        {notice && (
-          <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-white p-4 text-dark shadow-xl">
-            <Link className="flex-1 text-sm font-semibold" href={notice.href}>{notice.text}</Link>
-            <button type="button" aria-label="Dismiss notification" className="-m-2 inline-flex min-h-11 min-w-11 items-center justify-center" onClick={() => setNotices((items) => items.filter((item) => item.id !== notice.id))}>
-              <X size={18} />
-            </button>
-          </div>
-        )}
+        <AnimatePresence mode="popLayout" initial={false}>
+          {notice && (
+            <m.div
+              key={notice.id}
+              initial={{ opacity: 0, y: -16, rotate: -1 }}
+              animate={{ opacity: 1, y: 0, rotate: 0 }}
+              exit={{ opacity: 0, y: -12, transition: { duration: 0.15 } }}
+              transition={{ type: "spring", stiffness: 420, damping: 30 }}
+              className="relative flex items-start gap-3 overflow-hidden rounded-control border border-dark/15 bg-white py-3 pl-5 pr-2 text-dark shadow-pin-sm"
+            >
+              <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-gold" />
+              <Link className="flex-1 py-1 text-sm font-semibold" href={notice.href}>{notice.text}</Link>
+              <button type="button" aria-label="Dismiss notification" className="-my-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-muted hover:bg-surface-2 hover:text-dark" onClick={() => setNotices((items) => items.filter((item) => item.id !== notice.id))}>
+                <X size={18} />
+              </button>
+            </m.div>
+          )}
+        </AnimatePresence>
       </div>
     </Context.Provider>
   );

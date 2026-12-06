@@ -169,7 +169,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
           type="button"
           onClick={sendPhoto}
           disabled={busy}
-          className="mx-auto mt-4 block h-11 w-full max-w-md rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-all hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+          className="mx-auto mt-4 block h-11 w-full max-w-md rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
           {isUploading ? "SENDING..." : view === "missing" ? "SEND ID PHOTO" : "SEND NEW PHOTO"}
         </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useMouseParallax } from "@/hooks/useMouseParallax";
 
@@ -85,7 +85,7 @@ export const SafetyChecklist = () => {
               variant="fade-up"
               className="w-full"
             >
-              <motion.li
+              <m.li
                 animate={{
                   y: isActive ? -4 : 0,
                   scale: isActive ? 1.025 : 1,
@@ -101,7 +101,7 @@ export const SafetyChecklist = () => {
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
               >
-                <motion.button
+                <m.button
                   type="button"
                   whileTap={{ scale: 0.98 }}
                   className={`group relative flex min-h-[68px] w-full items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-[box-shadow,border-color,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
@@ -120,7 +120,7 @@ export const SafetyChecklist = () => {
                     {safetyCheck.title}
                   </span>
 
-                  <motion.span
+                  <m.span
                     initial={false}
                     animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 6 }}
                     transition={{ duration: 0.22, ease: "easeOut" }}
@@ -128,9 +128,9 @@ export const SafetyChecklist = () => {
                   >
                     <span aria-hidden="true" className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold text-xs font-bold text-dark">&#10003;</span>
                     <span className="font-sans text-xs sm:text-ui leading-relaxed text-white/95">{safetyCheck.description}</span>
-                  </motion.span>
-                </motion.button>
-              </motion.li>
+                  </m.span>
+                </m.button>
+              </m.li>
             </ScrollReveal>
           );
         })}

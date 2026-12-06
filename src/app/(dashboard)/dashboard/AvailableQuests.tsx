@@ -76,7 +76,7 @@ export default function AvailableQuests() {
           <ScrollReveal delayMs={100}>
             <Link
               href="/quests"
-              className="text-gold-bright font-semibold text-sm inline-flex items-center gap-1 hover:underline shrink-0 transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+              className="text-gold-bright font-semibold text-sm inline-flex items-center gap-1 hover:underline shrink-0 transition-surface duration-300 hover:-translate-y-0.5 active:scale-95"
             >
               See All Quests
               <ArrowRight className="w-4 h-4" />

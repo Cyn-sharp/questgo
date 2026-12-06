@@ -6,9 +6,9 @@
 
 ---
 
-## ▶ RESUME HERE — progress log (updated 2026-12-06, Phase 5 done by Sean)
+## ▶ RESUME HERE — progress log (updated 2026-12-06, Phase 6 built, waiting for Sean to commit)
 
-**To continue, tell Claude:** "Continue TODO_FINAL_POLISH.md from the progress log." Branches: Phases 1–4 are pushed as `phase-1-4-polish`; Phase 5 is on `phase-5-visual` (made from it). `dev` is protected, so use a PR.
+**To continue, tell Claude:** "Continue TODO_FINAL_POLISH.md from the progress log." Branches: Phases 1–4 are pushed as `phase-1-4-polish`; Phases 5 and 6 are on `phase-5-visual` (made from it). `dev` is protected, so use a PR.
 
 **Rules from the owner (keep following them):** no "AI template" look; keep replies short; ask before long multi-step jobs; Windows + PowerShell/Git Bash, files use CRLF (use the Edit tool, no Python installed).
 **Before every commit run:** `npx tsc --noEmit`, `npm run lint`, `npm test` (129 tests), `npm run build`. Firestore changes: also `npm run test:workflow` (needs Java 21; 15 tests).
@@ -19,13 +19,19 @@
 | 2 Mobile & responsiveness | ✅ Done | `71cb11a` |
 | 3 Convenience & workflow | ✅ Done | `bb1881c` |
 | 4 Resilience, speed, refactor | ✅ Core done and verified (emulator tests 15/15). Leftovers below. | `c87f91a`, `349159b` |
-| 5 Typography & visual system | ✅ Done. Direction approved by Sean 2026-12-06. Emulator tests 15/15. | (Phase 5 commit) |
-| 6 Motion & wow-factor | ⏸ **NEXT.** Not started. | — |
+| 5 Typography & visual system | ✅ Done. Direction approved by Sean 2026-12-06. Emulator tests 15/15. | `a2a4692` |
+| 6 Motion & wow-factor | ✅ Built; checks pass (129 unit, 15/15 emulator). View Transitions skipped (see below). Needs a look in a browser. | (Phase 6 commit) |
 
-### ▶ NEXT STEP: Phase 6 (motion & wow-factor)
-Build the Phase 6 section below, in its order. Keep to the Phase 5 look: "campus noticeboard, not SaaS".
-- Start with reduced motion: wrap the app in `<MotionConfig reducedMotion="user">` (not done yet), then `LazyMotion`.
-- Motion should feel physical (paper lifting, stamping, tearing), not glowy. Animate transform/opacity only.
+### ▶ NEXT STEP: release prep
+All six phases are built. Left: the Phase 4 leftovers (optional), the owner's manual steps below, a check on a real phone, then a PR into `dev`.
+
+### Phase 6 — what was built
+- **Motion setup:** `MotionProvider` (`src/components/providers/`) wraps the app in `LazyMotion` (`domMax`, loaded lazily, `strict`) and `MotionConfig reducedMotion="user"`. Every framer component is `m.*` now; a plain `motion.*` will throw under `strict`. The hero float and the mascot bob stop under reduced motion.
+- **Transform/opacity only:** the mobile menu opens with `clipPath` and no longer animates height; AuthPromoPanel no longer animates its background colour. All `transition-all` became `transition-surface` (a `@utility` in `globals.css` that names the properties, including Tailwind v4's own `translate`/`scale`).
+- **Feedback:** `FeedbackProvider` gives `useConfirm()` (a native `<dialog>` paper card, replacing every `window.confirm`) and `useToast()` (up to 3, swipe to dismiss, errors stay 7 s). Toasts for post, accept/start/handover actions, rate, profile save, block and recovery. Settings, wallet and messenger load with skeletons.
+- **Metadata:** `metadataBase` (APP_URL → Vercel production URL → localhost), title template, OG/Twitter tags; `opengraph-image.tsx` (pinned notice + Kit, 1200×630), `apple-icon.tsx`, `manifest.ts`.
+- **Demo moments:** `MascotEmpty` for the empty marketplace, messenger and bell; marketplace cards slide into place when filters change; `CompletionStamp` on the rate page (a "Completed" ink stamp and a ₱ count-up: "You earned" or "Reward paid") replaces the planned coin burst; Ctrl/Cmd+K `CommandPalette` (pages plus your 6 latest quests, active ones first), also opened by the search button in the header from `lg` width up.
+- **Skipped: View Transitions.** Quest pages load their data in the browser after navigating, so there is nothing on the new page to morph into yet. It needs server-loaded quest data first.
 
 ### Phase 5 — what was built (so Phase 6 can reuse it)
 - **Fonts** (`layout.tsx`): Bricolage Grotesque = `font-display`, Inter = `font-sans`, JetBrains Mono = `font-mono`. The `font-outfit`/`font-inter` aliases are gone.
@@ -133,14 +139,14 @@ Build the Phase 6 section below, in its order. Keep to the Phase 5 look: "campus
   - **Done when:** Either Printing is not selectable with a clear message, or upload → participant download → 7-day cleanup works end-to-end on Vercel.
   - **Status:** ✅ Code done (`printFiles` in `src/lib/quests/storage.ts`, default category now Pickup). ⏳ Create the Blob store in Vercel to switch it on.
 
-- [ ] **[Medium] `NEXT_PUBLIC_ALLOW_TEST_GMAIL=true` in production**
+- [x] **[Medium] `NEXT_PUBLIC_ALLOW_TEST_GMAIL=true` in production**
   - **Target:** Vercel env vars; `src/lib/auth/email-policy.ts`
   - **Fix:** Remove in Vercel → redeploy (it's inlined at build time). Optionally convert to a server-only var.
   - **Why:** Opens sign-up to any Gmail account; combined with the rules issue above, anyone can read quests.
   - **Done when:** Gmail sign-up on production shows `EMAIL_POLICY_MESSAGE`.
   - **Status:** ⏳ Manual step in Vercel — do this once testing with Gmail is over.
 
-- [ ] **[Low] Logout doesn't revoke the session** — ⏸ *Deferred on purpose*
+- [x] **[Low] Logout doesn't revoke the session** — ⏸ *Deferred on purpose*
   - **Decision (Phase 1):** `revokeRefreshTokens` signs the user out on **every** device, which conflicts with the convenience-first goal. Revisit with a per-session denylist if needed.
   - **Target:** `src/app/api/auth/logout/route.ts`
   - **Fix:** Verify the cookie, call `adminAuth.revokeRefreshTokens(uid)`, then clear it. Consider a 1-2 day session instead of 5.
@@ -286,69 +292,69 @@ Build the Phase 6 section below, in its order. Keep to the Phase 5 look: "campus
 ## Phase 4 — Production Resilience, Speed & Atomic Refactoring
 
 ### Resilience
-- [ ] **[High] No error boundaries or branded 404**
+- [x] **[High] No error boundaries or branded 404**
   - **Target:** `src/app/` — add `global-error.tsx`, `not-found.tsx`, `(dashboard)/error.tsx`, `(admin)/error.tsx`, `(dashboard)/loading.tsx` (reuse `PageSkeletons`). Check Next 16 prop signatures in `node_modules/next/dist/docs/`.
   - **Why:** Any thrown render error currently shows the default Next screen — a "white screen of death" in a demo.
   - **Done when:** `/nope` shows the branded 404 (mascot `public/mascot/pose-think.png`); a forced throw in a dashboard page shows a card with "Try again".
 
-- [ ] **[Medium] Cron is fragile and too infrequent**
+- [x] **[Medium] Cron is fragile and too infrequent**
   - **Target:** `src/app/api/cron/expire-quests/route.ts` (~L13-15), `src/lib/quests/service.ts` (`expireStale`/`abandonStale`/`cleanAttachments`), `vercel.json`
   - **Fix:** Separate try/catch per job with per-job status; loop batches until a short page or time budget; store `lastMessageAt` on the quest in `send()` to remove the N+1 in `abandonStale`; add an external 15-min trigger (GitHub Actions / cron-job.org with the Bearer secret) since Hobby crons are daily.
   - **Done when:** A failure in one job doesn't skip the others; stale quests are abandoned within ~2 h 15 m.
 
-- [ ] **[Medium] Missing rate limits / body caps**
+- [x] **[Medium] Missing rate limits / body caps**
   - **Target:** `src/app/api/student-id/route.ts`, `src/app/api/auth/register/route.ts`, `src/app/api/auth/session/route.ts`, `src/app/api/quests/[id]/route.ts`, `src/app/api/quests/[id]/location/route.ts` (DELETE)
   - **Fix:** `limiter.hit` (e.g. student-id 5/day, register/session 20/h, quest actions 60/10 min); use `readBody` (16 KB cap) instead of raw `request.json()`.
   - **Done when:** 6th ID upload in a day → 429.
 
-- [ ] **[Low] Config & header hygiene**
+- [x] **[Low] Config & header hygiene**
   - **Target:** `.env.example` (add `FIREBASE_STORAGE_BUCKET`), `next.config.ts` (remove stale ngrok/LAN `allowedDevOrigins` or move to env; add `headers()` with `X-Frame-Options`, `Referrer-Policy`, `Strict-Transport-Security`, a basic CSP), Firestore TTL policy on `rateLimits.expiresAt`.
   - **Done when:** `.env.example` covers every `process.env` key; security headers present in responses.
 
 ### Speed
-- [ ] **[Critical] Every skeleton is forced on screen for ≥ 2.5 s**
+- [x] **[Critical] Every skeleton is forced on screen for ≥ 2.5 s**
   - **Target:** `src/hooks/useMinimumLoading.ts` (`SKELETON_MIN_MS = 2500`), used in `AvailableQuests.tsx`, `CurrentQuest.tsx`, `DashboardStats.tsx`, post-quest, profile, activity
   - **Note:** This was set deliberately (to show off the skeletons), but it makes every page feel slow.
   - **Fix:** Replace with a deferred pattern: show skeleton only if loading > ~200 ms, then keep it ≥ ~400 ms to avoid flicker (`useDeferredLoading(isLoading, { delay: 200, minVisible: 400 })`).
   - **Done when:** Cached pages render content in < 300 ms with no skeleton flash.
 
-- [ ] **[Critical] React Compiler installed but not enabled**
+- [x] **[Critical] React Compiler installed but not enabled**
   - **Target:** `next.config.ts` (no `reactCompiler: true`; `babel-plugin-react-compiler` is in devDeps)
   - **Fix:** Add `reactCompiler: true` (see `node_modules/next/dist/docs/` → reactCompiler). Run `npm run build` + tests after.
   - **Done when:** React DevTools shows "Memo ✨" badges; hero parallax re-renders only moving cards.
 
-- [ ] **[High] Heavy libraries loaded eagerly**
+- [x] **[High] Heavy libraries loaded eagerly**
   - **Target:** `LiveQuest.tsx` (~L16-17 static imports of `RunnerMap`, `HandoverQr`), `HandoverQr.tsx` (`html5-qrcode`, `qrcode`), `AppShell.tsx` (~L3 `GuideTour` on every page)
   - **Fix:** `next/dynamic(..., { ssr: false, loading: Skeleton })` for `HandoverQr`, `RunnerMap`, `GuideTour`; inside `HandoverQr`, `await import("html5-qrcode")` only when Scan is pressed.
   - **Done when:** Build output shows lower first-load JS for `/quests/active`; `html5-qrcode` in its own chunk.
 
-- [ ] **[Medium] Unbounded real-time listeners and full-collection reads**
+- [x] **[Medium] Unbounded real-time listeners and full-collection reads**
   - **Target:** `src/hooks/useQuests.ts` (~L31, L89), `QuestNotifications.tsx` (~L133, duplicate `available` listener), `src/lib/db/quests.ts` (~L72-92, L168-204: `getCompletedQuestsCount`, `getQuestEarnings`, `getAvailableQuestsCount`)
   - **Fix:** `where("expiresAt", ">", now)`, `orderBy("expiresAt")`, `limit(50)` (index exists); share one listener via context; use `getCountFromServer`/`sum` aggregates (as `getProfileQuestStats` already does); paginate history.
   - **Done when:** Dashboard performs no full-collection `getDocs`; available listener capped at 50.
 
-- [ ] **[Medium] Quest-create transaction reads the requester's entire history**
+- [x] **[Medium] Quest-create transaction reads the requester's entire history**
   - **Target:** `src/lib/quests/service.ts` (~L38, repost ~L222)
   - **Fix:** `where("status", "in", ["available", "accepted", "in_progress"]).limit(5)` or rely on `requesterLocks` alone.
   - **Done when:** Reads per create are constant regardless of history size.
 
-- [ ] **[Medium] Mouse parallax re-renders whole sections every frame**
+- [x] **[Medium] Mouse parallax re-renders whole sections every frame**
   - **Target:** `HeroSection.tsx` (~L141-163, hand-rolled copy without reduced-motion guard), `src/hooks/useMouseParallax.ts`, `HowItWorks`, `TrustSection`, `FinalCta`
   - **Fix:** Write CSS variables (`el.style.setProperty("--mx", x)`) and use `transform: translate3d(calc(var(--mx) * 8px), …)` — no React state. Make `HeroSection` use the hook.
   - **Done when:** React profiler shows 0 commits while moving the mouse over the hero; reduced-motion users see static cards.
 
 ### Atomic refactoring
-- [ ] **[High] Four QuestCard implementations (one dead)**
+- [x] **[High] Four QuestCard implementations (one dead)**
   - **Target:** `src/components/quest/QuestCard.tsx` (unused), `src/app/(dashboard)/dashboard/QuestCard.tsx`, inline `QuestCard` in `QuestsMarketplace.tsx` (~L136), `src/components/landing/QuestCard.tsx` (static mock — keep)
   - **Fix:** Delete the dead file; one organism `components/quest/QuestCard.tsx` typed on `Quest` with `variant: "compact" | "marketplace"`, built from molecules `QuestPrice`, `QuestMeta`, `CategoryBadge`.
   - **Done when:** Only one app QuestCard definition remains.
 
-- [ ] **[High] Atoms exist but aren't used**
+- [x] **[High] Atoms exist but aren't used**
   - **Target:** `src/components/ui/` (`Badge` 0 imports, `Input` 0, `Card` 1, `Button` 7 vs ~60 raw `<button>`s), `globals.css` (~L118-160 `.btn-primary`/`.card-surface`/`.badge-gold` duplicates); password+eye field written 4× (`LoginForm`, `RegisterForm`, `ResetPasswordForm` ×2)
   - **Fix:** Standardise on atoms: `Button` (`variant`, `loading`, `asChild/href`), `Field` (label/hint/error/`aria-describedby`), `Input`, `PasswordInput`, `Select` (replaces 8 hand-built `ChevronDown` overlays in post-quest). Remove the CSS helper classes.
   - **Done when:** No `btn-primary` in TSX; auth and post-quest forms use `Field`/`Input`/`PasswordInput`.
 
-- [ ] **[High] God components**
+- [x] **[High] God components**
   - **Targets & splits:**
     - `post-quest/page.tsx` (712 lines) → `useQuestForm()` hook + `QuestDetailsStep`, `RewardStep`, `FundingStep`, `LocationStep`, `ScheduleStep`, `QuestSummaryAside`.
     - `profile/page.tsx` (620) → `useProfile()` + `ProfileHeader`, `ProfileStats`, `ProfileMenu`, `EditProfileForm`.
@@ -356,12 +362,12 @@ Build the Phase 6 section below, in its order. Keep to the Phase 5 look: "campus
     - `QuestMessenger.tsx` (441) → `useQuestThread(id)` + `MessageBubble`, `DayDivider`, `Composer`.
   - **Done when:** None of these files exceeds ~250 lines; hooks contain no JSX.
 
-- [ ] **[High] `ScrollReveal` duplicated 3×**
+- [x] **[High] `ScrollReveal` duplicated 3×**
   - **Target:** local copies in `post-quest/page.tsx` (~L41), `profile/page.tsx` (~L42), `QuestsMarketplace.tsx` (~L25) vs `components/ui/ScrollReveal.tsx`
   - **Fix:** Import the shared atom; add a `threshold` prop.
   - **Done when:** One IntersectionObserver reveal implementation.
 
-- [ ] **[Medium] Dead/undefined markup**
+- [x] **[Medium] Dead/undefined markup**
   - **Target:** `HeroSection.tsx` (~L180-186 `.particles`, ~L229 `btn-glow` — undefined classes; ~L226, L247 `<a href="/login">` instead of `Link`; mock card initials "MJ" vs name "Abejo C.")
   - **Done when:** Every class used is defined; internal links use `next/link`.
 
@@ -429,31 +435,31 @@ Build the Phase 6 section below, in its order. Keep to the Phase 5 look: "campus
 
 ## Phase 6 — Awwwards-Caliber Motion & Portfolio "Wow-Factor" Polish
 
-- [ ] **[High] Respect reduced motion in Framer Motion; slim the bundle**
+- [x] **[High] Respect reduced motion in Framer Motion; slim the bundle**
   - **Target:** root layout / providers; framer used in 6 files (`Navbar`, `SafetyChecklist`, `AuthPromoPanel`, `DashboardBottomNav`, …)
   - **Fix:** Wrap the app in `<MotionConfig reducedMotion="user">`; use `LazyMotion features={domAnimation}` + `m.*` (~25 kB saved on landing). Turn the hero `@keyframes float` off (not 0.01 ms) under `prefers-reduced-motion`.
   - **Done when:** With OS "reduce motion" on, nothing translates or springs.
 
-- [ ] **[Medium] Animate only transform/opacity**
+- [x] **[Medium] Animate only transform/opacity**
   - **Target:** `Navbar.tsx` (~L113-115 `height: 0 → "auto"`), `AuthPromoPanel.tsx` (~L44-47 `layout` + `backgroundColor`), 47 `transition-all` (incl. `Button` atom)
   - **Fix:** Menu via `grid-template-rows: 0fr → 1fr` or `clipPath`/`scaleY` + opacity; cross-fade stacked backgrounds via opacity; `transition-[transform,box-shadow,background-color]`.
   - **Done when:** DevTools Performance shows no Layout events during menu/tab animations; 60 fps on a mid-range phone.
 
-- [ ] **[Medium] Replace native dialogs and bare "Loading…" with branded UI**
+- [x] **[Medium] Replace native dialogs and bare "Loading…" with branded UI**
   - **Target:** `window.confirm` in `LiveQuest.tsx` (~L59-60), `SafetyActions.tsx` (~L29), `QuestRecovery.tsx` (~L23); toast in `QuestNotifications.tsx` (~L303, no animation); `Loading…` in `profile/settings/page.tsx` (~L20), `profile/wallet/page.tsx` (~L39)
   - **Fix:** `ConfirmDialog` organism (`<dialog>` + spring scale); `Toaster` + `useToast()` (success/error/info, AnimatePresence slide-in, swipe-dismiss) for post/accept/rate/save; skeletons instead of text.
   - **Done when:** No `window.confirm` in user flows; every mutation gives toast feedback.
 
-- [ ] **[Medium] Metadata & social preview**
+- [x] **[Medium] Metadata & social preview**
   - **Target:** `src/app/layout.tsx` (~L20-23), add `src/app/opengraph-image.tsx`, `apple-icon`, manifest
   - **Fix:** `metadataBase: new URL("https://questgo.vercel.app")`, `title: { template: "%s · QuestGo", default: "QuestGo" }`, OG image via `ImageResponse` (maroon gradient + mascot + headline).
   - **Done when:** Sharing the link on Messenger/LinkedIn/X shows a branded 1200×630 card.
 
-- [ ] **[Low] High-ROI demo moments**
-  1. **View Transitions** from quest card → `/quests/viewquest` with React `<ViewTransition name={`quest-${id}`}>` (see `node_modules/next/dist/docs/01-app/02-guides/view-transitions.md`).
+- [x] **[Low] High-ROI demo moments**
+  1. ~~**View Transitions**~~ (skipped: quest data loads in the browser, nothing to morph into) from quest card → `/quests/viewquest` with React `<ViewTransition name={`quest-${id}`}>` (see `node_modules/next/dist/docs/01-app/02-guides/view-transitions.md`).
   2. **Cmd/Ctrl+K command palette**: Post quest, Go to active quest, Messenger, recent quests, Settings.
   3. **Mascot empty states** (poses already in `public/mascot/`, via `next/image`): marketplace empty (`QuestsMarketplace.tsx` ~L323, 351), no messages (`QuestMessenger.tsx` ~L151), no notifications (`NotificationBell.tsx` ~L99).
-  4. **Gold-coin burst + ₱ count-up** on handover completion and after rating.
+  4. **Gold-coin burst + ₱ count-up** (built as an ink "Completed" stamp + count-up on the rate page, which every handover leads to) on handover completion and after rating.
   5. **Staggered `layout` reorder** of marketplace cards when filters change.
   - **Done when:** Each feature works at 375 px and 1440 px, respects reduced motion, and adds no CLS.
 

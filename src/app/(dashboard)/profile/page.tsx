@@ -37,6 +37,7 @@ import { ProfileSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useIdStatus } from "@/hooks/useIdStatus";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Money } from "@/components/ui/Money";
+import { useToast } from "@/components/providers/FeedbackProvider";
 
 /* ─────────────────────────────────────────────────────────
    SCROLL REVEAL
@@ -113,6 +114,7 @@ const MENU_ITEMS = [
 ───────────────────────────────────────────────────────── */
 export default function ProfilePage() {
   const router = useRouter();
+  const toast = useToast();
   const { user, isLoading: isAuthLoading } = useAuth();
   const { status: idStatus, approved: idApproved } = useIdStatus();
   const [editOpen, setEditOpen] = useState(false);
@@ -216,6 +218,7 @@ export default function ProfilePage() {
       await user.reload();
       setProfile((current) => current ? { ...current, fullName: saved.fullName, course: saved.course } : current);
       setEditOpen(false);
+      toast("Profile saved.");
     } catch (error) {
       setSaveError(error instanceof Error ? error.message : "Could not save your profile. Please try again.");
     } finally {
@@ -319,7 +322,7 @@ export default function ProfilePage() {
                       inline-flex items-center justify-center gap-2
                       rounded-xl bg-maroon hover:bg-maroon-dark
                       text-white text-sm font-bold
-                      px-5 py-2.5 transition-all duration-300
+                      px-5 py-2.5 transition-surface duration-300
                       shadow-brand
                       active:scale-[0.98] shrink-0
                       w-full sm:w-auto sm:mb-1
@@ -404,7 +407,7 @@ export default function ProfilePage() {
                       href={item.href}
                       className="
                         group flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4
-                        transition-all duration-300
+                        transition-surface duration-300
                         hover:bg-cream active:bg-cream
                       "
                     >
@@ -430,7 +433,7 @@ export default function ProfilePage() {
                       <ChevronRight
                         className="
                           w-5 h-5 text-muted/80 shrink-0
-                          transition-all duration-300
+                          transition-surface duration-300
                           group-hover:text-maroon group-hover:translate-x-0.5
                         "
                       />
@@ -447,7 +450,7 @@ export default function ProfilePage() {
                   disabled={isSigningOut}
                   className="
                     w-full text-left group flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4
-                    transition-all duration-300
+                    transition-surface duration-300
                     hover:bg-danger-bg/50 active:bg-danger-bg
                   "
                 >
@@ -464,7 +467,7 @@ export default function ProfilePage() {
                     </p>
                   </div>
 
-                  <ChevronRight className="w-5 h-5 text-muted/80 shrink-0 transition-all duration-300 group-hover:text-danger group-hover:translate-x-0.5" />
+                  <ChevronRight className="w-5 h-5 text-muted/80 shrink-0 transition-surface duration-300 group-hover:text-danger group-hover:translate-x-0.5" />
                 </button>
                 {signOutError && (
                   <p role="alert" className="px-5 pb-4 text-sm text-red-700">
@@ -518,7 +521,7 @@ export default function ProfilePage() {
                     className="
                       w-full rounded-xl border border-field bg-white
                       px-4 py-3 text-sm text-dark
-                      outline-none transition-all duration-300
+                      outline-none transition-surface duration-300
                       focus:border-gold focus:ring-2 focus:ring-gold/20
                     "
                   />
@@ -537,7 +540,7 @@ export default function ProfilePage() {
                       className="
                         w-full appearance-none rounded-xl border border-border bg-white
                         px-4 py-3 pr-10 text-sm text-dark cursor-pointer
-                        outline-none transition-all duration-300
+                        outline-none transition-surface duration-300
                         focus:border-gold focus:ring-2 focus:ring-gold/20
                       "
                     >
@@ -566,7 +569,7 @@ export default function ProfilePage() {
                     px-4 py-2.5 rounded-xl border border-border bg-white
                     text-sm font-semibold text-muted
                     hover:border-maroon hover:text-maroon
-                    active:scale-95 transition-all
+                    active:scale-95 transition-surface
                   "
                 >
                   Cancel
@@ -575,7 +578,7 @@ export default function ProfilePage() {
                   type="button"
                   onClick={handleSaveProfile}
                   disabled={isSaving}
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold shadow-brand active:scale-95 transition-all"
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold shadow-brand active:scale-95 transition-surface"
                 >
                   {isSaving ? "Saving..." : "Save Changes"}
                 </button>

@@ -333,7 +333,7 @@ export function LoginForm() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
-                  className="mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-control border border-line bg-white text-muted hover:text-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-maroon/20 transition-all"
+                  className="mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-control border border-line bg-white text-muted hover:text-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-maroon/20 transition-surface"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
                 >
@@ -372,7 +372,7 @@ export function LoginForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="h-12 rounded-xl bg-maroon px-6 py-3 font-sans text-md font-semibold text-white shadow-brand transition-all hover:opacity-95 hover:shadow-brand active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-maroon focus:ring-offset-2 disabled:opacity-60 disabled:active:scale-100"
+            className="h-12 rounded-xl bg-maroon px-6 py-3 font-sans text-md font-semibold text-white shadow-brand transition-surface hover:opacity-95 hover:shadow-brand active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-maroon focus:ring-offset-2 disabled:opacity-60 disabled:active:scale-100"
           >
             {isSubmitting ? "LOGGING IN..." : "LOG IN"}
           </button>

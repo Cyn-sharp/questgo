@@ -2,12 +2,13 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { Activity, Bell, BellOff, ChevronRight, Settings, Sparkles } from "lucide-react";
+import { AnimatePresence, m } from "framer-motion";
+import { Activity, Bell, ChevronRight, Settings, Sparkles } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useAlertHistory } from "@/lib/notifications/history-store";
 import { timeAgo, unreadAlerts, type AlertRecord } from "@/lib/notifications/history";
 import { UnreadBadge } from "@/components/ui/UnreadBadge";
+import { MascotEmpty } from "@/components/ui/MascotEmpty";
 
 // Dark glass panel that drops out of the header, in the header's own colours.
 const KIND = {
@@ -58,7 +59,7 @@ function BellMenu({ uid }: { uid: string }) {
 
   return (
     <div ref={root} className="relative">
-      <motion.button
+      <m.button
         ref={button}
         type="button"
         whileTap={{ scale: 0.9 }}
@@ -71,11 +72,11 @@ function BellMenu({ uid }: { uid: string }) {
       >
         <Bell className={`h-[18px] w-[18px] ${unread ? "origin-top animate-[bell-ring_1.2s_ease-in-out_1]" : ""}`} />
         <UnreadBadge count={unread} className="absolute -right-1 -top-1 ring-dark" />
-      </motion.button>
+      </m.button>
 
       <AnimatePresence>
         {open && (
-          <motion.section
+          <m.section
             id={panelId}
             aria-label="Notifications"
             initial={{ opacity: 0, y: -8, scale: 0.97 }}
@@ -106,11 +107,7 @@ function BellMenu({ uid }: { uid: string }) {
             </header>
 
             {alerts.length === 0 ? (
-              <div className="relative flex flex-col items-center px-6 py-10 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.06] ring-1 ring-white/10"><BellOff className="h-5 w-5 text-white/60" /></div>
-                <p className="mt-3 font-display text-sm font-bold">You&apos;re all caught up</p>
-                <p className="mt-1 max-w-[16rem] text-xs text-white/50">Quest updates and new quests will show up here. Chats are under Messages.</p>
-              </div>
+              <MascotEmpty tone="dark" pose="thumbs-up" size={92} title="You're all caught up" description="Quest updates and new quests will show up here. Chats are under Messages." />
             ) : (
               <ul className="relative min-h-0 flex-1 divide-y divide-white/[0.06] overflow-y-auto overscroll-contain">
                 {alerts.map((item, index) => (
@@ -124,7 +121,7 @@ function BellMenu({ uid }: { uid: string }) {
               <Settings className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" /> Notification settings
               <ChevronRight className="ml-auto h-4 w-4 text-white/30 transition group-hover:translate-x-0.5 group-hover:text-gold" />
             </Link>
-          </motion.section>
+          </m.section>
         )}
       </AnimatePresence>
     </div>
@@ -135,7 +132,7 @@ function AlertRow({ item, index, isNew, now, onOpen }: { item: AlertRecord; inde
   const kind = KIND[item.kind];
   const Icon = kind.icon;
   return (
-    <motion.li initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: Math.min(index, 6) * 0.03, duration: 0.2 }}>
+    <m.li initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: Math.min(index, 6) * 0.03, duration: 0.2 }}>
       <Link href={item.href} onClick={onOpen}
         className={`relative flex items-start gap-3 px-4 py-3 transition-colors hover:bg-white/[0.05] ${isNew ? "bg-gold/[0.06]" : ""}`}>
         {isNew && <span aria-hidden className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-gold" />}
@@ -146,6 +143,6 @@ function AlertRow({ item, index, isNew, now, onOpen }: { item: AlertRecord; inde
         </div>
         {isNew && <span className="mt-1 shrink-0 rounded-full bg-gold/15 px-1.5 py-0.5 text-2xs font-extrabold uppercase tracking-[0.1em] text-gold">New</span>}
       </Link>
-    </motion.li>
+    </m.li>
   );
 }

@@ -96,7 +96,7 @@ export function ResetPasswordForm({ code }: { code: string }) {
               <button
                 type="button"
                 onClick={() => setShowPassword((value) => !value)}
-                className="ml-2 flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-muted transition-all active:scale-95"
+                className="ml-2 flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-muted transition-surface active:scale-95"
                 aria-label={showPassword ? "Hide new password" : "Show new password"}
               >
                 <EyeIcon open={showPassword} />
@@ -118,7 +118,7 @@ export function ResetPasswordForm({ code }: { code: string }) {
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword((value) => !value)}
-                className="ml-2 flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-muted transition-all active:scale-95"
+                className="ml-2 flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-muted transition-surface active:scale-95"
                 aria-label={showConfirmPassword ? "Hide confirmed password" : "Show confirmed password"}
               >
                 <EyeIcon open={showConfirmPassword} />
@@ -139,7 +139,7 @@ export function ResetPasswordForm({ code }: { code: string }) {
           <button
             type="submit"
             disabled={!isValidCode || isCheckingCode || isSubmitting || success}
-            className="h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-all hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+            className="h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
           >
             {isSubmitting ? "RESETTING..." : "RESET PASSWORD"}
           </button>

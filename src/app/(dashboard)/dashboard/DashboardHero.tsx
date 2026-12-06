@@ -229,14 +229,14 @@ export default function DashboardHero() {
               <div className="flex flex-col gap-3 pt-1 sm:flex-row">
                 <Link
                   href="/quests"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-md font-bold text-dark shadow-brand transition-all duration-200 hover:bg-gold-ink active:scale-[0.98]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-md font-bold text-dark shadow-brand transition-surface duration-200 hover:bg-gold-ink active:scale-[0.98]"
                 >
                   Find a Quest
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/post-quest"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/20 px-6 py-3 text-md font-semibold text-white transition-all duration-200 hover:border-gold hover:bg-white/10 active:scale-[0.98]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/20 px-6 py-3 text-md font-semibold text-white transition-surface duration-200 hover:border-gold hover:bg-white/10 active:scale-[0.98]"
                 >
                   Post a Quest
                 </Link>

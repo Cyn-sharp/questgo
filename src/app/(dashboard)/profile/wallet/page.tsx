@@ -7,6 +7,7 @@ import { SubPage, Panel } from "@/components/profile/SubPage";
 import { useAuth } from "@/hooks/useAuth";
 import { db } from "@/lib/auth/firebase";
 import { money } from "@/lib/quests/funding";
+import { Skeleton, SkeletonText } from "@/components/ui/Skeleton";
 
 type Row = { id: string; title: string; reward: number; reimbursement: number };
 
@@ -36,7 +37,7 @@ export default function WalletPage() {
   return (
     <SubPage title="Quest Wallet" description="Your completed earnings. QuestGo records amounts, but cash is exchanged in person.">
       {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
-      {(isLoading || (!rows && !error)) && <Panel><p>Loading…</p></Panel>}
+      {(isLoading || (!rows && !error)) && <Panel><div aria-busy="true" aria-label="Loading wallet" className="grid gap-4 sm:grid-cols-3">{[0, 1, 2].map((item) => <div key={item} className="space-y-2"><Skeleton className="h-3 w-2/3" /><Skeleton tone="gold" className="h-7 w-1/2" /></div>)}</div><SkeletonText lines={3} className="mt-6" /></Panel>}
       {rows && (
         <>
           <Panel>

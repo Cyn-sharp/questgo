@@ -11,13 +11,14 @@ import { auth, db } from "@/lib/auth/firebase";
 import { COURSES } from "@/lib/auth/courses";
 import { getProfileName } from "@/lib/auth/profile-name";
 import { setUserBlocked, updateMyProfile } from "@/lib/quests/client";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 type Blocked = { id: string; name: string };
 const field = "w-full rounded-xl border border-field bg-white px-4 py-3 text-sm outline-none focus:border-gold focus:ring-2 focus:ring-gold/20";
 
 export default function SettingsPage() {
   const { user, isLoading } = useAuth();
-  if (isLoading) return <SubPage title="Settings"><Panel><p>Loading…</p></Panel></SubPage>;
+  if (isLoading) return <SubPage title="Settings"><Panel><div aria-busy="true" aria-label="Loading settings" className="space-y-3"><Skeleton className="h-4 w-1/3" /><Skeleton className="h-11 w-full rounded-xl" /><Skeleton className="h-4 w-1/4" /><Skeleton className="h-11 w-full rounded-xl" /></div></Panel></SubPage>;
   if (!user) return <SubPage title="Settings"><Panel><p>Please log in again.</p></Panel></SubPage>;
   // Keyed so the form state starts fresh for each signed-in account.
   return <SettingsForm key={user.uid} user={user} />;

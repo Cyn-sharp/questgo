@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AuthPromoPanel } from "@/components/auth/AuthPromoPanel";
@@ -28,7 +28,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           >
             <AuthPromoPanel />
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
+              <m.div
                 key={pathname}
                 initial={{ opacity: 0, x: pathname === "/register" ? 18 : -18 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -37,7 +37,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
                 className="flex min-w-0 w-full flex-1 max-lg:flex-none lg:w-1/2"
               >
                 {children}
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </div>

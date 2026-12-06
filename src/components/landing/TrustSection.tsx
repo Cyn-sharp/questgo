@@ -110,7 +110,7 @@ export const TrustSection = () => {
                       relative z-[1]
                       w-12 h-12 flex items-center justify-center rounded-xl
                       bg-maroon/10 text-maroon
-                      transition-all duration-500
+                      transition-surface duration-500
                       group-hover:bg-white/10
                       group-hover:text-gold-bright
                       group-hover:scale-110

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Home, Search, PlusCircle, ClipboardList, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { UnreadBadge } from "@/components/ui/UnreadBadge";
@@ -47,7 +47,7 @@ export function DashboardBottomNav() {
         pointer-events-none
       "
     >
-      <motion.div
+      <m.div
         initial={{ y: 80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{
@@ -100,7 +100,7 @@ export function DashboardBottomNav() {
                       "
                     />
 
-                    <motion.div
+                    <m.div
                       whileTap={{ scale: 0.85 }}
                       whileHover={{ scale: 1.08 }}
                       transition={{
@@ -130,7 +130,7 @@ export function DashboardBottomNav() {
                         className="h-6 w-6 text-white relative z-10"
                         strokeWidth={2.5}
                       />
-                    </motion.div>
+                    </m.div>
 
                     <span
                       className={`
@@ -164,7 +164,7 @@ export function DashboardBottomNav() {
                   "
                 >
                   {/* Animated pill highlight */}
-                  <motion.span
+                  <m.span
                     className="absolute inset-x-1 top-1 bottom-1 rounded-2xl"
                     animate={{
                       backgroundColor: active
@@ -187,7 +187,7 @@ export function DashboardBottomNav() {
 
                   {/* Top active indicator bar */}
                   {active && (
-                    <motion.span
+                    <m.span
                       layoutId="floating-nav-indicator"
                       className="absolute top-0 h-[3px] w-6 rounded-full bg-gold"
                       transition={{
@@ -198,7 +198,7 @@ export function DashboardBottomNav() {
                     />
                   )}
 
-                  <motion.div
+                  <m.div
                     whileTap={{ scale: 0.8 }}
                     transition={{
                       type: "spring",
@@ -207,7 +207,7 @@ export function DashboardBottomNav() {
                     }}
                     className={`
                       relative flex items-center justify-center rounded-xl
-                      transition-all duration-300
+                      transition-surface duration-300
                       ${
                         active
                           ? "text-maroon drop-shadow-brand"
@@ -220,12 +220,12 @@ export function DashboardBottomNav() {
                       strokeWidth={active ? 2.4 : 1.8}
                     />
                     <UnreadBadge count={badge} className="absolute -right-3 -top-2" />
-                  </motion.div>
+                  </m.div>
 
                   <span
                     className={`
                       whitespace-nowrap text-xs font-bold tracking-[0.04em] uppercase leading-none
-                      transition-all duration-300
+                      transition-surface duration-300
                       ${
                         active
                           ? "text-maroon"
@@ -240,7 +240,7 @@ export function DashboardBottomNav() {
             );
           })}
         </ul>
-      </motion.div>
+      </m.div>
     </nav>
   );
 }

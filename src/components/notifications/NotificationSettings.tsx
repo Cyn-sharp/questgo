@@ -93,7 +93,7 @@ export function NotificationSettings() {
                       const selected = prefs.newQuestCategories.includes(category);
                       return (
                         <button key={category} type="button" aria-pressed={selected} onClick={() => update(toggleCategory(prefs, category))}
-                          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${selected ? "border-maroon bg-maroon text-white shadow-brand" : "border-subtle bg-white text-muted hover:border-maroon hover:text-maroon"}`}>
+                          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs sm:text-sm font-semibold transition-surface duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${selected ? "border-maroon bg-maroon text-white shadow-brand" : "border-subtle bg-white text-muted hover:border-maroon hover:text-maroon"}`}>
                           {selected && <Check aria-hidden="true" className="h-3.5 w-3.5" />}{category}
                         </button>
                       );
@@ -186,7 +186,7 @@ function DeviceAlerts() {
             <BellRing className="h-4 w-4 text-gold-ink" /> Check that pop-ups reach you
           </div>
           <button type="button" onClick={test}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-sm font-bold text-white shadow-brand transition-all duration-300 hover:bg-maroon-dark active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2">
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-sm font-bold text-white shadow-brand transition-surface duration-300 hover:bg-maroon-dark active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2">
             <Send className="h-4 w-4" /> Send a test
           </button>
         </div>

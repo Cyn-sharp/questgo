@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 type PromoContent = {
@@ -40,14 +40,11 @@ export function AuthPromoPanel() {
   const content = PANEL_CONTENT[pathname] ?? PANEL_CONTENT["/login"];
 
   return (
-    <motion.aside
+    <m.aside
       layout
-      animate={{ backgroundColor: content.backgroundColor }}
-      transition={{
-        layout: { duration: 0.6, ease: [0.4, 0, 0.2, 1] },
-        backgroundColor: { duration: 0.6, ease: "easeInOut" },
-      }}
+      transition={{ layout: { duration: 0.6, ease: [0.4, 0, 0.2, 1] } }}
       style={{
+        backgroundColor: content.backgroundColor,
         backgroundImage:
           "linear-gradient(110deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 44%), radial-gradient(circle at 20% 10%, rgba(201, 162, 39, 0.12) 0%, transparent 40%)",
       }}
@@ -74,7 +71,7 @@ export function AuthPromoPanel() {
       </header>
 
       <AnimatePresence mode="wait">
-        <motion.section
+        <m.section
           key={pathname}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -89,7 +86,7 @@ export function AuthPromoPanel() {
           <p className="font-sans text-sm leading-relaxed text-cream/95 sm:text-base lg:text-lg">
             {content.copy}
           </p>
-        </motion.section>
+        </m.section>
       </AnimatePresence>
 
       <footer className="inline-flex flex-wrap items-center gap-2 sm:gap-3">
@@ -97,7 +94,7 @@ export function AuthPromoPanel() {
           <span aria-hidden="true">&#10003;</span> CIT-U VERIFIED
         </span>
         <AnimatePresence mode="wait">
-          <motion.p
+          <m.p
             key={`${pathname}-caption`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -106,9 +103,9 @@ export function AuthPromoPanel() {
             className="font-sans text-xs text-parchment sm:text-ui"
           >
             {content.badgeCaption}
-          </motion.p>
+          </m.p>
         </AnimatePresence>
       </footer>
-    </motion.aside>
+    </m.aside>
   );
 }

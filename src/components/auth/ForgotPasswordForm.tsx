@@ -68,7 +68,7 @@ export function ForgotPasswordForm() {
           <button
             type="submit"
             disabled={isSending}
-            className="mt-4 h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-all hover:opacity-95 hover:shadow-brand active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100"
+            className="mt-4 h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-surface hover:opacity-95 hover:shadow-brand active:scale-[0.98] disabled:opacity-60 disabled:active:scale-100"
           >
             {isSending ? "SENDING..." : "SEND RESET LINK"}
           </button>

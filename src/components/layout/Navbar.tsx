@@ -1,10 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useRef, useState, type ReactElement } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Search } from "lucide-react";
 import { doc, onSnapshot } from "firebase/firestore";
 import { useAuth } from "@/hooks/useAuth";
 import { useIdStatus } from "@/hooks/useIdStatus";
@@ -17,6 +17,7 @@ import { UnreadBadge } from "@/components/ui/UnreadBadge";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { useQuestNotifications } from "@/components/quest/QuestNotifications";
 import { unreadLabel } from "@/lib/quests/conversations";
+import { PALETTE_EVENT } from "@/components/layout/CommandPalette";
 
 // --- MARKETING NAVBAR (Unauthenticated / Public Landing Page) ---
 // Anchors use /#path so they work from every subroute.
@@ -108,13 +109,14 @@ export const HeaderContainer = (): ReactElement => {
 
       <AnimatePresence initial={false}>
         {isMenuOpen ? (
-          <motion.nav
+          <m.nav
             id="mobile-primary-navigation"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0, height: 0, y: -8 }}
-            animate={{ opacity: 1, height: "auto", y: 0 }}
-            exit={{ opacity: 0, height: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: [0.4, 0, 0.2, 1] }}
+            // Slide and fade only: animating height would re-lay out the page every frame.
+            initial={{ opacity: 0, y: -8, clipPath: "inset(0 0 100% 0)" }}
+            animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+            exit={{ opacity: 0, y: -8, clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
             className="w-full overflow-hidden border-t border-white/10 bg-dark px-4 pb-4 pt-2 sm:px-6 md:hidden"
           >
             <ul className="flex flex-col gap-1">
@@ -148,7 +150,7 @@ export const HeaderContainer = (): ReactElement => {
                 </Link>
               </li>
             </ul>
-          </motion.nav>
+          </m.nav>
         ) : null}
       </AnimatePresence>
     </header>
@@ -232,6 +234,15 @@ export const Navbar = (): ReactElement => {
               CIT-U Verified
             </span>
           )}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(PALETTE_EVENT))}
+            aria-label="Jump to a page or quest (Ctrl K)"
+            className="hidden min-h-11 items-center gap-2 rounded-full px-3 text-sm text-white/60 ring-1 ring-white/10 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:flex"
+          >
+            <Search aria-hidden className="h-4 w-4" />
+            <kbd className="font-mono text-2xs">Ctrl K</kbd>
+          </button>
           <NotificationBell />
           <Link
             href="/profile"

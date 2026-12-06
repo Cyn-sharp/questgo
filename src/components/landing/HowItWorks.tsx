@@ -84,7 +84,7 @@ export const HowItWorks = () => {
                 className="
                   relative z-[1]
                   font-extrabold text-3xl sm:text-h1 leading-none tracking-tight text-gold-ink
-                  transition-all duration-300
+                  transition-surface duration-300
                   group-hover:text-parchment
                   group-hover:scale-105
                 "

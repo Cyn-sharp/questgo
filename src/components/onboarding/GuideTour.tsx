@@ -178,7 +178,7 @@ export function GuideTour() {
               data-part="ring"
               aria-hidden="true"
               style={{ top: ring.top, left: ring.left, width: ring.width, height: ring.height, borderRadius: placement?.roundRing ? 9999 : 16 }}
-              className="pointer-events-none fixed shadow-[0_0_0_9999px_rgba(10,4,6,0.72)] ring-[3px] ring-gold transition-all duration-500 ease-out motion-reduce:transition-none"
+              className="pointer-events-none fixed shadow-[0_0_0_9999px_rgba(10,4,6,0.72)] ring-[3px] ring-gold transition-surface duration-500 ease-out motion-reduce:transition-none"
             />
           ) : (
             <div data-part="dim" aria-hidden="true" className="fixed inset-0 bg-[rgba(10,4,6,0.72)]" />
@@ -190,7 +190,7 @@ export function GuideTour() {
               data-part="arrow"
               aria-hidden="true"
               style={{ top: arrow.top, left: arrow.left, width: ARROW_SIZE.width, height: ARROW_SIZE.height }}
-              className={`pointer-events-none fixed transition-all duration-500 ease-out motion-reduce:transition-none ${arrow.points === "up" ? "rotate-180" : ""}`}
+              className={`pointer-events-none fixed transition-surface duration-500 ease-out motion-reduce:transition-none ${arrow.points === "up" ? "rotate-180" : ""}`}
             >
               <svg viewBox="0 0 34 38" className="h-full w-full animate-bounce drop-shadow-xs motion-reduce:animate-none">
                 <path d="M11 2h12v17h9L17 36 2 19h9z" fill="#c9a227" stroke="#5f1727" strokeWidth="2.5" strokeLinejoin="round" />
@@ -241,7 +241,7 @@ export function GuideTour() {
               {TOUR_STEPS.map((item, index) => (
                 <span
                   key={item.id}
-                  className={`h-1.5 rounded-full transition-all ${index === step ? "w-5 bg-gold" : "w-1.5 bg-subtle"}`}
+                  className={`h-1.5 rounded-full transition-surface ${index === step ? "w-5 bg-gold" : "w-1.5 bg-subtle"}`}
                 />
               ))}
             </div>

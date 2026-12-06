@@ -27,6 +27,7 @@ import { Money } from "@/components/ui/Money";
 import { QuestStatusStepper } from "@/components/quest/QuestStatusStepper";
 import { KeyValueGrid } from "@/components/quest/KeyValueGrid";
 import { questStep } from "@/lib/quests/stepper";
+import { useConfirm, useToast } from "@/components/providers/FeedbackProvider";
 
 export function LiveQuest({ id, participantsOnly = false }: { id: string; participantsOnly?: boolean }) {
   const { user, quest, loading: dataLoading, error } = useQuest(id);
@@ -36,6 +37,8 @@ export function LiveQuest({ id, participantsOnly = false }: { id: string; partic
   const idStatus = useIdStatus();
   const [pending, setPending] = useState(false);
   const [actionError, setActionError] = useState("");
+  const confirm = useConfirm();
+  const toast = useToast();
   const prevStatusRef = useRef<string | undefined>(undefined);
 
   const questId = quest?.id;
@@ -65,19 +68,26 @@ export function LiveQuest({ id, participantsOnly = false }: { id: string; partic
   const status = expired ? "expired" : quest.status;
   async function act(action: string) {
     if (pending) return;
-    const confirmations: Record<string, string> = {
-      "request-cancellation": "Ask to cancel this quest? The other person must agree. Discuss any work already done or money spent in chat first.",
-      "approve-cancellation": "Agree to cancel this quest? Make sure you have settled any work or money spent. This does not issue a refund and will make chat read-only.",
-      "cancel-unstarted": "The runner accepted but hasn't started for 15 minutes. Cancel this quest? You can post it again afterwards.",
+    const confirmations: Record<string, { title: string; message: string; confirmLabel: string }> = {
+      "request-cancellation": { title: "Ask to cancel?", confirmLabel: "Ask to cancel", message: "The other person must agree. Discuss any work already done or money spent in chat first." },
+      "approve-cancellation": { title: "Agree to cancel?", confirmLabel: "Agree to cancel", message: "Make sure you have settled any work or money spent. This does not issue a refund and will make chat read-only." },
+      "cancel-unstarted": { title: "Cancel this quest?", confirmLabel: "Cancel quest", message: "The runner accepted but hasn't started for 15 minutes. You can post it again afterwards." },
     };
-    if (confirmations[action] && !window.confirm(confirmations[action])) return;
+    const question = confirmations[action];
+    if (question && !(await confirm({ ...question, tone: "danger", cancelLabel: "Keep quest" }))) return;
     if (action === "cancel-unstarted") action = "cancel";
-    if (action === "accept" && quest?.fundingMethod === "abono" && !window.confirm(`This quest requires you to advance up to ₱${quest.purchaseBudget}. The requester owes the approved actual cost plus ₱${quest.reward} reward at handover. Accept this abono arrangement?`)) return;
+    if (action === "accept" && quest?.fundingMethod === "abono" && !(await confirm({ title: "Accept with abono?", confirmLabel: "Accept quest", message: `This quest requires you to advance up to ₱${quest.purchaseBudget}. The requester owes the approved actual cost plus ₱${quest.reward} reward at handover.` }))) return;
     setPending(true); setActionError("");
     try {
       await questRequest(`/${encodeURIComponent(id)}`, { action, ...(action === "accept" && quest?.fundingMethod === "abono" ? { acceptAdvance: true } : {}) });
+      const done: Record<string, string> = { accept: "Quest accepted. Message the requester to arrange the meet-up.", start: "Quest started.", "request-completion": "Marked ready for handover.", "request-cancellation": "Cancellation requested.", "withdraw-cancellation": "Cancellation request withdrawn.", "approve-cancellation": "Quest cancelled.", "decline-cancellation": "Quest kept.", cancel: "Quest cancelled." };
+      if (done[action]) toast(done[action]);
       if (action === "accept") router.replace(`/quests/active?id=${encodeURIComponent(id)}`);
-    } catch (error) { setActionError(error instanceof Error ? error.message : "Unable to update quest."); }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Unable to update quest.";
+      setActionError(message);
+      toast(message, "error");
+    }
     finally { setPending(false); }
   }
   // Say up front when the ID check blocks accepting, instead of after a failed tap.

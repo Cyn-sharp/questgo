@@ -7,6 +7,7 @@ import { fundingSummary, money } from "@/lib/quests/funding";
 import { questRequest } from "@/lib/quests/client";
 import { Button } from "@/components/ui/Button";
 import { timestampMillis } from "@/lib/quests/conversations";
+import { useConfirm, useToast } from "@/components/providers/FeedbackProvider";
 export function QuestRecovery({ quest, uid, now }: { quest: Quest; uid: string; now: number }) {
   const router = useRouter();
   const [reason, setReason] = useState("");
@@ -14,16 +15,20 @@ export function QuestRecovery({ quest, uid, now }: { quest: Quest; uid: string; 
   const [evidence, setEvidence] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const confirm = useConfirm();
+  const toast = useToast();
   const requester = quest.requesterId === uid, runner = quest.questRunnerId === uid;
   const participant = requester || runner;
   const active = ["accepted", "in_progress"].includes(quest.status);
   const funding = fundingSummary(quest);
   async function act(action: string, extra: Record<string, unknown> = {}) {
     if (busy) return;
-    if (["leave", "commit", "approve-expense", "confirm-settlement", "confirm-vendor-payment", "acknowledge-payment"].includes(action) && !window.confirm({ leave: quest.committedAt || quest.workflowVersion !== 2 ? "Stop further work and open settlement? Outstanding expenses and belongings must still be resolved." : "End this assignment? No work or costs should have been committed yet.", commit: "Confirm you are now spending the approved amount or collecting the item? After this checkpoint, leaving requires settlement.", "approve-expense": "Approve this amount as the runner reimbursement? Check the vendor quote or receipt details first.", "confirm-settlement": "Confirm that all agreed payments and returns are settled? This is your acknowledgement of an external exchange.", "acknowledge-payment": "Confirm you received the full agreed reward and any approved abono reimbursement? Do not confirm before receiving payment.", "confirm-vendor-payment": "Confirm you paid the vendor directly? This acknowledgement is not independent payment verification." }[action])) return;
+    const questions: Record<string, string> = { leave: quest.committedAt || quest.workflowVersion !== 2 ? "Stop further work and open settlement? Outstanding expenses and belongings must still be resolved." : "End this assignment? No work or costs should have been committed yet.", commit: "Confirm you are now spending the approved amount or collecting the item? After this checkpoint, leaving requires settlement.", "approve-expense": "Approve this amount as the runner reimbursement? Check the vendor quote or receipt details first.", "confirm-settlement": "Confirm that all agreed payments and returns are settled? This is your acknowledgement of an external exchange.", "acknowledge-payment": "Confirm you received the full agreed reward and any approved abono reimbursement? Do not confirm before receiving payment.", "confirm-vendor-payment": "Confirm you paid the vendor directly? This acknowledgement is not independent payment verification." };
+    const titles: Record<string, string> = { leave: "Leave this quest?", commit: "Start spending?", "approve-expense": "Approve this amount?", "confirm-settlement": "Confirm settlement?", "acknowledge-payment": "Confirm payment received?", "confirm-vendor-payment": "Confirm vendor payment?" };
+    if (questions[action] && !(await confirm({ title: titles[action], message: questions[action], confirmLabel: "Confirm", tone: action === "leave" ? "danger" : "default" }))) return;
     setBusy(true); setError("");
-    try { const result = await questRequest("/" + encodeURIComponent(quest.id), { action, reason, ...extra }); if (result.id) router.push("/quests/active?id=" + encodeURIComponent(result.id)); }
-    catch (err) { setError(err instanceof Error ? err.message : "Unable to update quest."); }
+    try { const result = await questRequest("/" + encodeURIComponent(quest.id), { action, reason, ...extra }); toast("Saved."); if (result.id) router.push("/quests/active?id=" + encodeURIComponent(result.id)); }
+    catch (err) { const message = err instanceof Error ? err.message : "Unable to update quest."; setError(message); toast(message, "error"); }
     finally { setBusy(false); }
   }
   return <section className="space-y-4 rounded-xl border p-4" aria-label="Funding and recovery">

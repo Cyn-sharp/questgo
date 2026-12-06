@@ -6,6 +6,7 @@ import { questRequest, setUserBlocked } from "@/lib/quests/client";
 import { REPORT_REASONS, type ReportReason } from "@/lib/quests/safety";
 import { Button } from "@/components/ui/Button";
 import type { Quest } from "@/types/quest";
+import { useConfirm, useToast } from "@/components/providers/FeedbackProvider";
 
 // Report and block the other person on a quest. Blocking hides their quests
 // and prevents either of you accepting the other's quests in future; it does
@@ -22,15 +23,18 @@ export function SafetyActions({ quest, uid }: { quest: Quest; uid: string }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const confirm = useConfirm();
+  const toast = useToast();
   if (!otherId) return null;
 
   async function toggleBlock() {
     if (pending || !otherId) return;
-    if (!blocked && !window.confirm(`Block ${otherName}? You won't see their quests, and neither of you can accept the other's quests. Any quest already underway continues until it is completed or settled.`)) return;
+    if (!blocked && !(await confirm({ title: `Block ${otherName}?`, confirmLabel: "Block", tone: "danger", message: "You won't see their quests, and neither of you can accept the other's quests. Any quest already underway continues until it is completed or settled." }))) return;
     setPending(true); setError(""); setNotice("");
     try {
       await setUserBlocked(otherId, !blocked);
       setNotice(blocked ? `${otherName} is unblocked.` : `${otherName} is blocked.`);
+      toast(blocked ? `${otherName} is unblocked.` : `${otherName} is blocked.`);
     } catch (e) { setError(e instanceof Error ? e.message : "Unable to update block."); }
     finally { setPending(false); }
   }

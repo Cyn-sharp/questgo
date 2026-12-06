@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { MotionProvider } from "@/components/providers/MotionProvider";
+import { FeedbackProvider } from "@/components/providers/FeedbackProvider";
 
 // Campus-noticeboard type: Bricolage Grotesque (expressive, poster-like) for
 // headings and the brand, Inter for body text and interface labels, and
@@ -24,9 +26,18 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+// Absolute links for share cards: APP_URL if set (also used by the cron job),
+// else Vercel's production domain, else local development.
+const siteUrl = process.env.APP_URL
+  ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  title: "QuestGo | CIT-U Campus",
-  description: "Turn tasks into opportunities",
+  metadataBase: new URL(siteUrl),
+  title: { default: "QuestGo | CIT-U Campus", template: "%s · QuestGo" },
+  description: "Post a campus task. A fellow CIT-U student picks it up. Printing, pickups, deliveries and shopping around CIT-U.",
+  applicationName: "QuestGo",
+  openGraph: { type: "website", siteName: "QuestGo", locale: "en_PH" },
+  twitter: { card: "summary_large_image" },
 };
 
 // viewport-fit=cover makes env(safe-area-inset-*) real on notched phones.
@@ -46,7 +57,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable}`}>
       <body className="min-h-dvh font-sans antialiased">
-        {children}
+        <MotionProvider><FeedbackProvider>{children}</FeedbackProvider></MotionProvider>
       </body>
     </html>
   );

@@ -219,7 +219,7 @@ export const HeroSection = () => {
             <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-2">
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center gap-2 bg-gold active:scale-95 text-dark px-6 py-3.5 rounded-xl font-bold text-md shadow-brand transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 bg-gold active:scale-95 text-dark px-6 py-3.5 rounded-xl font-bold text-md shadow-brand transition-surface duration-200"
               >
                 Find a Quest
                 <svg
@@ -238,7 +238,7 @@ export const HeroSection = () => {
               </Link>
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center border-2 border-solid border-white/20 active:scale-95 text-white px-6 py-3.5 rounded-xl transition-all duration-200 font-semibold text-md"
+                className="inline-flex items-center justify-center border-2 border-solid border-white/20 active:scale-95 text-white px-6 py-3.5 rounded-xl transition-surface duration-200 font-semibold text-md"
               >
                 Post a Quest
               </Link>

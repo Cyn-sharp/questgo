@@ -113,7 +113,7 @@ export function VerificationPending({ email }: VerificationPendingProps) {
           type="button"
           onClick={resend}
           disabled={isSending || isVerified}
-          className="mt-5 h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-all hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+          className="mt-5 h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
           {isSending ? "SENDING..." : "RESEND VERIFICATION EMAIL"}
         </button>

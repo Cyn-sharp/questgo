@@ -112,7 +112,7 @@ export default function QuestCard({
             href={`/quests/viewquest?id=${encodeURIComponent(id)}`}
             className="
               bg-maroon text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg
-              transition-all duration-300 active:scale-95
+              transition-surface duration-300 active:scale-95
               hover:shadow-md
             "
           >
