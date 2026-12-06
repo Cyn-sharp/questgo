@@ -1,5 +1,6 @@
 import { Banknote, Clock, MapPin, Paperclip, Wallet } from "lucide-react";
 import { Money } from "@/components/ui/Money";
+import { FormNotice } from "@/components/ui/Input";
 
 export type ReviewRow = { label: string; value: string };
 
@@ -90,7 +91,7 @@ export function ReviewQuestDialogBody({ title, category, description, reward, pi
         </Group>
       </dl>
 
-      {error && <p role="alert" className="mx-5 mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 sm:mx-7">{error}</p>}
+      {error && <div className="mx-5 mb-4 sm:mx-7"><FormNotice>{error}</FormNotice></div>}
 
       <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-border bg-white px-5 py-4 sm:flex-row sm:justify-end sm:px-7">
         <button type="button" disabled={submitting} onClick={onBack} className="btn-outline w-full sm:w-auto">Go back and edit</button>

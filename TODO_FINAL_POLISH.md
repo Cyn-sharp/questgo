@@ -11,7 +11,7 @@
 **To continue, tell Claude:** "Continue TODO_FINAL_POLISH.md from the progress log." Branches: Phases 1–4 are pushed as `phase-1-4-polish`; Phases 5 and 6 are on `phase-5-visual` (made from it). `dev` is protected, so use a PR.
 
 **Rules from the owner (keep following them):** no "AI template" look; keep replies short; ask before long multi-step jobs; Windows + PowerShell/Git Bash, files use CRLF (use the Edit tool, no Python installed).
-**Before every commit run:** `npx tsc --noEmit`, `npm run lint`, `npm test` (129 tests), `npm run build`. Firestore changes: also `npm run test:workflow` (needs Java 21; 15 tests).
+**Before every commit run:** `npx tsc --noEmit`, `npm run lint`, `npm test` (135 tests), `npm run build`. Firestore changes: also `npm run test:workflow` (needs Java 21; 15 tests).
 
 | Phase | State | Commit |
 |---|---|---|
@@ -46,8 +46,8 @@ All six phases are built. Left: the Phase 4 leftovers (optional), the owner's ma
 - **Needs a look on a real device** (not checked in a browser by the AI): the tear-line notches assume the dark maroon page behind the cards.
 
 ### Phase 4 leftovers (optional, lower value, regression risk)
-- 🟡 Form atoms: `src/components/ui/Input.tsx` now has `Field`, `Input`, `PasswordInput`, `Select`, `FormNotice` (label/hint/error wired with aria-describedby). ✅ Login, Register, Reset, Forgot use them and `Button`. Next: post-quest, then the rest.
-- Split the three components over 400 lines.
+- 🟡 Form atoms: `src/components/ui/Input.tsx` now has `Field`, `Input`, `PasswordInput`, `Select`, `Textarea`, `FormNotice` (label/hint/error wired with aria-describedby; optional `leading` icon). ✅ Login, Register, Reset, Forgot and post-quest use them and `Button`. Next: the rest.
+- 🟡 Split the big components. ✅ post-quest: 698 → 257 lines; steps in `src/components/quest/post/`, rules in `src/lib/quests/post-form.ts` (tested). Next: profile, QuestMessenger.
 - ✅ Parallax via CSS variables: `useMouseParallax` writes `--px`/`--py` on the section; no re-render per mouse frame.
 - Firestore TTL on `rateLimits.expiresAt` (a console setting the owner must do).
 - Skipped on purpose: `lastMessageAt` in `send()` (the code already reads the latest message cheaply).

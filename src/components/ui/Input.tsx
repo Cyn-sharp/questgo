@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { useState, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import { EyeIcon } from "@/components/ui/icons/EyeIcon";
@@ -11,7 +11,7 @@ import { EyeIcon } from "@/components/ui/icons/EyeIcon";
 
 type FieldProps = { id: string; label: ReactNode; hint?: ReactNode; error?: string; required?: boolean; className?: string };
 
-const box = (invalid: boolean) =>
+export const fieldBox = (invalid = false) =>
   cn(
     "w-full rounded-control border font-sans text-md text-dark outline-none transition-colors placeholder:text-muted/80",
     "disabled:cursor-not-allowed disabled:opacity-60",
@@ -30,26 +30,33 @@ export function Field({ id, label, hint, error, required, className, children }:
         {label}
         {required && <span aria-hidden className="ml-0.5 text-maroon">*</span>}
       </label>
+      {hint && <p id={`${id}-hint`} className="-mt-0.5 font-sans text-xs leading-relaxed text-muted">{hint}</p>}
       {children}
-      {hint && <p id={`${id}-hint`} className="font-sans text-xs leading-relaxed text-muted">{hint}</p>}
       {error && <p id={`${id}-error`} className="font-sans text-xs font-semibold text-danger">{error}</p>}
     </div>
   );
 }
 
-type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "id"> & Omit<FieldProps, "className"> & { fieldClassName?: string };
+type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "id"> & Omit<FieldProps, "className"> & { fieldClassName?: string; leading?: ReactNode };
 
-export function Input({ id, label, hint, error, required, className, fieldClassName, ...props }: InputProps) {
+// An icon or symbol inside the left edge of a field.
+const Leading = ({ children }: { children?: ReactNode }) =>
+  children ? <span aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 flex -translate-y-1/2 text-muted [&_svg]:h-4 [&_svg]:w-4">{children}</span> : null;
+
+export function Input({ id, label, hint, error, required, className, fieldClassName, leading, ...props }: InputProps) {
   return (
     <Field id={id} label={label} hint={hint} error={error} required={required} className={fieldClassName}>
-      <input
-        id={id}
-        required={required}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(id, hint, error)}
-        className={cn(box(Boolean(error)), "h-12 px-3.5", className)}
-        {...props}
-      />
+      <div className="relative">
+        <Leading>{leading}</Leading>
+        <input
+          id={id}
+          required={required}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy(id, hint, error)}
+          className={cn(fieldBox(Boolean(error)), "h-12 pr-3.5", leading ? "pl-10" : "pl-3.5", className)}
+          {...props}
+        />
+      </div>
     </Field>
   );
 }
@@ -66,7 +73,7 @@ export function PasswordInput({ id, label, hint, error, required, className, fie
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, hint, error)}
-          className={cn(box(Boolean(error)), "h-12 pl-3.5 pr-14", className)}
+          className={cn(fieldBox(Boolean(error)), "h-12 pl-3.5 pr-14", className)}
           {...props}
         />
         <button
@@ -84,24 +91,43 @@ export function PasswordInput({ id, label, hint, error, required, className, fie
   );
 }
 
-type SelectProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, "id"> & Omit<FieldProps, "className"> & { fieldClassName?: string };
+type SelectProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, "id"> & Omit<FieldProps, "className"> & { fieldClassName?: string; leading?: ReactNode };
 
-export function Select({ id, label, hint, error, required, className, fieldClassName, children, ...props }: SelectProps) {
+export function Select({ id, label, hint, error, required, className, fieldClassName, leading, children, ...props }: SelectProps) {
   return (
     <Field id={id} label={label} hint={hint} error={error} required={required} className={fieldClassName}>
       <div className="relative">
+        <Leading>{leading}</Leading>
         <select
           id={id}
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, hint, error)}
-          className={cn(box(Boolean(error)), "h-12 appearance-none pl-3.5 pr-10", !props.value && "text-muted", className)}
+          className={cn(fieldBox(Boolean(error)), "h-12 cursor-pointer appearance-none pr-10", leading ? "pl-10" : "pl-3.5", !props.value && "text-muted", className)}
           {...props}
         >
           {children}
         </select>
         <ChevronDown aria-hidden className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
       </div>
+    </Field>
+  );
+}
+
+type TextareaProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "id"> & Omit<FieldProps, "className"> & { fieldClassName?: string };
+
+export function Textarea({ id, label, hint, error, required, className, fieldClassName, rows = 4, ...props }: TextareaProps) {
+  return (
+    <Field id={id} label={label} hint={hint} error={error} required={required} className={fieldClassName}>
+      <textarea
+        id={id}
+        rows={rows}
+        required={required}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(id, hint, error)}
+        className={cn(fieldBox(Boolean(error)), "min-h-28 resize-y px-3.5 py-3 leading-relaxed", className)}
+        {...props}
+      />
     </Field>
   );
 }
