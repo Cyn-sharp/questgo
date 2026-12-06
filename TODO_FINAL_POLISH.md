@@ -46,7 +46,7 @@ All six phases are built. Left: the Phase 4 leftovers (optional), the owner's ma
 - **Needs a look on a real device** (not checked in a browser by the AI): the tear-line notches assume the dark maroon page behind the cards.
 
 ### Phase 4 leftovers (optional, lower value, regression risk)
-- Use the `Button`/`Field`/`Input`/`PasswordInput` atoms in forms (they exist but are barely used).
+- 🟡 Form atoms: `src/components/ui/Input.tsx` now has `Field`, `Input`, `PasswordInput`, `Select`, `FormNotice` (label/hint/error wired with aria-describedby). ✅ Login, Register, Reset, Forgot use them and `Button`. Next: post-quest, then the rest.
 - Split the three components over 400 lines.
 - ✅ Parallax via CSS variables: `useMouseParallax` writes `--px`/`--py` on the section; no re-render per mouse frame.
 - Firestore TTL on `rateLimits.expiresAt` (a console setting the owner must do).

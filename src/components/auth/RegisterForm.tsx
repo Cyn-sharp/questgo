@@ -3,7 +3,8 @@
 import { FormEvent, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { EyeIcon } from "@/components/ui/icons/EyeIcon";
+import { FormNotice, Input, PasswordInput, Select } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
 import { auth } from "@/lib/auth/firebase";
 import { db } from "@/lib/auth/firebase";
 import { createUserWithEmailAndPassword, sendEmailVerification, updateProfile, type User } from "firebase/auth";
@@ -12,7 +13,6 @@ import { FirebaseError } from "firebase/app";
 import { EMAIL_PLACEHOLDER, EMAIL_POLICY_MESSAGE, isAllowedEmail } from "@/lib/auth/email-policy";
 import { STUDENT_ID_ACCEPT, shrinkStudentIdPhoto, studentIdPickProblem, uploadStudentId } from "@/lib/auth/student-id";
 import { COURSES, courseLabel, isCourse } from "@/lib/auth/courses";
-import { ChevronDown } from "lucide-react";
 
 type FormValues = {
   fullName: string;
@@ -51,14 +51,12 @@ const FIELD_IDS: Record<FieldKey, string> = {
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
-  return <span id={id} className="font-sans text-xs font-medium text-maroon">{message}</span>;
+  return <span id={id} className="font-sans text-xs font-semibold text-danger">{message}</span>;
 }
 
 export function RegisterForm() {
   const router = useRouter();
   const [formValues, setFormValues] = useState(initialFormValues);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [hasAgreedToTerms, setHasAgreedToTerms] = useState(false);
   const [formMessage, setFormMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldKey, string>>>({});
@@ -68,9 +66,6 @@ export function RegisterForm() {
   const idInputRef = useRef<HTMLInputElement>(null);
   // Set once the account exists, so a failed ID upload can be retried without signing up again.
   const createdUserRef = useRef<User | null>(null);
-
-  const invalidProps = (key: FieldKey) =>
-    fieldErrors[key] ? { "aria-invalid": true, "aria-describedby": `${key}-error` } : {};
 
   const updateField = (field: keyof FormValues, value: string) => {
     setFormValues((current) => ({ ...current, [field]: value }));
@@ -235,90 +230,76 @@ export function RegisterForm() {
         </header>
 
         <form
-          className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-5 shadow-md sm:p-6"
+          className="flex flex-col gap-4 rounded-card border border-dark/10 bg-white p-5 shadow-pin-sm sm:p-6"
           onSubmit={handleSubmit}
           noValidate
           aria-describedby={formMessage ? "registration-status" : undefined}
         >
           <div className="flex flex-col gap-3">
-            <label className="flex flex-col gap-1.5 font-sans text-sm font-semibold text-dark">
-              Full Name
-              <input
-                id="full-name"
-                name="fullName"
-                type="text"
-                autoComplete="name"
-                placeholder="Dave Alinson"
-                value={formValues.fullName}
-                onChange={(event) => updateField("fullName", event.target.value)}
-                {...invalidProps("fullName")}
-                className="h-11 rounded-xl border border-line bg-cream px-3.5 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-maroon/20"
-                required
-              />
-              <FieldError id="fullName-error" message={fieldErrors.fullName} />
-            </label>
+            <Input
+              id="full-name"
+              label="Full Name"
+              name="fullName"
+              type="text"
+              autoComplete="name"
+              placeholder="Dave Alinson"
+              value={formValues.fullName}
+              onChange={(event) => updateField("fullName", event.target.value)}
+              error={fieldErrors.fullName}
+            />
 
-            <label className="flex flex-col gap-1.5 font-sans text-sm font-semibold text-dark">
-              Course
-              <span className="relative flex">
-                <select
-                  id="course"
-                  name="course"
-                  value={formValues.course}
-                  onChange={(event) => updateField("course", event.target.value)}
-                  {...invalidProps("course")}
-                  className={`h-11 w-full appearance-none rounded-xl border border-line bg-cream pl-3.5 pr-10 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-maroon/20 ${formValues.course ? "text-dark" : "text-gray-500"}`}
-                  required
-                >
-                  <option value="" disabled>
-                    Select your course
-                  </option>
-                  {COURSES.map((course) => (
-                    <option key={course} value={course} className="text-dark">
-                      {courseLabel(course)}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
-              </span>
-              <FieldError id="course-error" message={fieldErrors.course} />
-            </label>
+            <Select
+              id="course"
+              label="Course"
+              name="course"
+              value={formValues.course}
+              onChange={(event) => updateField("course", event.target.value)}
+              error={fieldErrors.course}
+            >
+              <option value="" disabled>
+                Select your course
+              </option>
+              {COURSES.map((course) => (
+                <option key={course} value={course} className="text-dark">
+                  {courseLabel(course)}
+                </option>
+              ))}
+            </Select>
 
-            <label className="flex flex-col gap-1.5 font-sans text-sm font-semibold text-dark">
-              Email
-              <input
-                id="cit-u-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                inputMode="email"
-                placeholder={EMAIL_PLACEHOLDER}
-                value={formValues.email}
-                onChange={(event) => updateField("email", event.target.value)}
-                {...invalidProps("email")}
-                className="h-11 rounded-xl border border-line bg-cream px-3.5 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-maroon/20"
-                required
-              />
-              <FieldError id="email-error" message={fieldErrors.email} />
-            </label>
+            <Input
+              id="cit-u-email"
+              label="Email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              placeholder={EMAIL_PLACEHOLDER}
+              value={formValues.email}
+              onChange={(event) => updateField("email", event.target.value)}
+              error={fieldErrors.email}
+            />
 
-            <PasswordField
+            <PasswordInput
               id="register-password"
               label="Password"
+              name="password"
+              autoComplete="new-password"
+              placeholder="Enter at least 8 characters"
+              minLength={8}
               value={formValues.password}
-              visible={showPassword}
-              onChange={(value) => updateField("password", value)}
+              onChange={(event) => updateField("password", event.target.value)}
               error={fieldErrors.password}
-              onToggle={() => setShowPassword((value) => !value)}
             />
-            <PasswordField
+            <PasswordInput
               id="confirm-password"
               label="Confirm Password"
+              name="confirmPassword"
+              autoComplete="new-password"
+              placeholder="Type the same password"
+              minLength={8}
               value={formValues.confirmPassword}
-              visible={showConfirmPassword}
-              onChange={(value) => updateField("confirmPassword", value)}
+              onChange={(event) => updateField("confirmPassword", event.target.value)}
               error={fieldErrors.confirmPassword}
-              onToggle={() => setShowConfirmPassword((value) => !value)}
             />
 
             <div className="flex flex-col gap-1.5">
@@ -339,7 +320,7 @@ export function RegisterForm() {
               <button
                 type="button"
                 onClick={() => idInputRef.current?.click()}
-                className={`flex min-h-[52px] items-center gap-3 rounded-xl border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-cream active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon ${idPhoto ? "border-maroon bg-cream" : "border-[#d9b8bf] bg-cream"}`}
+                className={`flex min-h-[52px] items-center gap-3 rounded-control border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-cream active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon ${idPhoto ? "border-maroon bg-cream" : fieldErrors.idPhoto ? "border-danger/60 bg-danger-bg" : "border-maroon/30 bg-cream"}`}
                 aria-label="Upload a photo of your CIT-U ID (required)"
                 aria-describedby={fieldErrors.idPhoto ? "student-id-help idPhoto-error" : "student-id-help"}
                 id="student-id-button"
@@ -401,24 +382,14 @@ export function RegisterForm() {
           </label>
 
           {formMessage ? (
-            <p
-              id="registration-status"
-              className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 font-sans text-ui text-maroon"
-              role="alert"
-            >
-              {formMessage}
-            </p>
+            <FormNotice id="registration-status">{formMessage}</FormNotice>
           ) : null}
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="h-12 rounded-xl bg-maroon px-6 py-2.5 font-sans text-md font-semibold text-white shadow-brand transition-surface hover:opacity-95 hover:shadow-brand active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-maroon focus:ring-offset-2 disabled:opacity-60 disabled:active:scale-100"
-          >
+          <Button type="submit" disabled={isSubmitting} className="h-12 w-full">
             {isSubmitting
-              ? idUploadFailed ? "UPLOADING ID..." : "CREATING ACCOUNT..."
-              : idUploadFailed ? "UPLOAD ID & CONTINUE" : "CREATE ACCOUNT"}
-          </button>
+              ? idUploadFailed ? "Uploading ID…" : "Creating account…"
+              : idUploadFailed ? "Upload ID & continue" : "Create account"}
+          </Button>
           <p className="text-center font-sans text-sm text-muted">
             Already have an account?{" "}
             <Link href="/login" className="font-semibold text-maroon hover:underline">
@@ -428,50 +399,5 @@ export function RegisterForm() {
         </form>
       </div>
     </section>
-  );
-}
-
-type PasswordFieldProps = {
-  id: string;
-  label: string;
-  value: string;
-  visible: boolean;
-  onChange: (value: string) => void;
-  onToggle: () => void;
-};
-
-function PasswordField({ id, label, value, visible, onChange, onToggle, error }: PasswordFieldProps & { error?: string }) {
-  return (
-    <label className="flex flex-col gap-1.5 font-sans text-sm font-semibold text-dark">
-      {label}
-      <span className="flex h-11 items-center rounded-xl border border-line bg-cream px-3.5 transition-colors focus-within:border-maroon focus-within:bg-white focus-within:ring-2 focus-within:ring-maroon/20">
-        <input
-          id={id}
-          name={id}
-          type={visible ? "text" : "password"}
-          autoComplete="new-password"
-          placeholder="Enter at least 8 characters"
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          className="h-full min-w-0 flex-1 bg-transparent font-normal outline-none"
-          required
-          minLength={8}
-          aria-invalid={Boolean(error) || undefined}
-          aria-describedby={error ? `${id}-error` : undefined}
-        />
-        <button
-          type="button"
-          onClick={onToggle}
-          className="ml-1 -mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-line bg-white text-muted transition-surface hover:text-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-maroon/20"
-          aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
-          aria-pressed={visible}
-        >
-          <span className="h-[18px] w-[18px]">
-            <EyeIcon open={visible} />
-          </span>
-        </button>
-      </span>
-      <FieldError id={`${id}-error`} message={error} />
-    </label>
   );
 }

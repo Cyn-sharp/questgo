@@ -4,7 +4,8 @@ import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { confirmPasswordReset, verifyPasswordResetCode } from "firebase/auth";
 import { auth } from "@/lib/auth/firebase";
-import { EyeIcon } from "@/components/ui/icons/EyeIcon";
+import { FormNotice, PasswordInput } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
 
 export function ResetPasswordForm({ code }: { code: string }) {
   const [email, setEmail] = useState("");
@@ -15,8 +16,6 @@ export function ResetPasswordForm({ code }: { code: string }) {
   const [isCheckingCode, setIsCheckingCode] = useState(Boolean(code));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   useEffect(() => {
     if (!code) return;
@@ -54,8 +53,8 @@ export function ResetPasswordForm({ code }: { code: string }) {
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-transparent p-4 sm:p-6">
-      <section className="w-full max-w-[420px] rounded-2xl border border-white/40 bg-white p-6 shadow-lg sm:p-8">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#f0d98e] bg-cream text-[#c99a16]">
+      <section className="w-full max-w-[420px] rounded-card border border-dark/10 bg-white p-6 shadow-pin sm:p-8">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 bg-cream text-gold-deep">
           <svg viewBox="0 0 32 32" className="h-7 w-7" fill="none" aria-hidden="true">
             <rect x="7" y="14" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.8" />
             <path d="M11 14V10a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -79,53 +78,29 @@ export function ResetPasswordForm({ code }: { code: string }) {
         ) : null}
         <form
           onSubmit={handleSubmit}
-          className={`mt-5 space-y-3 ${isCheckingCode || !isValidCode ? "opacity-60" : ""}`}
+          className={`mt-5 space-y-4 ${isCheckingCode || !isValidCode ? "opacity-60" : ""}`}
         >
-          <label className="block font-sans text-xs font-semibold text-dark">
-            New Password
-            <span className="mt-1 flex h-11 items-center rounded-lg border border-line bg-cream px-3 transition-colors focus-within:border-maroon focus-within:bg-white focus-within:ring-2 focus-within:ring-maroon/20">
-              <input
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                className="h-full min-w-0 flex-1 bg-transparent outline-none"
-                required
-                minLength={8}
-                disabled={!isValidCode}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((value) => !value)}
-                className="ml-2 flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-muted transition-surface active:scale-95"
-                aria-label={showPassword ? "Hide new password" : "Show new password"}
-              >
-                <EyeIcon open={showPassword} />
-              </button>
-            </span>
-          </label>
-          <label className="block font-sans text-xs font-semibold text-dark">
-            Confirm New Password
-            <span className="mt-1 flex h-11 items-center rounded-lg border border-line bg-cream px-3 transition-colors focus-within:border-maroon focus-within:bg-white focus-within:ring-2 focus-within:ring-maroon/20">
-              <input
-                type={showConfirmPassword ? "text" : "password"}
-                value={confirmPassword}
-                onChange={(event) => setConfirmPassword(event.target.value)}
-                className="h-full min-w-0 flex-1 bg-transparent outline-none"
-                required
-                minLength={8}
-                disabled={!isValidCode}
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword((value) => !value)}
-                className="ml-2 flex h-9 w-9 items-center justify-center rounded-md border border-line bg-white text-muted transition-surface active:scale-95"
-                aria-label={showConfirmPassword ? "Hide confirmed password" : "Show confirmed password"}
-              >
-                <EyeIcon open={showConfirmPassword} />
-              </button>
-            </span>
-          </label>
-          <div className="rounded-lg bg-cream p-3 font-sans text-xs leading-5 text-muted">
+          <PasswordInput
+            id="new-password"
+            label="New Password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            required
+            minLength={8}
+            disabled={!isValidCode}
+          />
+          <PasswordInput
+            id="confirm-new-password"
+            label="Confirm New Password"
+            autoComplete="new-password"
+            value={confirmPassword}
+            onChange={(event) => setConfirmPassword(event.target.value)}
+            required
+            minLength={8}
+            disabled={!isValidCode}
+          />
+          <div className="rounded-control bg-cream p-3 font-sans text-xs leading-5 text-muted">
             <p className={password.length >= 8 ? "text-success" : ""}>
               ✓ At least 8 characters <span className="text-muted">(required)</span>
             </p>
@@ -136,28 +111,23 @@ export function ResetPasswordForm({ code }: { code: string }) {
               ✓ A special character <span className="text-muted">(recommended)</span>
             </p>
           </div>
-          <button
-            type="submit"
-            disabled={!isValidCode || isCheckingCode || isSubmitting || success}
-            className="h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
-          >
-            {isSubmitting ? "RESETTING..." : "RESET PASSWORD"}
-          </button>
+          <Button type="submit" disabled={!isValidCode || isCheckingCode || isSubmitting || success} className="h-12 w-full">
+            {isSubmitting ? "Resetting…" : "Reset password"}
+          </Button>
         </form>
         {message ? (
-          <p role="alert" className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-center font-sans text-xs text-maroon">
-            {message}
-          </p>
+          <div className="mt-4"><FormNotice>{message}</FormNotice></div>
         ) : null}
         {success ? (
-          <div className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-[#62d3a0] bg-success-bg px-3 py-2.5 font-sans text-xs font-semibold text-success">
-            <span>Password Successfully Updated</span>
-            <Link
-              href="/login"
-              className="shrink-0 rounded-md border border-[#62d3a0] bg-white px-3 py-1.5 text-success transition-colors hover:bg-success hover:text-white"
-            >
-              LOG IN
-            </Link>
+          <div className="mt-4">
+            <FormNotice tone="success">
+              <span className="flex items-center justify-between gap-2 font-semibold">
+                Password updated.
+                <Link href="/login" className="btn-primary shrink-0 px-4 py-1.5 text-sm">
+                  Log in
+                </Link>
+              </span>
+            </FormNotice>
           </div>
         ) : null}
       </section>

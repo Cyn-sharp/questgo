@@ -3,7 +3,8 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { EyeIcon } from "@/components/ui/icons/EyeIcon";
+import { FormNotice, Input, PasswordInput } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
 
 import { auth } from "@/lib/auth/firebase";
 import {
@@ -23,20 +24,12 @@ type FieldErrors = {
   password?: string;
 };
 
-const inputBase =
-  "h-12 rounded-xl border px-3.5 font-sans text-sm font-medium text-dark placeholder:text-gray-500 outline-none transition-colors";
-const inputOk =
-  "border-field bg-cream focus:border-maroon focus:bg-white focus:ring-2 focus:ring-maroon/20";
-const inputBad =
-  "border-red-400 bg-red-50/70 focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-200";
-
 export function LoginForm() {
   const router = useRouter();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
 
   const [error, setError] = useState("");
   const [errorTitle, setErrorTitle] = useState("");
@@ -220,9 +213,6 @@ export function LoginForm() {
     }
   };
 
-  const emailHasError = Boolean(fieldErrors.email);
-  const passwordHasError = Boolean(fieldErrors.password);
-
   return (
     <section
       className="flex w-full min-w-0 items-center justify-center bg-cream p-4 sm:p-8 lg:p-16"
@@ -242,112 +232,55 @@ export function LoginForm() {
         </header>
 
         <form
-          className={`flex flex-col gap-5 rounded-2xl border border-border bg-white p-5 shadow-md sm:p-8 ${
+          className={`flex flex-col gap-5 rounded-card border border-dark/10 bg-white p-5 shadow-pin-sm sm:p-8 ${
             shake ? "animate-form-shake" : ""
           }`}
           onSubmit={handleSubmit}
           noValidate
         >
           {error ? (
-            <div
-              className="rounded-xl border border-red-200 bg-red-50 p-3.5"
-              role="alert"
-            >
-              <p className="font-sans text-sm font-bold text-maroon">
-                {errorTitle || "Login error"}
-              </p>
-              <p className="mt-1 font-sans text-ui leading-relaxed text-maroon/90">
-                {error}
-              </p>
+            <FormNotice title={errorTitle || "Login error"}>
+              {error}
               {failedAttempts > 0 ? (
-                <p className="mt-2 font-sans text-xs text-maroon/80">
+                <p className="mt-2 text-xs text-danger/80">
                   Failed attempts: <strong>{failedAttempts}</strong>
                   {failedAttempts < 5
                     ? ` • ${attemptsLeft} tries left`
                     : " • Consider resetting your password"}
                 </p>
               ) : null}
-            </div>
+            </FormNotice>
           ) : null}
 
           <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="cit-email"
-                className="font-sans text-sm font-semibold text-dark"
-              >
-                Email
-              </label>
-              <input
-                id="cit-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                inputMode="email"
-                placeholder={EMAIL_PLACEHOLDER}
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (error || fieldErrors.email) clearErrors();
-                }}
-                className={`${inputBase} ${emailHasError ? inputBad : inputOk}`}
-                aria-invalid={emailHasError}
-                required
-              />
-              {fieldErrors.email ? (
-                <p className="font-sans text-xs font-medium text-red-600">
-                  {fieldErrors.email}
-                </p>
-              ) : null}
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="password"
-                className="font-sans text-sm font-semibold text-dark"
-              >
-                Password
-              </label>
-              <div
-                className={`flex h-12 items-center rounded-xl border transition-colors focus-within:bg-white focus-within:ring-2 ${
-                  passwordHasError
-                    ? "border-red-400 bg-red-50/70 focus-within:border-red-500 focus-within:ring-red-200"
-                    : "border-line bg-cream focus-within:border-maroon focus-within:ring-maroon/20"
-                }`}
-              >
-                <input
-                  id="password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (error || fieldErrors.password) clearErrors();
-                  }}
-                  className="h-full min-w-0 flex-1 bg-transparent px-3.5 font-sans text-sm font-medium text-dark placeholder:text-gray-500 outline-none"
-                  aria-invalid={passwordHasError}
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  className="mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-control border border-line bg-white text-muted hover:text-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-maroon/20 transition-surface"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  aria-pressed={showPassword}
-                >
-                  <span className="h-[18px] w-[18px]">
-                    <EyeIcon open={showPassword} />
-                  </span>
-                </button>
-              </div>
-              {fieldErrors.password ? (
-                <p className="font-sans text-xs font-medium text-red-600">
-                  {fieldErrors.password}
-                </p>
-              ) : null}
-            </div>
+            <Input
+              id="cit-email"
+              label="Email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              placeholder={EMAIL_PLACEHOLDER}
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (error || fieldErrors.email) clearErrors();
+              }}
+              error={fieldErrors.email}
+            />
+            <PasswordInput
+              id="password"
+              label="Password"
+              name="password"
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (error || fieldErrors.password) clearErrors();
+              }}
+              error={fieldErrors.password}
+            />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -369,23 +302,20 @@ export function LoginForm() {
             </Link>
           </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="h-12 rounded-xl bg-maroon px-6 py-3 font-sans text-md font-semibold text-white shadow-brand transition-surface hover:opacity-95 hover:shadow-brand active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-maroon focus:ring-offset-2 disabled:opacity-60 disabled:active:scale-100"
-          >
-            {isSubmitting ? "LOGGING IN..." : "LOG IN"}
-          </button>
+          <Button type="submit" disabled={isSubmitting} className="h-12 w-full">
+            {isSubmitting ? "Logging in…" : "Log in"}
+          </Button>
 
           {verificationRequired ? (
-            <button
+            <Button
               type="button"
+              variant="outline"
               onClick={handleResendVerification}
               disabled={isResendingVerification}
-              className="h-11 rounded-xl border border-maroon px-4 font-sans text-ui font-semibold text-maroon transition-colors hover:bg-cream active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full"
             >
-              {isResendingVerification ? "SENDING VERIFICATION EMAIL..." : "RESEND VERIFICATION EMAIL"}
-            </button>
+              {isResendingVerification ? "Sending verification email…" : "Resend verification email"}
+            </Button>
           ) : null}
 
           <p className="text-center font-sans text-sm text-muted">
