@@ -1,52 +1,48 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 /**
- * Tracks the pointer's position relative to a section, normalized to
- * (-intensity..intensity) on each axis, throttled to one state update per animation
- * frame.
+ * Pointer parallax without re-rendering: writes the pointer position, relative
+ * to the section, as the CSS variables --px and --py (each -intensity..intensity)
+ * on the section, at most once per animation frame. Children move with
+ * transform: translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 8px), 0).
  *
  * Usage:
- *   // Default magnitude (intensity = 1)
- *   const { ref, x, y, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>();
- *
- *   // 2x or 3x stronger magnitude:
- *   const { ref, x, y, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(2.5);
+ *   const { ref, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
  */
-export function useMouseParallax<T extends HTMLElement = HTMLElement>(
-  intensity: number = 1.5 // Change this default or pass any number when calling the hook
-) {
+export function useMouseParallax<T extends HTMLElement = HTMLElement>(intensity = 1.5) {
   const ref = useRef<T>(null);
   const target = useRef({ x: 0, y: 0 });
   const rafId = useRef<number | null>(null);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
 
   const flush = () => {
-    setPos({ ...target.current });
     rafId.current = null;
+    const node = ref.current;
+    if (!node) return;
+    node.style.setProperty("--px", target.current.x.toFixed(3));
+    node.style.setProperty("--py", target.current.y.toFixed(3));
+  };
+  const schedule = () => {
+    if (rafId.current == null) rafId.current = requestAnimationFrame(flush);
   };
 
-  const onMouseMove = (e: React.MouseEvent<T>) => {
+  const onMouseMove = (event: React.MouseEvent<T>) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
-    
-    // Normalized to -1..1 then multiplied by intensity
-    const rawX = (((e.clientX - rect.left) / rect.width) * 2 - 1) * intensity;
-    const rawY = (((e.clientY - rect.top) / rect.height) * 2 - 1) * intensity;
-
+    const clamp = (value: number) => Math.max(-intensity, Math.min(intensity, value));
     target.current = {
-      x: Math.max(-intensity, Math.min(intensity, rawX)),
-      y: Math.max(-intensity, Math.min(intensity, rawY)),
+      x: clamp((((event.clientX - rect.left) / rect.width) * 2 - 1) * intensity),
+      y: clamp((((event.clientY - rect.top) / rect.height) * 2 - 1) * intensity),
     };
-    if (rafId.current == null) rafId.current = requestAnimationFrame(flush);
+    schedule();
   };
 
   const onMouseLeave = () => {
     target.current = { x: 0, y: 0 };
-    if (rafId.current == null) rafId.current = requestAnimationFrame(flush);
+    schedule();
   };
 
-  return { ref, x: pos.x, y: pos.y, onMouseMove, onMouseLeave };
+  return { ref, onMouseMove, onMouseLeave };
 }

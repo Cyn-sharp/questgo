@@ -9,7 +9,7 @@ export async function apiRequest(url: string, method: "POST" | "DELETE" | "PATCH
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.message || "Unable to complete this request.");
+  if (!response.ok) throw Object.assign(new Error(result.message || "Unable to complete this request."), { status: response.status });
   return result as { id?: string };
 }
 

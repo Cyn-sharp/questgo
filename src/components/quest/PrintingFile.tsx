@@ -26,6 +26,6 @@ export function PrintingFile({ quest, canOpen }: { quest: Quest; canOpen: boolea
     <h2 className="font-bold">Printing file</h2>
     <p className="break-all">{file.name} · {(file.size / 1024).toFixed(1)} KB · {file.contentType}</p>
     {canOpen ? <button disabled={pending} onClick={download} className="btn-outline">{pending ? "Downloading…" : "Download Printing File"}</button> : <p className="text-sm">The file is private. Download access opens after you accept this quest.</p>}
-    {error && <p role="alert" className="text-red-700">{error}</p>}
+    {error && <p role="alert" className="text-danger">{error}</p>}
   </section>;
 }

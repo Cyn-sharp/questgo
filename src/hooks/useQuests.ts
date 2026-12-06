@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { collection, doc, onSnapshot, query, where, orderBy, limit } from "firebase/firestore";
+import { collection, doc, onSnapshot, query, where, orderBy, limit, Timestamp } from "firebase/firestore";
 import { db } from "@/lib/auth/firebase";
 import { useAuth } from "@/hooks/useAuth";
 import type { Quest } from "@/types/quest";
@@ -86,7 +86,8 @@ export function useAvailableQuests() {
   const [state, setState] = useState<{ uid: string; records: Quest[]; error: boolean }>();
   useEffect(() => {
     if (!user) return;
-    return onSnapshot(query(collection(db, "quests"), where("status", "==", "available")), (snapshot) => {
+    // Only open, unexpired quests, soonest-expiring first, capped so a busy campus cannot flood the phone.
+    return onSnapshot(query(collection(db, "quests"), where("status", "==", "available"), where("expiresAt", ">", Timestamp.now()), orderBy("expiresAt"), limit(50)), (snapshot) => {
       setState({ uid: user.uid, records: snapshot.docs.map((record) => ({ ...record.data(), id: record.id }) as Quest), error: false });
     }, () => setState({ uid: user.uid, records: [], error: true }));
   }, [user, attempt]);

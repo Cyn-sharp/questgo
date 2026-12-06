@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
+import { limiter, readBody } from "@/lib/quests/api";
+import { QuestError } from "@/lib/quests/policy";
 import { FieldValue } from "firebase-admin/firestore";
 import { adminAuth, adminDb } from "@/lib/auth/firebase-admin";
 import { isAllowedPhotoUrl } from "@/lib/auth/profile-photo";
 import { EMAIL_POLICY_MESSAGE, isAllowedEmail } from "@/lib/auth/email-policy";
 import { isCourse } from "@/lib/auth/courses";
+import { ProfileError, validateProfile } from "@/lib/auth/profile";
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as {
+    const body = (await readBody(request)) as {
       idToken?: string;
       fullName?: string;
       email?: string;
@@ -22,12 +25,16 @@ export async function POST(request: Request) {
     }
 
     const decodedToken = await adminAuth.verifyIdToken(body.idToken);
+    await limiter.hit(decodedToken.uid, "register", 20, 60 * 60 * 1000);
     if (decodedToken.uid === undefined || decodedToken.email?.toLowerCase() !== email) {
       return NextResponse.json({ message: "Registration details do not match the authenticated account." }, { status: 401 });
     }
 
-    if (fullName.length > 100) {
-      return NextResponse.json({ message: "Full name must be 100 characters or fewer." }, { status: 400 });
+    // Same name rules as the profile page (2–100 letters, no control characters).
+    try { validateProfile({ fullName }); }
+    catch (error) {
+      if (error instanceof ProfileError) return NextResponse.json({ message: error.message }, { status: 400 });
+      throw error;
     }
     if (body.profilePhotoUrl && !isAllowedPhotoUrl(body.profilePhotoUrl)) {
       return NextResponse.json({ message: "Invalid profile photo." }, { status: 400 });
@@ -59,6 +66,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true, emailVerified: decodedToken.email_verified === true });
   } catch (error) {
+    if (error instanceof QuestError) return NextResponse.json({ message: error.message }, { status: error.status });
     console.error("Registration failed:", error);
     return NextResponse.json({ message: "Unable to finish account setup." }, { status: 500 });
   }

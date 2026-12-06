@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { filterReports, formatAge, repeatReportCounts, sortByAge, type AdminReportRow } from "@/lib/admin/presentation";
 import { REPORT_REASONS, type ReportOutcome, type ReportReason } from "@/lib/quests/safety";
 import { AdminEmptyState, AdminErrorState, AdminLoadingRows, AdminPageHeading, AdminPanel, AdminStatusChip, AdminTableFrame, adminInput, adminTd, adminTh } from "@/components/admin/ConsoleUI";
+import { useConfirm } from "@/components/providers/FeedbackProvider";
 
 type Report = AdminReportRow & { reporterName: string; reportedId: string; reportedName: string; reason: ReportReason; details: string; createdAt: string | null };
 const OUTCOME_LABELS: Record<ReportOutcome, string> = { dismissed: "Dismiss — no action needed", warned: "Warning recorded", suspended: "Suspend account (disables sign-in)" };
@@ -14,6 +15,7 @@ const OUTCOME_LABELS: Record<ReportOutcome, string> = { dismissed: "Dismiss — 
 function Initial({ name }: { name?: string }) { return <span aria-hidden="true" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold text-slate-700">{name?.trim().slice(0, 1).toUpperCase() || "?"}</span>; }
 
 export default function AdminReportsPage() {
+  const confirm = useConfirm();
   const { user, isLoading } = useAuth();
   const [reports, setReports] = useState<Report[]>([]), [loaded, setLoaded] = useState(false), [loading, setLoading] = useState(true), [error, setError] = useState(""), [notice, setNotice] = useState(""), [busy, setBusy] = useState(false);
   const [notes, setNotes] = useState<Record<string, string>>({}), [outcomes, setOutcomes] = useState<Record<string, ReportOutcome>>({});
@@ -49,7 +51,7 @@ export default function AdminReportsPage() {
     const outcome = outcomes[report.id];
     if (busy || !user || !outcome) return;
     const warning = outcome === "suspended" ? ` This disables ${report.reportedName}'s account, signs them out everywhere, and closes their other open reports.` : "";
-    if (!window.confirm(`Close this report as "${OUTCOME_LABELS[outcome]}"?${warning}`)) return;
+    if (!(await confirm({ title: `Close as "${OUTCOME_LABELS[outcome]}"?`, confirmLabel: "Close report", tone: outcome === "suspended" ? "danger" : "default", message: `This closes the report with your decision.${warning}` }))) return;
     setBusy(true); setError(""); setNotice("");
     try {
       const response = await fetch("/api/admin/reports", { method: "POST", headers: { Authorization: "Bearer " + await user.getIdToken(), "Content-Type": "application/json" }, body: JSON.stringify({ id: report.id, outcome, note: notes[report.id] }) });

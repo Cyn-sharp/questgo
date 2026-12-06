@@ -1,6 +1,8 @@
 import { cn } from "@/lib/utils/cn";
 import { HTMLAttributes } from "react";
 
+// Atom: a paper note pinned to the board. Flat white, thin ink border and a
+// hard offset shadow instead of a soft blur.
 export function Card({
   className,
   ...props
@@ -8,7 +10,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-white shadow-[0_2px_8px_rgb(0,0,0,0.05)]",
+        "rounded-card border border-dark/15 bg-white shadow-pin",
         className
       )}
       {...props}

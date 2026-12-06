@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils/cn";
 export function BrandMark({ subtitle = true, className }: { subtitle?: boolean; className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <Image src="/logo.svg" alt="" width={36} height={36} className="h-9 w-9 rounded-[10px] object-contain" priority />
+      <Image src="/logo.svg" alt="" width={36} height={36} className="h-9 w-9 rounded-control object-contain" priority />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[19px] font-bold tracking-tight text-white">QuestGo</span>
+        <span className="font-display text-h3 font-bold tracking-tight text-white">QuestGo</span>
         {subtitle && (
           <span className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-white/55">CIT-U Campus</span>
         )}

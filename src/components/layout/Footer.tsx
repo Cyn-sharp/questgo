@@ -24,7 +24,7 @@ export const Footer = () => {
               alt="QuestGo logo"
               width={36}
               height={36}
-              className="rounded-[10px] object-contain"
+              className="rounded-control object-contain"
             />
             <span className="font-bold text-xl tracking-tight text-white">
               QuestGo
@@ -46,7 +46,7 @@ export const Footer = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="font-medium text-sm text-gray-400 hover:text-gold-bright transition"
+                    className="font-medium text-sm text-white/60 hover:text-gold-bright transition"
                   >
                     {link.label}
                   </Link>
@@ -64,7 +64,7 @@ export const Footer = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="font-medium text-sm text-gray-400 hover:text-gold-bright transition"
+                    className="font-medium text-sm text-white/60 hover:text-gold-bright transition"
                   >
                     {link.label}
                   </Link>
@@ -75,11 +75,11 @@ export const Footer = () => {
         </div>
       </div>
 
-      <div className="border-t border-[#2a2a2a] px-6 md:px-16 py-5 flex flex-col md:flex-row items-center justify-between gap-3 max-w-screen-2xl mx-auto">
+      <div className="border-t border-dark px-6 md:px-16 py-5 flex flex-col md:flex-row items-center justify-between gap-3 max-w-screen-2xl mx-auto">
         <p className="font-normal text-xs md:text-sm text-gold-bright">
           © 2026 QuestGo. Designed for the CIT-U student community.
         </p>
-        <p className="font-medium text-xs md:text-sm text-gray-400">
+        <p className="font-medium text-xs md:text-sm text-white/60">
           Cebu Institute of Technology - University
         </p>
       </div>

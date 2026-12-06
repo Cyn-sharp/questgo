@@ -2,20 +2,24 @@
 
 import { useEffect, useState } from "react";
 
-// How long every skeleton stays on screen, at minimum, in milliseconds.
-// 2500 = 2.5 seconds. Change this one number to make it shorter or longer.
-export const SKELETON_MIN_MS = 2500;
+// How long a skeleton lingers after the data arrives, so it fades out instead of flickering.
+export const SKELETON_MIN_MS = 300;
 
-// Keeps a loading state "on" for at least SKELETON_MIN_MS after the page opens,
-// so the skeleton is always visible, even when the data arrives sooner.
-// If the data takes longer, the skeleton simply stays until the data is ready.
+// True while loading, plus a short linger once loading ends. When the data is
+// already there on the first render (cached), no skeleton is shown at all.
 export function useMinimumLoading(isLoading: boolean, minMs: number = SKELETON_MIN_MS): boolean {
-  const [minTimePassed, setMinTimePassed] = useState(false);
+  const [wasLoading, setWasLoading] = useState(isLoading);
+  const [linger, setLinger] = useState(false);
+  if (wasLoading !== isLoading) {
+    setWasLoading(isLoading);
+    setLinger(!isLoading);
+  }
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setMinTimePassed(true), minMs);
+    if (!linger) return;
+    const timer = window.setTimeout(() => setLinger(false), minMs);
     return () => window.clearTimeout(timer);
-  }, [minMs]);
+  }, [linger, minMs]);
 
-  return isLoading || !minTimePassed;
+  return isLoading || linger;
 }

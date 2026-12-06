@@ -7,12 +7,14 @@ import { useAuth } from "@/hooks/useAuth";
 import { money } from "@/lib/quests/funding";
 import { caseReason, filterCases, formatAge, fundingLabel, repeatReportCounts, sortByAge, sortByAmount, type AdminCaseRow, type AdminReportRow } from "@/lib/admin/presentation";
 import { AdminEmptyState, AdminErrorState, AdminLoadingRows, AdminPageHeading, AdminPanel, AdminStatusChip, AdminTableFrame, adminInput, adminTd, adminTh } from "@/components/admin/ConsoleUI";
+import { useConfirm } from "@/components/providers/FeedbackProvider";
 
 type Case = AdminCaseRow & { issueReason: string; requesterName: string; runnerName: string; actualExpense: number; expenseEvidence: string; expenseApproved: boolean; fundingMethod: string; reward: number };
 
 function Initial({ name }: { name?: string }) { return <span aria-hidden="true" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold text-slate-700">{name?.trim().slice(0, 1).toUpperCase() || "?"}</span>; }
 
 export default function AdminPage() {
+  const confirm = useConfirm();
   const { user, isLoading } = useAuth();
   const [cases, setCases] = useState<Case[]>([]), [error, setError] = useState(""), [busy, setBusy] = useState(false), [loaded, setLoaded] = useState(false), [loading, setLoading] = useState(true);
   const [notes, setNotes] = useState<Record<string, string>>({}), [checked, setChecked] = useState<Record<string, boolean>>({});
@@ -72,7 +74,7 @@ export default function AdminPage() {
   }, [cases, overview]);
 
   async function resolve(id: string) {
-    if (busy || !user || !window.confirm("Close this case with your recorded settlement decision?")) return;
+    if (busy || !user || !(await confirm({ title: "Close this case?", confirmLabel: "Close case", message: "This records your settlement decision and moves the case out of the open queue." }))) return;
     setBusy(true); setError("");
     try {
       const response = await fetch("/api/admin/quests", { method: "POST", headers: { Authorization: "Bearer " + await user.getIdToken(), "Content-Type": "application/json" }, body: JSON.stringify({ id, note: notes[id], settlementVerified: checked[id] }) });

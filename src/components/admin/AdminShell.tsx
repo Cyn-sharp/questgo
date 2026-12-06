@@ -61,7 +61,7 @@ function Shell({ pathname, name, email, children }: ShellProps & { pathname: str
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 text-slate-900">
+    <div className="min-h-dvh bg-stone-50 text-slate-900">
       {/* Phones and tablets: a bar pinned to the top of the screen, with the menu button. */}
       <header className="fixed left-0 right-0 top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-maroon-deep to-slate-900 px-4 text-white lg:hidden">
         <Link href="/admin" aria-label="Admin console home" className={`rounded-lg ${focusRing}`}>

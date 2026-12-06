@@ -52,7 +52,7 @@ const trustCards = [
 ];
 
 export const TrustSection = () => {
-  const { ref, x, y, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
+  const { ref, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
 
   return (
     <section
@@ -67,7 +67,7 @@ export const TrustSection = () => {
         <header className="flex flex-col items-center gap-2 self-stretch w-full text-center">
           <h2
             id="trust-section-heading"
-            className="font-bold text-3xl md:text-[32px] tracking-tight text-white"
+            className="font-bold text-3xl md:text-h2 tracking-tight text-white"
           >
             Built for the CIT-U Student Community
           </h2>
@@ -91,53 +91,28 @@ export const TrustSection = () => {
             >
               <div
                 style={{
-                  transform: `translate3d(${x * 12 * depth}px, ${y * 10 * depth}px, 0)`,
+                  transform: `translate3d(calc(var(--px, 0) * ${12 * depth}px), calc(var(--py, 0) * ${10 * depth}px), 0)`,
                   transition: "transform 0.25s ease-out",
                 }}
               >
                 <article
-                  className="
-                    group shine-wrap card-interactive
-                    flex h-full flex-col items-start gap-4 p-6
-                    rounded-2xl border border-white/15 bg-white
-                    shadow-[0_12px_32px_rgba(0,0,0,0.25)]
-                    hover:bg-maroon-dark hover:border-gold/50
-                    hover:shadow-[0_18px_44px_rgba(0,0,0,0.45)]
-                  "
+                  className="group shine-wrap card-interactive flex h-full flex-col items-start gap-4 p-6 rounded-2xl border border-white/15 bg-white shadow-lg hover:bg-maroon-dark hover:border-gold/50 hover:shadow-lg"
                 >
                   <div
-                    className="
-                      relative z-[1]
-                      w-12 h-12 flex items-center justify-center rounded-xl
-                      bg-maroon/10 text-maroon
-                      transition-all duration-500
-                      group-hover:bg-white/10
-                      group-hover:text-gold-bright
-                      group-hover:scale-110
-                    "
+                    className="relative z-[1] w-12 h-12 flex items-center justify-center rounded-xl bg-maroon/10 text-maroon transition-surface duration-500 group-hover:bg-white/10 group-hover:text-gold-bright group-hover:scale-110"
                     aria-hidden="true"
                   >
                     {card.icon}
                   </div>
 
                   <h3
-                    className="
-                      relative z-[1]
-                      font-bold text-xl tracking-tight text-dark
-                      transition-colors duration-500
-                      group-hover:text-white
-                    "
+                    className="relative z-[1] font-bold text-xl tracking-tight text-dark transition-colors duration-500 group-hover:text-white"
                   >
                     {card.title}
                   </h3>
 
                   <p
-                    className="
-                      relative z-[1]
-                      self-stretch font-normal text-sm leading-relaxed text-muted
-                      transition-colors duration-500
-                      group-hover:text-white/90
-                    "
+                    className="relative z-[1] self-stretch font-normal text-sm leading-relaxed text-muted transition-colors duration-500 group-hover:text-white/90"
                   >
                     {card.description}
                   </p>

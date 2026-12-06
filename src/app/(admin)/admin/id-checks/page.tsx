@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { formatAge } from "@/lib/admin/presentation";
 import { ID_REASON_MAX, ID_REASON_MIN, ID_REJECT_REASONS } from "@/lib/auth/id-review";
 import { AdminEmptyState, AdminErrorState, AdminLoadingRows, AdminPageHeading, AdminPanel, AdminStatusChip, adminInput } from "@/components/admin/ConsoleUI";
+import { useConfirm } from "@/components/providers/FeedbackProvider";
 
 type Student = { uid: string; name: string; email: string; course: string; submittedAt: string | null };
 type GetToken = () => Promise<string>;
@@ -90,6 +91,7 @@ function IdPhoto({ uid, name, getToken }: { uid: string; name: string; getToken:
 }
 
 export default function AdminIdChecksPage() {
+  const confirm = useConfirm();
   const { user, isLoading } = useAuth();
   const [students, setStudents] = useState<Student[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -141,7 +143,7 @@ export default function AdminIdChecksPage() {
     const question = outcome === "approve"
       ? `Approve ${student.name}'s CIT-U ID? They will be able to post and accept quests.`
       : `Reject ${student.name}'s ID photo? They will see your reason and can send a new photo.`;
-    if (!window.confirm(question)) return;
+    if (!(await confirm({ title: outcome === "approve" ? "Approve this ID?" : "Reject this ID photo?", confirmLabel: outcome === "approve" ? "Approve" : "Reject", tone: outcome === "approve" ? "default" : "danger", message: question }))) return;
     setBusy(student.uid);
     setNotice("");
     setCardErrors((current) => ({ ...current, [student.uid]: "" }));

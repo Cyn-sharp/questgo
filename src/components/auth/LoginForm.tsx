@@ -3,7 +3,8 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { EyeIcon } from "@/components/ui/icons/EyeIcon";
+import { FormNotice, Input, PasswordInput } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
 
 import { auth } from "@/lib/auth/firebase";
 import {
@@ -16,18 +17,12 @@ import {
 } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
 import { EMAIL_PLACEHOLDER, EMAIL_POLICY_MESSAGE, isAllowedEmail } from "@/lib/auth/email-policy";
+import { nextFromLocation } from "@/lib/auth/next-path";
 
 type FieldErrors = {
   email?: string;
   password?: string;
 };
-
-const inputBase =
-  "h-12 rounded-xl border px-3.5 font-inter text-sm font-medium text-dark placeholder:text-gray-500 outline-none transition-colors";
-const inputOk =
-  "border-field bg-cream focus:border-maroon focus:bg-white focus:ring-2 focus:ring-[#7a1f3233]";
-const inputBad =
-  "border-red-400 bg-red-50/70 focus:border-red-500 focus:bg-white focus:ring-2 focus:ring-red-200";
 
 export function LoginForm() {
   const router = useRouter();
@@ -35,7 +30,6 @@ export function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
 
   const [error, setError] = useState("");
   const [errorTitle, setErrorTitle] = useState("");
@@ -176,7 +170,7 @@ export function LoginForm() {
             // The server says where this account starts: admins go straight to the admin console.
       const sessionInfo = (await sessionResponse.json().catch(() => ({}))) as { home?: unknown };
       setFailedAttempts(0);
-      router.push(sessionInfo.home === "/admin" ? "/admin" : "/dashboard");
+      router.push(sessionInfo.home === "/admin" ? "/admin" : nextFromLocation() ?? "/dashboard");
     } catch (err) {
       const code = err instanceof FirebaseError ? err.code : "";
       console.error("Firebase Login Error:", code, err instanceof Error ? err.message : err);
@@ -219,9 +213,6 @@ export function LoginForm() {
     }
   };
 
-  const emailHasError = Boolean(fieldErrors.email);
-  const passwordHasError = Boolean(fieldErrors.password);
-
   return (
     <section
       className="flex w-full min-w-0 items-center justify-center bg-cream p-4 sm:p-8 lg:p-16"
@@ -231,126 +222,67 @@ export function LoginForm() {
         <header className="flex flex-col gap-2">
           <h1
             id="login-heading"
-            className="font-outfit text-[26px] font-extrabold leading-tight text-maroon sm:text-[32px]"
+            className="font-display text-h2 font-extrabold leading-tight text-maroon sm:text-h2"
           >
             Log in to QuestGo
           </h1>
-          <p className="font-inter text-sm text-muted sm:text-[15px]">
+          <p className="font-sans text-sm text-muted sm:text-md">
             Continue helping. Continue earning.
           </p>
         </header>
 
         <form
-          className={`flex flex-col gap-5 rounded-2xl border border-[#e5e0d9] bg-white p-5 shadow-[0_10px_24px_#00000012] sm:p-8 ${
-            shake ? "animate-form-shake" : ""
-          }`}
+          className={`flex flex-col gap-5 rounded-card border border-dark/10 bg-white p-5 shadow-pin-sm sm:p-8 ${ shake ? "animate-form-shake" : "" }`}
           onSubmit={handleSubmit}
           noValidate
         >
           {error ? (
-            <div
-              className="rounded-xl border border-red-200 bg-red-50 p-3.5"
-              role="alert"
-            >
-              <p className="font-inter text-sm font-bold text-maroon">
-                {errorTitle || "Login error"}
-              </p>
-              <p className="mt-1 font-inter text-[13px] leading-relaxed text-maroon/90">
-                {error}
-              </p>
+            <FormNotice title={errorTitle || "Login error"}>
+              {error}
               {failedAttempts > 0 ? (
-                <p className="mt-2 font-inter text-[12px] text-maroon/80">
+                <p className="mt-2 text-xs text-danger/80">
                   Failed attempts: <strong>{failedAttempts}</strong>
                   {failedAttempts < 5
                     ? ` • ${attemptsLeft} tries left`
                     : " • Consider resetting your password"}
                 </p>
               ) : null}
-            </div>
+            </FormNotice>
           ) : null}
 
           <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="cit-email"
-                className="font-inter text-sm font-semibold text-dark"
-              >
-                Email
-              </label>
-              <input
-                id="cit-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                inputMode="email"
-                placeholder={EMAIL_PLACEHOLDER}
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (error || fieldErrors.email) clearErrors();
-                }}
-                className={`${inputBase} ${emailHasError ? inputBad : inputOk}`}
-                aria-invalid={emailHasError}
-                required
-              />
-              {fieldErrors.email ? (
-                <p className="font-inter text-[12px] font-medium text-red-600">
-                  {fieldErrors.email}
-                </p>
-              ) : null}
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="password"
-                className="font-inter text-sm font-semibold text-dark"
-              >
-                Password
-              </label>
-              <div
-                className={`flex h-12 items-center rounded-xl border transition-colors focus-within:bg-white focus-within:ring-2 ${
-                  passwordHasError
-                    ? "border-red-400 bg-red-50/70 focus-within:border-red-500 focus-within:ring-red-200"
-                    : "border-[#e8e7e3] bg-cream focus-within:border-maroon focus-within:ring-[#7a1f3233]"
-                }`}
-              >
-                <input
-                  id="password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (error || fieldErrors.password) clearErrors();
-                  }}
-                  className="h-full min-w-0 flex-1 bg-transparent px-3.5 font-inter text-sm font-medium text-dark placeholder:text-gray-500 outline-none"
-                  aria-invalid={passwordHasError}
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  className="mr-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#e8e7e3] bg-white text-muted hover:text-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#7a1f3233] transition-all"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  aria-pressed={showPassword}
-                >
-                  <span className="h-[18px] w-[18px]">
-                    <EyeIcon open={showPassword} />
-                  </span>
-                </button>
-              </div>
-              {fieldErrors.password ? (
-                <p className="font-inter text-[12px] font-medium text-red-600">
-                  {fieldErrors.password}
-                </p>
-              ) : null}
-            </div>
+            <Input
+              id="cit-email"
+              label="Email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              placeholder={EMAIL_PLACEHOLDER}
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (error || fieldErrors.email) clearErrors();
+              }}
+              error={fieldErrors.email}
+            />
+            <PasswordInput
+              id="password"
+              label="Password"
+              name="password"
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (error || fieldErrors.password) clearErrors();
+              }}
+              error={fieldErrors.password}
+            />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex items-center gap-2 font-inter text-[13px] text-muted cursor-pointer">
+            <label className="inline-flex items-center gap-2 font-sans text-ui text-muted cursor-pointer">
               <input
                 name="remember-me"
                 type="checkbox"
@@ -362,32 +294,29 @@ export function LoginForm() {
             </label>
             <Link
               href="/forgot-password"
-              className="font-inter text-[13px] font-semibold text-maroon hover:underline"
+              className="font-sans text-ui font-semibold text-maroon hover:underline"
             >
               Forgot password?
             </Link>
           </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="h-12 rounded-xl bg-maroon px-6 py-3 font-inter text-[15px] font-semibold text-white shadow-[0_8px_18px_#7a1f3226] transition-all hover:opacity-95 hover:shadow-[0_12px_24px_#7a1f3240] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-maroon focus:ring-offset-2 disabled:opacity-60 disabled:active:scale-100"
-          >
-            {isSubmitting ? "LOGGING IN..." : "LOG IN"}
-          </button>
+          <Button type="submit" disabled={isSubmitting} className="h-12 w-full">
+            {isSubmitting ? "Logging in…" : "Log in"}
+          </Button>
 
           {verificationRequired ? (
-            <button
+            <Button
               type="button"
+              variant="outline"
               onClick={handleResendVerification}
               disabled={isResendingVerification}
-              className="h-11 rounded-xl border border-maroon px-4 font-inter text-[13px] font-semibold text-maroon transition-colors hover:bg-cream active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full"
             >
-              {isResendingVerification ? "SENDING VERIFICATION EMAIL..." : "RESEND VERIFICATION EMAIL"}
-            </button>
+              {isResendingVerification ? "Sending verification email…" : "Resend verification email"}
+            </Button>
           ) : null}
 
-          <p className="text-center font-inter text-sm text-muted">
+          <p className="text-center font-sans text-sm text-muted">
             Don&apos;t have an account?{" "}
             <Link
               href="/register"
@@ -398,7 +327,7 @@ export function LoginForm() {
           </p>
         </form>
 
-        <footer className="border-t border-[#e8e7e3] pt-4 text-center font-inter text-xs text-muted">
+        <footer className="border-t border-line pt-4 text-center font-sans text-xs text-muted">
           &#10003; Verified CIT-U students only. Requires an active @cit.edu
           domain.
         </footer>

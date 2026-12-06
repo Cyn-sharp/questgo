@@ -35,11 +35,11 @@ export default function CurrentQuest() {
   const href = `/quests/active?id=${encodeURIComponent(quest.id)}`;
 
   return (
-    <article className="flex flex-col gap-4 rounded-2xl border border-gold/40 bg-white p-5 shadow-[0_8px_24px_rgba(0,0,0,0.15)] sm:flex-row sm:items-center sm:p-6">
+    <article className="flex flex-col gap-4 rounded-2xl border border-gold/40 bg-white p-5 shadow-md sm:flex-row sm:items-center sm:p-6">
       <div className="min-w-0 flex-1 space-y-1.5">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide">
           <span className="text-maroon">{requester ? "Your request" : "You're running"}</span>
-          <span className="rounded-full bg-parchment px-2.5 py-0.5 text-[#8a6a1f]">{STATUS_LABEL[quest.status] ?? quest.status}</span>
+          <span className="rounded-full bg-parchment px-2.5 py-0.5 text-gold-deep">{STATUS_LABEL[quest.status] ?? quest.status}</span>
         </div>
         <h2 className="truncate text-lg font-bold text-dark sm:text-xl">{quest.title}</h2>
         <p className="text-sm text-muted">{questNextStep(quest, requester)}</p>

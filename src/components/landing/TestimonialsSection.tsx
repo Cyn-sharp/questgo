@@ -49,12 +49,12 @@ export const TestimonialsSection = () => {
         <div className="text-center max-w-2xl mx-auto mb-16 md:mb-20">
           <div className="inline-flex items-center gap-2 bg-parchment border border-gold/30 px-4.5 py-1.5 rounded-full mb-5 animate-soft-pulse">
             <span className="w-1.5 h-1.5 rounded-full bg-maroon" />
-            <span className="font-outfit font-extrabold text-xs tracking-[0.12em] uppercase text-maroon">
+            <span className="font-display font-extrabold text-xs tracking-[0.12em] uppercase text-maroon">
               Wildcat Wall of Fame
             </span>
           </div>
           
-          <h2 className="font-outfit font-extrabold text-4xl sm:text-5xl text-cream leading-tight tracking-tight">
+          <h2 className="font-display font-extrabold text-4xl sm:text-5xl text-cream leading-tight tracking-tight">
             Loved by CIT-U <span className="text-gold-bright">Students</span>
           </h2>
           <p className="mt-4 font-sans font-normal text-base md:text-lg text-subtle leading-relaxed">
@@ -70,7 +70,7 @@ export const TestimonialsSection = () => {
               className="card-interactive card-surface shine-wrap flex flex-col justify-between p-7 sm:p-8 relative overflow-hidden group rounded-2xl bg-white"
             >
               {/* Semi-transparent absolute blockquote background icon */}
-              <span className="absolute right-6 top-4 font-outfit text-8xl text-gold/10 pointer-events-none select-none font-black leading-none">
+              <span className="absolute right-6 top-4 font-display text-8xl text-gold/10 pointer-events-none select-none font-black leading-none">
                 “
               </span>
 
@@ -100,7 +100,7 @@ export const TestimonialsSection = () => {
                 </div>
 
                 {/* Testimonial Quote */}
-                <p className="font-sans font-normal text-[14px] sm:text-[15px] leading-relaxed text-muted italic relative z-10">
+                <p className="font-sans font-normal text-sm sm:text-md leading-relaxed text-muted italic relative z-10">
                   &ldquo;{test.quote}&rdquo;
                 </p>
               </div>
@@ -130,10 +130,10 @@ export const TestimonialsSection = () => {
                 </div>
                 
                 <div className="text-left">
-                  <h4 className="font-outfit font-extrabold text-[15px] text-dark tracking-tight group-hover:text-maroon transition-colors duration-300">
+                  <h4 className="font-display font-extrabold text-md text-dark tracking-tight group-hover:text-maroon transition-colors duration-300">
                     {test.name}
                   </h4>
-                  <p className="font-sans font-semibold text-xs text-[#8a6a1f] tracking-wide mt-0.5 uppercase">
+                  <p className="font-sans font-semibold text-xs text-gold-deep tracking-wide mt-0.5 uppercase">
                     {test.role}
                   </p>
                 </div>

@@ -17,14 +17,14 @@ type StudentIdCheckProps = {
 };
 
 const LOOK = {
-  approved: { Icon: BadgeCheck, title: "You're Verified", pill: "Approved", pillClass: "bg-emerald-50 text-emerald-700" },
-  admin: { Icon: ShieldCheck, title: "Admin Account", pill: "No ID check needed", pillClass: "bg-[#fbf8f0] text-maroon" },
-  pending: { Icon: Clock3, title: "We're Checking Your ID", pill: "Waiting for approval", pillClass: "bg-[#fff8df] text-[#aa7b00]" },
-  rejected: { Icon: TriangleAlert, title: "Please Send a New ID Photo", pill: "Not approved", pillClass: "bg-red-50 text-maroon" },
-  missing: { Icon: IdCard, title: "Verify Your CIT-U ID", pill: "Not verified yet", pillClass: "bg-[#fbf8f0] text-maroon" },
+  approved: { Icon: BadgeCheck, title: "You're Verified", pill: "Approved", pillClass: "bg-success-bg text-success" },
+  admin: { Icon: ShieldCheck, title: "Admin Account", pill: "No ID check needed", pillClass: "bg-cream text-maroon" },
+  pending: { Icon: Clock3, title: "We're Checking Your ID", pill: "Waiting for approval", pillClass: "bg-cream text-gold-ink" },
+  rejected: { Icon: TriangleAlert, title: "Please Send a New ID Photo", pill: "Not approved", pillClass: "bg-danger-bg text-maroon" },
+  missing: { Icon: IdCard, title: "Verify Your CIT-U ID", pill: "Not verified yet", pillClass: "bg-cream text-maroon" },
 };
 
-const TEXT = "mt-4 font-inter text-[13px] leading-[19px] text-muted";
+const TEXT = "mt-4 font-sans text-ui leading-[19px] text-muted";
 
 export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: StudentIdCheckProps) {
   const router = useRouter();
@@ -80,16 +80,16 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
 
   return (
     <section
-      className="mt-6 rounded-2xl border border-border bg-white p-6 text-center shadow-[0_2px_8px_rgb(0,0,0,0.05)] sm:p-8"
+      className="mt-6 rounded-2xl border border-border bg-white p-6 text-center shadow-sm sm:p-8"
       aria-labelledby="id-check-heading"
     >
-      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#fbf8f0] text-maroon">
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-maroon">
         <Icon className="h-8 w-8" aria-hidden="true" />
       </div>
-      <h2 id="id-check-heading" className="mt-5 font-outfit text-xl font-extrabold text-maroon sm:text-[22px]">
+      <h2 id="id-check-heading" className="mt-5 font-display text-xl font-extrabold text-maroon sm:text-h3">
         {look.title}
       </h2>
-      <span className={`mt-3 inline-flex rounded-full px-2.5 py-1 font-inter text-[10px] font-bold uppercase tracking-[0.08em] ${look.pillClass}`}>
+      <span className={`mt-3 inline-flex rounded-full px-2.5 py-1 font-sans text-2xs font-bold uppercase tracking-[0.08em] ${look.pillClass}`}>
         {look.pill}
       </span>
 
@@ -104,7 +104,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
             Posting and accepting quests unlock as soon as you&apos;re approved.
           </p>
           {submittedLabel ? (
-            <p className="mt-3 rounded-lg bg-[#fbf8f0] px-3 py-2 font-inter text-[12px] text-dark">
+            <p className="mt-3 rounded-lg bg-cream px-3 py-2 font-sans text-xs text-dark">
               Sent <span className="font-semibold">{submittedLabel}</span>
             </p>
           ) : null}
@@ -113,7 +113,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
         <>
           <p className={TEXT}>An admin couldn&apos;t approve the photo you sent. Please send a new one.</p>
           {reason ? (
-            <p className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-left font-inter text-[13px] leading-[18px] text-maroon">
+            <p className="mt-3 rounded-lg border border-danger/30 bg-danger-bg px-3 py-2.5 text-left font-sans text-ui leading-[18px] text-maroon">
               <span className="font-semibold">Admin&apos;s note:</span> {reason}
             </p>
           ) : null}
@@ -132,23 +132,25 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
             type="file"
             accept={STUDENT_ID_ACCEPT}
             className="sr-only"
+            tabIndex={-1}
+            aria-hidden="true"
             onChange={handlePick}
           />
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-[#fdf9eb] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon disabled:opacity-60 ${photo ? "border-maroon bg-[#fdf9eb]" : "border-[#d9b8bf] bg-cream"}`}
+            className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-cream active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon disabled:opacity-60 ${photo ? "border-maroon bg-cream" : "border-maroon/30 bg-cream"}`}
             aria-label="Choose a photo of your CIT-U ID"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white">
               <IdCard className="h-5 w-5" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate font-inter text-[13px] font-semibold">
+              <span className="block truncate font-sans text-ui font-semibold">
                 {photo ? photo.name : "Click to choose your CIT-U ID photo"}
               </span>
-              <span className="block font-inter text-[11px] font-normal text-muted">
+              <span className="block font-sans text-2xs font-normal text-muted">
                 Front side, JPG or PNG. Your name and photo must be clear.
               </span>
             </span>
@@ -157,7 +159,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
       ) : null}
 
       {message ? (
-        <p role="alert" className="mx-auto mt-3 max-w-md rounded-lg border border-red-200 bg-red-50 px-3 py-2 font-inter text-[12px] leading-4 text-maroon">
+        <p role="alert" className="mx-auto mt-3 max-w-md rounded-lg border border-danger/30 bg-danger-bg px-3 py-2 font-sans text-xs leading-4 text-maroon">
           {message}
         </p>
       ) : null}
@@ -167,7 +169,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
           type="button"
           onClick={sendPhoto}
           disabled={busy}
-          className="mx-auto mt-4 block h-11 w-full max-w-md rounded-lg bg-maroon font-inter text-[12px] font-semibold text-white shadow-[0_8px_18px_#7a1f3226] transition-all hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+          className="mx-auto mt-4 block h-11 w-full max-w-md rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
           {isUploading ? "SENDING..." : view === "missing" ? "SEND ID PHOTO" : "SEND NEW PHOTO"}
         </button>
@@ -195,13 +197,13 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
             setMessage("");
           }}
           disabled={busy}
-          className="mt-3 block w-full font-inter text-[12px] font-semibold text-maroon hover:underline disabled:opacity-50"
+          className="mt-3 block w-full font-sans text-xs font-semibold text-maroon hover:underline disabled:opacity-50"
         >
           {isReplacing ? "Keep the photo I sent" : "Sent the wrong photo? Replace it"}
         </button>
       ) : null}
 
-      <p className="mt-6 border-t border-[#eee9df] pt-4 font-inter text-[11px] text-muted">
+      <p className="mt-6 border-t border-line pt-4 font-sans text-2xs text-muted">
         Only QuestGo admins can see your ID photo.
       </p>
     </section>

@@ -5,7 +5,7 @@ export function AdminPageHeading({ eyebrow, title, description, action }: { eyeb
 }
 
 export function AdminPanel({ children, className = "", id }: { children: ReactNode; className?: string; id?: string }) {
-  return <section id={id} className={`border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05),0_6px_18px_rgba(15,23,42,0.03)] ${className}`}>{children}</section>;
+  return <section id={id} className={`border border-slate-200 bg-white shadow-md ${className}`}>{children}</section>;
 }
 
 export function AdminStatusChip({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "warning" | "danger" | "success" }) {
