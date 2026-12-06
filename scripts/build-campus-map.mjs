@@ -7,7 +7,7 @@
 //   way[highway|building|waterway|leisure], way[natural=water], way[amenity=parking|university],
 //   node[name][amenity|shop|tourism]   in (10.2900,123.8700,10.3040,123.8880)
 import fs from "node:fs";
-import { BUILDINGS, centroid, ORIGIN } from "../src/lib/campus/map.ts";
+import { BUILDINGS, centroid, insidePolygon as insidePoly, ORIGIN } from "../src/lib/campus/map.ts";
 import { NEAR_CAMPUS } from "../src/lib/campus/near-campus.ts";
 
 const src = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
@@ -54,45 +54,80 @@ for (const e of src.elements) {
 // Campus boundary.
 features.push({ type: "Feature", properties: { k: "campus" }, geometry: { type: "Polygon", coordinates: [campusRing] } });
 
-// Snap each labelled CIT-U building to the nearest real footprint (within 45 m, one-to-one).
-const taken = new Set();
-const report = [];
-const pairs = [];
-for (const b of BUILDINGS.filter((b) => (b.kind ?? "building") === "building")) {
-  const bc = centroid(b.points);
-  for (const fp of campusFootprints) pairs.push({ b, fp, d: Math.hypot(fp.at[0] - bc[0], fp.at[1] - bc[1]) });
-}
-pairs.sort((a, b) => a.d - b.d);
-const placed = new Map();
-const assign = (b, fp, d) => {
-  placed.set(b.id, fp); taken.add(fp);
-  fp.f.properties.id = b.id; fp.f.properties.label = b.label; fp.f.properties.name = b.name;
-  report.push(`${b.id} -> footprint ${d.toFixed(0)} m away (${fp.osmName ? "name match" : "nearest"})`);
+// Which real footprints are which CIT-U building. Pinned by hand against the official
+// "Vicinity Map" and "Building Locator" posters: each point is the centre (map metres,
+// see src/lib/campus/map.ts) of an OpenStreetMap footprint. A building may cover several
+// footprints (ALLIED, ELEM). Run with --plan to draw the numbered footprints for checking.
+const PINNED = {
+  gym: [[55, 173]],
+  elem: [[144, 158], [179, 148], [196, 153]],
+  sal: [[87, 251]],
+  allied: [[59, 225], [72, 277], [100, 354]],
+  pe: [[116, 201]], // OSM "Covered Court"
+  "elem-canteen": [[167, 184]], // OSM "Canteen", just south of ELEM
+  // G-LECROOM, G-SMART and G-PHYSLAB are rooms in one building just north of LRAC.
+  gbldg: [[129, 258], [122, 267], [155, 278]],
+  lrac: [[167, 291]], // OSM "College Library"
+  gle: [[232, 269]],
+  acad: [[222, 222]],
+  nge: [[230, 388]],
 };
-// 1) OpenStreetMap already names some campus buildings: trust those first.
-for (const b of BUILDINGS.filter((b) => (b.kind ?? "building") === "building")) {
-  const named = campusFootprints.filter((fp) => fp.osmName && !taken.has(fp) && (fp.osmName === b.label.toLowerCase() || b.aliases.includes(fp.osmName)));
+// Where a label sits when the footprint centre is not the right spot (SAL is the north half of its wing).
+const LABEL_AT = { sal: [82, 214], elem: [170, 152], gbldg: [146, 262] };
+// Keep our own outline: LINK is the south half of the SAL wing; RTL's ring is mostly missing from OSM.
+const OWN_OUTLINE = new Set(["link", "rtl", "rtl-smart"]);
+
+const report = [];
+const placed = new Map(); // id -> footprints
+const taken = new Set();
+const original = new Map(campusFootprints.map((fp) => [fp, fp.osmName]));
+const assign = (b, fp, how) => {
+  placed.set(b.id, [...(placed.get(b.id) ?? []), fp]); taken.add(fp);
+  fp.f.properties.id = b.id; fp.f.properties.label = b.label; fp.f.properties.name = b.name;
+  report.push(`${b.id} -> footprint at ${fp.at.map((n) => n.toFixed(0)).join(",")} (${how}${original.get(fp) ? `, OSM "${original.get(fp)}"` : ""})`);
+};
+for (const b of BUILDINGS) {
+  for (const point of PINNED[b.id] ?? []) {
+    const fp = campusFootprints.find((item) => !taken.has(item) && Math.hypot(item.at[0] - point[0], item.at[1] - point[1]) < 4);
+    if (fp) assign(b, fp, "pinned"); else report.push(`!! ${b.id}: no footprint at ${point}`);
+  }
+}
+// Anything not pinned: nearest free footprint within 30 m (G-SMART and future additions).
+for (const b of BUILDINGS.filter((b) => (b.kind ?? "building") === "building" && !placed.has(b.id) && !OWN_OUTLINE.has(b.id))) {
   const bc = centroid(b.points);
-  named.sort((x, y) => Math.hypot(x.at[0] - bc[0], x.at[1] - bc[1]) - Math.hypot(y.at[0] - bc[0], y.at[1] - bc[1]));
-  if (named[0]) assign(b, named[0], Math.hypot(named[0].at[0] - bc[0], named[0].at[1] - bc[1]));
+  const best = campusFootprints.filter((fp) => !taken.has(fp)).map((fp) => ({ fp, d: Math.hypot(fp.at[0] - bc[0], fp.at[1] - bc[1]) })).sort((x, y) => x.d - y.d)[0];
+  if (best && best.d < 30) assign(b, best.fp, `nearest, ${best.d.toFixed(0)} m`);
 }
-for (const { b, fp, d } of pairs) {
-  if (d > 45 || placed.has(b.id) || taken.has(fp)) continue;
-  assign(b, fp, d);
+// Unnamed OSM pieces that sit inside a building we draw ourselves (part of RTL's south wing) would overlap it: drop them.
+for (const fp of campusFootprints) {
+  if (taken.has(fp)) continue;
+  const inside = BUILDINGS.some((b) => OWN_OUTLINE.has(b.id) && (b.kind ?? "building") === "building" && insidePoly(fp.at, b.points));
+  if (inside) { features.splice(features.indexOf(fp.f), 1); report.push(`dropped footprint at ${fp.at.map((n) => n.toFixed(0))} (inside our outline)`); }
 }
-// Places with no real footprint (open areas, gates, canteens, unmatched buildings) keep our own outline.
+// Places with no real footprint (open areas, gates, canteens, parts of a building) keep our own outline.
 const labels = [];
 for (const b of BUILDINGS) {
-  const fp = placed.get(b.id);
-  const at = fp ? fp.at : centroid(b.points);
-  labels.push({ type: "Feature", properties: { k: "place", id: b.id, label: b.label, name: b.name, kind: b.kind ?? "building", snapped: fp ? 1 : 0 }, geometry: { type: "Point", coordinates: local(at).map(r5) } });
-  if (!fp) {
+  const fps = placed.get(b.id);
+  const at = LABEL_AT[b.id] ?? (fps ? fps[0].at : centroid(b.points));
+  labels.push({ type: "Feature", properties: { k: "place", id: b.id, label: b.label, name: b.name, kind: b.kind ?? "building", snapped: fps ? 1 : 0 }, geometry: { type: "Point", coordinates: local(at).map(r5) } });
+  if (!fps) {
     const c = b.points.map(local).map((p) => p.map(r5)); c.push(c[0]);
-    features.push({ type: "Feature", properties: { k: "place-area", id: b.id, kind: b.kind ?? "building" }, geometry: { type: "Polygon", coordinates: [c] } });
+    // A courtyard is cut out as a hole, so RTL draws as a hollow box.
+    const hole = b.courtyard ? [...b.courtyard].reverse().map(local).map((p) => p.map(r5)) : null;
+    if (hole) hole.push(hole[0]);
+    features.push({ type: "Feature", properties: { k: "place-area", id: b.id, kind: b.kind ?? "building" }, geometry: { type: "Polygon", coordinates: hole ? [c, hole] : [c] } });
     report.push(`${b.id} -> no footprint, kept our outline`);
   }
 }
 features.push(...labels);
+
+// The pinned outlines in map metres, so "the runner is near NGE" uses real shapes too.
+const outlines = Object.fromEntries([...placed].map(([id, fps]) => [id, fps.map((fp) => fp.f.geometry.coordinates[0].slice(0, -1).map(toLocal).map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]))]));
+fs.writeFileSync(new URL("../src/lib/campus/footprints.generated.ts", import.meta.url), `// Generated by scripts/build-campus-map.mjs from OpenStreetMap (© OpenStreetMap contributors, ODbL). Do not edit.
+import type { Point } from "./map.ts";
+
+export const FOOTPRINTS: Record<string, Point[][]> = ${JSON.stringify(outlines)};
+`);
 
 // Near-campus pickup places.
 for (const p of NEAR_CAMPUS) features.push({ type: "Feature", properties: { k: "near", id: p.id, label: p.label }, geometry: { type: "Point", coordinates: [r5(p.lng), r5(p.lat)] } });

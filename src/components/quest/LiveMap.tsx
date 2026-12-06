@@ -47,9 +47,10 @@ function buildStyle(data: Fc): StyleSpecification {
       { id: "path", type: "line", source: "campus", filter: ["all", k("road"), ["==", ["get", "c"], "path"]] as never, paint: { "line-color": "#bdb5a6", "line-width": ["interpolate", ["linear"], ["zoom"], 15, 0.4, 19, 2] as never, "line-dasharray": [2, 2] } },
       { id: "road-casing", type: "line", source: "campus", filter: ["all", k("road"), ["!=", ["get", "c"], "path"]] as never, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#cdc4b0", "line-width": widths(3.4, 1.9) as never } },
       { id: "road", type: "line", source: "campus", filter: ["all", k("road"), ["!=", ["get", "c"], "path"]] as never, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["case", ["==", ["get", "c"], "major"], "#fff4d6", "#fffdf6"] as never, "line-width": widths(2.6, 1.3) as never } },
-      { id: "place-area", type: "fill", source: "campus", filter: k("place-area") as never, paint: { "fill-color": ["match", ["get", "kind"], "open", "#d4e2c4", "gate", "#7a1f32", "#ffffff"] as never, "fill-outline-color": "#9b9286" } },
+      { id: "place-area", type: "fill", source: "campus", filter: ["all", k("place-area"), ["!=", ["get", "kind"], "building"]] as never, paint: { "fill-color": ["match", ["get", "kind"], "open", "#d4e2c4", "gate", "#7a1f32", "#ffffff"] as never, "fill-outline-color": "#9b9286" } },
       { id: "building", type: "fill-extrusion", source: "campus", filter: ["all", k("building"), ["!", ["has", "campus"]]] as never, paint: { "fill-extrusion-color": "#e6dfcf", "fill-extrusion-height": 5, "fill-extrusion-opacity": 0.95 } },
       { id: "building-campus", type: "fill-extrusion", source: "campus", filter: ["all", k("building"), ["has", "campus"]] as never, paint: { "fill-extrusion-color": "#fffdf6", "fill-extrusion-height": ["match", ["get", "id"], ...Object.entries(FLOORS_M).flat(), 9] as never, "fill-extrusion-opacity": 1 } },
+      { id: "place-building", type: "fill-extrusion", source: "campus", filter: ["all", k("place-area"), ["==", ["get", "kind"], "building"]] as never, paint: { "fill-extrusion-color": "#fffdf6", "fill-extrusion-height": ["match", ["get", "id"], "rtl", 17, "rtl-smart", 0.5, 12] as never } },
       { id: "building-hl", type: "fill-extrusion", source: "campus", filter: ["in", ["get", "id"], ["literal", []]] as never, paint: { "fill-extrusion-color": "#e0b33a", "fill-extrusion-height": ["+", ["match", ["get", "id"], ...Object.entries(FLOORS_M).flat(), 9], 1] as never } },
       { id: "area-hl", type: "line", source: "campus", filter: ["in", ["get", "id"], ["literal", []]] as never, paint: { "line-color": "#e0b33a", "line-width": 4 } },
       { id: "campus-line", type: "line", source: "campus", filter: k("campus") as never, paint: { "line-color": "#7a1f32", "line-width": 1.8, "line-dasharray": [3, 2] } },
@@ -201,7 +202,7 @@ export function LiveMap({ marker, highlight = [], destination, onUnsupported }: 
     const map = state.current.map;
     if (!ready || !map) return;
     const filter = ["in", ["get", "id"], ["literal", highlight]] as never;
-    map.setFilter("building-hl", ["all", ["==", ["get", "k"], "building"], filter] as never);
+    map.setFilter("building-hl", ["all", ["in", ["get", "k"], ["literal", ["building", "place-area"]]], ["!=", ["get", "kind"], "open"], ["!=", ["get", "kind"], "gate"], filter] as never);
     map.setFilter("area-hl", ["all", ["==", ["get", "k"], "place-area"], filter] as never);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, key]);

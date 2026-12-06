@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { BUILDINGS, OUTLINE, centroid, distanceFromCampus, insidePolygon, isOnCampus, matchBuildings, nearestBuilding, toMapPoint } from "../src/lib/campus/map.ts";
+import { FOOTPRINTS } from "../src/lib/campus/footprints.generated.ts";
 import { canShareLocation, validateLocation } from "../src/lib/quests/tracking.ts";
 
 test("GPS points project onto the campus outline", () => {
@@ -25,14 +26,15 @@ test("quest location text highlights the right buildings", () => {
   assert.deepEqual(matchBuildings("RTL lobby", "near the library"), ["lrac", "rtl"]);
   assert.deepEqual(matchBuildings("Main gate, Bacalso side"), ["main-gate"]);
   assert.deepEqual(matchBuildings("Canteen"), []);
-  assert.deepEqual(matchBuildings("G-Smart room 2"), ["gsmart"]);
+  assert.deepEqual(matchBuildings("G-Smart room 2"), ["gbldg"]);
   assert.deepEqual(matchBuildings("NGE lobby"), ["nge"]);
   // Short aliases must not match inside other words ("legal" contains "gle").
   assert.deepEqual(matchBuildings("legal office"), []);
 });
 
 test("the nearest building is reported for on-campus points", () => {
-  const [cx, cy] = centroid(BUILDINGS.find((b) => b.id === "lrac").points);
+  // The middle of LRAC's real outline (the "College Library" footprint).
+  const [cx, cy] = centroid(FOOTPRINTS.lrac[0]);
   const lat = 10.2978 - cy / 110574, lng = 123.879 + cx / (111320 * Math.cos((10.2978 * Math.PI) / 180));
   assert.equal(nearestBuilding(lat, lng).building.id, "lrac");
 });

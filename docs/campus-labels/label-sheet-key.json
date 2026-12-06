@@ -1,0 +1,555 @@
+{
+ "note": "Numbers on label-sheet.png. centreMapMetres matches PINNED points in scripts/build-campus-map.mjs (x east, y south of ORIGIN in src/lib/campus/map.ts). Generated 2026-12-07 from public/map/campus.json.",
+ "items": [
+  {
+   "n": 1,
+   "centreMapMetres": [
+    122,
+    32
+   ],
+   "currentGuess": "BACK GATE",
+   "currentId": "back-gate",
+   "source": "hand-drawn"
+  },
+  {
+   "n": 2,
+   "centreMapMetres": [
+    118,
+    63
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 3,
+   "centreMapMetres": [
+    126,
+    76
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 4,
+   "centreMapMetres": [
+    81,
+    153
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 5,
+   "centreMapMetres": [
+    144,
+    158
+   ],
+   "currentGuess": "ELEM",
+   "currentId": "elem",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 6,
+   "centreMapMetres": [
+    179,
+    148
+   ],
+   "currentGuess": "ELEM",
+   "currentId": "elem",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 7,
+   "centreMapMetres": [
+    196,
+    153
+   ],
+   "currentGuess": "ELEM",
+   "currentId": "elem",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 8,
+   "centreMapMetres": [
+    38,
+    183
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 9,
+   "centreMapMetres": [
+    44,
+    199
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 10,
+   "centreMapMetres": [
+    55,
+    173
+   ],
+   "currentGuess": "GYM",
+   "currentId": "gym",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 11,
+   "centreMapMetres": [
+    103,
+    189
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 12,
+   "centreMapMetres": [
+    160,
+    199
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 13,
+   "centreMapMetres": [
+    167,
+    184
+   ],
+   "currentGuess": "ELEM CANTEEN",
+   "currentId": "elem-canteen",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 14,
+   "centreMapMetres": [
+    50,
+    232
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 15,
+   "centreMapMetres": [
+    59,
+    225
+   ],
+   "currentGuess": "ALLIED",
+   "currentId": "allied",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 16,
+   "centreMapMetres": [
+    89,
+    205
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 17,
+   "centreMapMetres": [
+    93,
+    219
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 18,
+   "centreMapMetres": [
+    96,
+    237
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 19,
+   "centreMapMetres": [
+    116,
+    201
+   ],
+   "currentGuess": "P.E. AREA",
+   "currentId": "pe",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 20,
+   "centreMapMetres": [
+    180,
+    233
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 21,
+   "centreMapMetres": [
+    196,
+    224
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 22,
+   "centreMapMetres": [
+    222,
+    222
+   ],
+   "currentGuess": "ACAD",
+   "currentId": "acad",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 23,
+   "centreMapMetres": [
+    234,
+    237
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 24,
+   "centreMapMetres": [
+    67,
+    253
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 25,
+   "centreMapMetres": [
+    72,
+    277
+   ],
+   "currentGuess": "ALLIED",
+   "currentId": "allied",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 26,
+   "centreMapMetres": [
+    74,
+    246
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 27,
+   "centreMapMetres": [
+    87,
+    251
+   ],
+   "currentGuess": "SAL",
+   "currentId": "sal",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 28,
+   "centreMapMetres": [
+    93,
+    263
+   ],
+   "currentGuess": "LINK",
+   "currentId": "link",
+   "source": "hand-drawn"
+  },
+  {
+   "n": 29,
+   "centreMapMetres": [
+    122,
+    267
+   ],
+   "currentGuess": "G-BLDG",
+   "currentId": "gbldg",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 30,
+   "centreMapMetres": [
+    129,
+    258
+   ],
+   "currentGuess": "G-BLDG",
+   "currentId": "gbldg",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 31,
+   "centreMapMetres": [
+    155,
+    278
+   ],
+   "currentGuess": "G-BLDG",
+   "currentId": "gbldg",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 32,
+   "centreMapMetres": [
+    208,
+    277
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 33,
+   "centreMapMetres": [
+    229,
+    252
+   ],
+   "currentGuess": "SHS CANTEEN",
+   "currentId": "shs-canteen",
+   "source": "hand-drawn"
+  },
+  {
+   "n": 34,
+   "centreMapMetres": [
+    232,
+    269
+   ],
+   "currentGuess": "GLE",
+   "currentId": "gle",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 35,
+   "centreMapMetres": [
+    71,
+    293
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 36,
+   "centreMapMetres": [
+    167,
+    291
+   ],
+   "currentGuess": "LRAC",
+   "currentId": "lrac",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 37,
+   "centreMapMetres": [
+    201,
+    284
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 38,
+   "centreMapMetres": [
+    81,
+    325
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 39,
+   "centreMapMetres": [
+    100,
+    354
+   ],
+   "currentGuess": "ALLIED",
+   "currentId": "allied",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 40,
+   "centreMapMetres": [
+    102,
+    355
+   ],
+   "currentGuess": "MAIN CANTEEN",
+   "currentId": "main-canteen",
+   "source": "hand-drawn"
+  },
+  {
+   "n": 41,
+   "centreMapMetres": [
+    158,
+    355
+   ],
+   "currentGuess": "RTLE",
+   "currentId": "rtl",
+   "source": "hand-drawn"
+  },
+  {
+   "n": 42,
+   "centreMapMetres": [
+    158,
+    349
+   ],
+   "currentGuess": "RTL 101–108",
+   "currentId": "rtl-smart",
+   "source": "hand-drawn"
+  },
+  {
+   "n": 43,
+   "centreMapMetres": [
+    223,
+    324
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 44,
+   "centreMapMetres": [
+    230,
+    351
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 45,
+   "centreMapMetres": [
+    235,
+    341
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 46,
+   "centreMapMetres": [
+    127,
+    394
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 47,
+   "centreMapMetres": [
+    230,
+    388
+   ],
+   "currentGuess": "NGE",
+   "currentId": "nge",
+   "source": "openstreetmap"
+  },
+  {
+   "n": 48,
+   "centreMapMetres": [
+    236,
+    374
+   ],
+   "currentGuess": "PLAZA",
+   "currentId": "plaza",
+   "source": "hand-drawn"
+  },
+  {
+   "n": 49,
+   "centreMapMetres": [
+    236,
+    364
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 50,
+   "centreMapMetres": [
+    241,
+    360
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 51,
+   "centreMapMetres": [
+    250,
+    374
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 52,
+   "centreMapMetres": [
+    253,
+    385
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 53,
+   "centreMapMetres": [
+    255,
+    396
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 54,
+   "centreMapMetres": [
+    271,
+    381
+   ],
+   "currentGuess": null,
+   "currentId": null,
+   "source": "openstreetmap"
+  },
+  {
+   "n": 55,
+   "centreMapMetres": [
+    221,
+    408
+   ],
+   "currentGuess": "MAIN GATE",
+   "currentId": "main-gate",
+   "source": "hand-drawn"
+  }
+ ]
+}
