@@ -41,7 +41,7 @@ const safetyChecks = [
 ];
 
 export const SafetyChecklist = () => {
-  const { ref, x, y, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
+  const { ref, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const activeIndex = hoveredIndex ?? selectedIndex;
@@ -70,7 +70,7 @@ export const SafetyChecklist = () => {
         aria-label="Campus safety protections"
         className="grid w-full grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 list-none m-0 p-0"
         style={{
-          transform: `translate3d(${x * 2}px, ${y * 2}px, 0)`,
+          transform: `translate3d(calc(var(--px, 0) * 2px), calc(var(--py, 0) * 2px), 0)`,
           transition: "transform 0.25s ease-out",
         }}
       >

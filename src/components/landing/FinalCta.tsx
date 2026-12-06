@@ -4,7 +4,7 @@ import { useMouseParallax } from "@/hooks/useMouseParallax";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export const FinalCta = () => {
-  const { ref, x, y, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
+  const { ref, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
 
   return (
     <section
@@ -32,7 +32,7 @@ export const FinalCta = () => {
           {/* Buttons only — still drift with the mouse */}
           <div
             className="flex flex-wrap items-center justify-center gap-4 mt-4 transition-transform duration-200 ease-out"
-            style={{ transform: `translate3d(${x * 8}px, ${y * 8}px, 0)` }}
+            style={{ transform: `translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 8px), 0)` }}
           >
             <a
               href="/register"

@@ -31,7 +31,7 @@ const steps = [
 ];
 
 export const HowItWorks = () => {
-  const { ref, x, y, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
+  const { ref, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
 
   return (
     <section
@@ -68,7 +68,7 @@ export const HowItWorks = () => {
           >
             <li
               style={{
-                transform: `translate3d(${x * (index + 1) * 3}px, ${y * (index + 1) * 3}px, 0)`,
+                transform: `translate3d(calc(var(--px, 0) * ${(index + 1) * 3}px), calc(var(--py, 0) * ${(index + 1) * 3}px), 0)`,
               }}
               className="
                 group shine-wrap card-interactive

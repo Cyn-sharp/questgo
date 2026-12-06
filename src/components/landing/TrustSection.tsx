@@ -52,7 +52,7 @@ const trustCards = [
 ];
 
 export const TrustSection = () => {
-  const { ref, x, y, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
+  const { ref, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
 
   return (
     <section
@@ -91,7 +91,7 @@ export const TrustSection = () => {
             >
               <div
                 style={{
-                  transform: `translate3d(${x * 12 * depth}px, ${y * 10 * depth}px, 0)`,
+                  transform: `translate3d(calc(var(--px, 0) * ${12 * depth}px), calc(var(--py, 0) * ${10 * depth}px), 0)`,
                   transition: "transform 0.25s ease-out",
                 }}
               >

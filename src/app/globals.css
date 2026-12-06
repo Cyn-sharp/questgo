@@ -609,6 +609,10 @@ textarea:focus-visible,
 select:focus-visible {
   outline-color: var(--color-maroon);
 }
+/* A search field that fills its whole bar: the bar shows focus instead. */
+.field-bare:focus-visible {
+  outline: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

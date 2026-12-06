@@ -48,7 +48,7 @@ All six phases are built. Left: the Phase 4 leftovers (optional), the owner's ma
 ### Phase 4 leftovers (optional, lower value, regression risk)
 - Use the `Button`/`Field`/`Input`/`PasswordInput` atoms in forms (they exist but are barely used).
 - Split the three components over 400 lines.
-- Parallax via CSS variables.
+- ✅ Parallax via CSS variables: `useMouseParallax` writes `--px`/`--py` on the section; no re-render per mouse frame.
 - Firestore TTL on `rateLimits.expiresAt` (a console setting the owner must do).
 - Skipped on purpose: `lastMessageAt` in `send()` (the code already reads the latest message cheaply).
 - Tick the Phase 4 boxes below when finished.

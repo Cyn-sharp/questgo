@@ -100,8 +100,8 @@ function Palette({ onClose }: { onClose: () => void }) {
         transition={{ type: "spring", stiffness: 460, damping: 32 }}
         className="overflow-hidden rounded-card border border-dark/15 bg-white text-dark shadow-pin"
       >
-        <div className="flex items-center gap-3 border-b-2 border-dashed border-line px-4">
-          <Search aria-hidden className="h-4 w-4 shrink-0 text-muted" />
+        <div className="group flex items-center gap-3 border-b-2 border-dashed border-line bg-surface-2/60 px-4 transition-colors focus-within:border-solid focus-within:border-maroon/40 focus-within:bg-white">
+          <Search aria-hidden className="h-4 w-4 shrink-0 text-muted transition-colors group-focus-within:text-maroon" />
           <input
             autoFocus
             value={text}
@@ -116,9 +116,9 @@ function Palette({ onClose }: { onClose: () => void }) {
             aria-controls="palette-list"
             aria-activedescendant={commands[selected] ? `palette-${commands[selected].id}` : undefined}
             placeholder="Jump to a page or quest…"
-            className="h-14 min-w-0 flex-1 bg-transparent text-md outline-none placeholder:text-muted/80"
+            className="field-bare h-14 min-w-0 flex-1 bg-transparent text-md text-dark caret-maroon outline-none placeholder:text-muted/80"
           />
-          <kbd className="hidden rounded-md border border-line px-1.5 py-0.5 font-mono text-2xs text-muted sm:block">Esc</kbd>
+          <kbd className="hidden rounded-md border border-line bg-white px-1.5 py-0.5 font-mono text-2xs text-muted shadow-xs sm:block">Esc</kbd>
         </div>
         <ul id="palette-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
           {commands.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">Nothing matches “{text}”.</li>}
