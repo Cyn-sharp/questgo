@@ -3,6 +3,7 @@
 import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { CircledWord } from "@/components/ui/CircledWord";
 import { BadgeCheck, Clock3, IdCard, ShieldCheck, TriangleAlert } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import type { IdCheckState } from "@/lib/auth/id-check";
@@ -17,11 +18,11 @@ type StudentIdCheckProps = {
 };
 
 const LOOK = {
-  approved: { Icon: BadgeCheck, title: "You're Verified", pill: "Approved", pillClass: "bg-success-bg text-success" },
-  admin: { Icon: ShieldCheck, title: "Admin Account", pill: "No ID check needed", pillClass: "bg-cream text-maroon" },
-  pending: { Icon: Clock3, title: "We're Checking Your ID", pill: "Waiting for approval", pillClass: "bg-cream text-gold-ink" },
-  rejected: { Icon: TriangleAlert, title: "Please Send a New ID Photo", pill: "Not approved", pillClass: "bg-danger-bg text-maroon" },
-  missing: { Icon: IdCard, title: "Verify Your CIT-U ID", pill: "Not verified yet", pillClass: "bg-cream text-maroon" },
+  approved: { Icon: BadgeCheck, title: "You're Verified", pill: "Approved", pillClass: "text-success" },
+  admin: { Icon: ShieldCheck, title: "Admin Account", pill: "No ID check needed", pillClass: "text-maroon-ink" },
+  pending: { Icon: Clock3, title: "We're Checking Your ID", pill: "Waiting for approval", pillClass: "text-gold-ink" },
+  rejected: { Icon: TriangleAlert, title: "Please Send a New ID Photo", pill: "Not approved", pillClass: "text-danger" },
+  missing: { Icon: IdCard, title: "Verify Your CIT-U ID", pill: "Not verified yet", pillClass: "text-maroon-ink" },
 };
 
 const TEXT = "mt-4 font-sans text-ui leading-[19px] text-muted";
@@ -83,15 +84,13 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
       className="mt-6 rounded-2xl border border-border bg-card p-6 text-center shadow-sm sm:p-8"
       aria-labelledby="id-check-heading"
     >
-      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-maroon">
+      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-maroon-ink">
         <Icon className="h-8 w-8" aria-hidden="true" />
       </div>
-      <h2 id="id-check-heading" className="mt-5 font-display text-xl font-extrabold text-maroon sm:text-h3">
+      <h2 id="id-check-heading" className="mt-5 font-display text-xl font-extrabold text-maroon-ink sm:text-h3">
         {look.title}
       </h2>
-      <span className={`mt-3 inline-flex rounded-full px-2.5 py-1 font-sans text-2xs font-bold uppercase tracking-[0.08em] ${look.pillClass}`}>
-        {look.pill}
-      </span>
+      <CircledWord className={`mt-3 ${look.pillClass}`}>{look.pill}</CircledWord>
 
       {view === "approved" ? (
         <p className={TEXT}>Your CIT-U ID was approved. You can post and accept quests.</p>
@@ -113,7 +112,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
         <>
           <p className={TEXT}>An admin couldn&apos;t approve the photo you sent. Please send a new one.</p>
           {reason ? (
-            <p className="mt-3 rounded-lg border border-danger/30 bg-danger-bg px-3 py-2.5 text-left font-sans text-ui leading-[18px] text-maroon">
+            <p className="mt-3 rounded-lg border border-danger/30 bg-danger-bg px-3 py-2.5 text-left font-sans text-ui leading-[18px] text-maroon-ink">
               <span className="font-semibold">Admin&apos;s note:</span> {reason}
             </p>
           ) : null}
@@ -140,7 +139,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-cream active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon disabled:opacity-60 ${photo ? "border-maroon bg-cream" : "border-maroon/30 bg-cream"}`}
+            className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl border-[1.5px] border-dashed p-2.5 text-left text-maroon-ink transition-colors hover:border-maroon hover:bg-cream active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon disabled:opacity-60 ${photo ? "border-maroon bg-cream" : "border-maroon/30 bg-cream"}`}
             aria-label="Choose a photo of your CIT-U ID"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-card">
@@ -159,7 +158,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
       ) : null}
 
       {message ? (
-        <p role="alert" className="mx-auto mt-3 max-w-md rounded-lg border border-danger/30 bg-danger-bg px-3 py-2 font-sans text-xs leading-4 text-maroon">
+        <p role="alert" className="mx-auto mt-3 max-w-md rounded-lg border border-danger/30 bg-danger-bg px-3 py-2 font-sans text-xs leading-4 text-maroon-ink">
           {message}
         </p>
       ) : null}
@@ -169,7 +168,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
           type="button"
           onClick={sendPhoto}
           disabled={busy}
-          className="mx-auto mt-4 block h-11 w-full max-w-md rounded-lg bg-maroon font-sans text-xs font-semibold text-white border-[1.5px] border-dark shadow-pin-sm transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+          className="mx-auto mt-4 block h-11 w-full max-w-md rounded-lg bg-maroon font-sans text-xs font-semibold text-white border-[1.5px] border-edge shadow-pin-sm transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
           {isUploading ? "SENDING..." : view === "missing" ? "SEND ID PHOTO" : "SEND NEW PHOTO"}
         </button>
@@ -197,7 +196,7 @@ export function StudentIdCheck({ uid, state, isAdmin, reason, submittedLabel }: 
             setMessage("");
           }}
           disabled={busy}
-          className="mt-3 block w-full font-sans text-xs font-semibold text-maroon hover:underline disabled:opacity-50"
+          className="mt-3 block w-full font-sans text-xs font-semibold text-maroon-ink hover:underline disabled:opacity-50"
         >
           {isReplacing ? "Keep the photo I sent" : "Sent the wrong photo? Replace it"}
         </button>

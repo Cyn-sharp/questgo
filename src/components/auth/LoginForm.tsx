@@ -222,7 +222,7 @@ export function LoginForm() {
         <header className="flex flex-col gap-2">
           <h1
             id="login-heading"
-            className="font-display text-h2 font-extrabold leading-tight text-maroon sm:text-h2"
+            className="font-display text-h2 font-extrabold leading-tight text-maroon-ink sm:text-h2"
           >
             Log in to QuestGo
           </h1>
@@ -232,7 +232,7 @@ export function LoginForm() {
         </header>
 
         <form
-          className={`flex flex-col gap-5 rounded-card border-[1.5px] border-dark bg-card p-5 shadow-pin-sm sm:p-8 ${ shake ? "animate-form-shake" : "" }`}
+          className={`flex flex-col gap-5 rounded-card border-[1.5px] border-edge bg-card p-5 shadow-pin-sm sm:p-8 ${ shake ? "animate-form-shake" : "" }`}
           onSubmit={handleSubmit}
           noValidate
         >
@@ -294,7 +294,7 @@ export function LoginForm() {
             </label>
             <Link
               href="/forgot-password"
-              className="font-sans text-ui font-semibold text-maroon hover:underline"
+              className="font-sans text-ui font-semibold text-maroon-ink hover:underline"
             >
               Forgot password?
             </Link>
@@ -320,7 +320,7 @@ export function LoginForm() {
             Don&apos;t have an account?{" "}
             <Link
               href="/register"
-              className="font-semibold text-maroon hover:underline"
+              className="font-semibold text-maroon-ink hover:underline"
             >
               Register
             </Link>

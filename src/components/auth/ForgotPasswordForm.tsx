@@ -40,14 +40,14 @@ export function ForgotPasswordForm() {
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-transparent p-4 sm:p-6">
-      <section className="w-full max-w-[400px] rounded-card border-[1.5px] border-dark bg-card p-6 text-center shadow-pin sm:p-8">
+      <section className="w-full max-w-[400px] rounded-card border-[1.5px] border-edge bg-card p-6 text-center shadow-pin sm:p-8">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold/40 bg-cream text-gold-deep">
           <svg viewBox="0 0 32 32" className="h-7 w-7" fill="none" aria-hidden="true">
             <rect x="7" y="14" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.8" />
             <path d="M11 14V10a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
         </div>
-        <h1 className="mt-5 font-display text-xl font-extrabold text-maroon sm:text-h3">
+        <h1 className="mt-5 font-display text-xl font-extrabold text-maroon-ink sm:text-h3">
           Forgot Your Password?
         </h1>
         <p className="mt-2 font-sans text-xs leading-4 text-muted sm:text-ui">
@@ -76,7 +76,7 @@ export function ForgotPasswordForm() {
         ) : null}
         <p className="mt-6 font-sans text-xs text-muted">
           Remember your password?{" "}
-          <Link href="/login" className="font-semibold text-maroon hover:underline">
+          <Link href="/login" className="font-semibold text-maroon-ink hover:underline">
             Back to Login
           </Link>
         </p>

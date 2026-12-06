@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, m } from "framer-motion";
+import { CircledWord } from "@/components/ui/CircledWord";
 import { Activity, Bell, ChevronRight, Settings, Sparkles } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useAlertHistory } from "@/lib/notifications/history-store";
@@ -71,7 +72,7 @@ function BellMenu({ uid }: { uid: string }) {
         className={`relative flex h-10 w-10 items-center justify-center rounded-full ring-1 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${open ? "bg-gold/15 text-gold ring-gold/40" : "text-white/85 ring-white/10 hover:bg-white/[0.06] hover:text-gold"}`}
       >
         <Bell className={`h-[18px] w-[18px] ${unread ? "origin-top animate-[bell-ring_1.2s_ease-in-out_1]" : ""}`} />
-        <UnreadBadge count={unread} className="absolute -right-1 -top-1 ring-dark" />
+        <UnreadBadge count={unread} className="absolute -right-1 -top-1 ring-edge" />
       </m.button>
 
       <AnimatePresence>
@@ -83,7 +84,7 @@ function BellMenu({ uid }: { uid: string }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-            className="fixed inset-x-4 top-[4.75rem] z-50 flex max-h-[calc(100dvh-6rem)] flex-col origin-top overflow-hidden rounded-2xl border border-white/15 bg-dark text-white shadow-pin sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.75rem)] sm:w-[23rem] sm:max-h-[min(32rem,calc(100dvh-6rem))] sm:origin-top-right"
+            className="fixed inset-x-4 top-[4.75rem] z-50 flex max-h-[calc(100dvh-6rem)] flex-col origin-top overflow-hidden rounded-2xl border border-white/15 bg-ink text-white shadow-pin sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.75rem)] sm:w-[23rem] sm:max-h-[min(32rem,calc(100dvh-6rem))] sm:origin-top-right"
           >
             {/* Gold hairline, like the bottom bar's specular edge */}
             <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-40 w-40 rounded-full bg-maroon/30 blur-3xl" />
@@ -140,7 +141,7 @@ function AlertRow({ item, index, isNew, now, onOpen }: { item: AlertRecord; inde
           <p className={`break-words text-ui leading-snug ${isNew ? "font-semibold text-white" : "text-white/70"}`}>{item.text}</p>
           <p className="mt-1 text-2xs text-white/40">{timeAgo(item.at, now)}</p>
         </div>
-        {isNew && <span className="mt-1 shrink-0 rounded-full bg-gold/15 px-1.5 py-0.5 text-2xs font-extrabold uppercase tracking-[0.1em] text-gold">New</span>}
+        {isNew && <CircledWord className="mt-0.5 shrink-0 text-gold">New</CircledWord>}
       </Link>
     </m.li>
   );

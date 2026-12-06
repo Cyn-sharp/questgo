@@ -1,30 +1,53 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { FeedbackProvider } from "@/components/providers/FeedbackProvider";
+import { THEME_SCRIPT } from "@/lib/theme";
 
-// Campus-noticeboard type: Bricolage Grotesque (poster-like, with a width axis
-// so headlines run narrow and heavy) for headings and the brand, Hanken Grotesk
-// for body text and interface labels, JetBrains Mono for every peso amount,
-// countdown and handover code.
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-hanken-face",
+// Campus-noticeboard type, one voice per kind of text, like things pinned to a board:
+//   Printed   Zodiak (Fontshare, ITF Free Font License)  headlines and prices
+//   Plain     Ronzino (Collletttivo, OFL)                body text and interface
+//   Typed     Compagnon (Velvetyne, OFL)                 labels, tickets, timers
+// Compagnon's "Bold" file is its cursive script. It is loaded as its own family
+// (--font-hand-face) so a stray font-bold on typed text can never turn cursive.
+const zodiak = localFont({
+  src: [
+    { path: "./fonts/Zodiak-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Zodiak-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/Zodiak-ExtraBold.woff2", weight: "800", style: "normal" },
+    { path: "./fonts/Zodiak-Black.woff2", weight: "900", style: "normal" },
+    { path: "./fonts/Zodiak-BlackItalic.woff2", weight: "900", style: "italic" },
+  ],
+  variable: "--font-zodiak-face",
   display: "swap",
 });
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-  variable: "--font-bricolage-face",
+const ronzino = localFont({
+  src: [
+    { path: "./fonts/Ronzino-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Ronzino-Oblique.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/Ronzino-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Ronzino-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-ronzino-face",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-jetbrains-face",
+const compagnon = localFont({
+  src: [
+    { path: "./fonts/Compagnon-Light.otf", weight: "300", style: "normal" },
+    { path: "./fonts/Compagnon-LightItalic.otf", weight: "300", style: "italic" },
+    { path: "./fonts/Compagnon-Roman.otf", weight: "400", style: "normal" },
+    { path: "./fonts/Compagnon-Medium.otf", weight: "500", style: "normal" },
+  ],
+  variable: "--font-compagnon-face",
+  display: "swap",
+});
+
+const hand = localFont({
+  src: [{ path: "./fonts/Compagnon-Bold.otf", weight: "400", style: "normal" }],
+  variable: "--font-hand-face",
   display: "swap",
 });
 
@@ -57,8 +80,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${hanken.variable} ${bricolage.variable} ${jetbrains.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${zodiak.variable} ${ronzino.variable} ${compagnon.variable} ${hand.variable}`}>
       <head>
+        {/* Sets data-theme before first paint so Maroon Night never flashes paper. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* Warm the connections the signed-in app needs first, so the first quest list is not waiting on a handshake. */}
         <link rel="preconnect" href="https://firestore.googleapis.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossOrigin="anonymous" />

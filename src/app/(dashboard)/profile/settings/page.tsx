@@ -5,6 +5,7 @@ import type { User } from "firebase/auth";
 import { collection, doc, getDoc, getDocs } from "firebase/firestore";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { SubPage, Panel } from "@/components/profile/SubPage";
+import { AppearancePanel } from "@/components/profile/AppearancePanel";
 import { Button } from "@/components/ui/Button";
 import { FormNotice, Input, Select } from "@/components/ui/Input";
 import { useAuth } from "@/hooks/useAuth";
@@ -97,6 +98,7 @@ function SettingsForm({ user }: { user: User }) {
           <Button type="submit" disabled={busy === "profile"}>{busy === "profile" ? "Saving…" : "Save profile"}</Button>
         </form>
       </Panel>
+      <AppearancePanel />
       <Panel title="Password">
         <p className="mb-3 text-sm text-muted">We&apos;ll email a secure link to {user.email} so you can choose a new password.</p>
         <Button variant="outline" onClick={sendReset} disabled={busy === "reset"}>{busy === "reset" ? "Sending…" : "Email me a reset link"}</Button>

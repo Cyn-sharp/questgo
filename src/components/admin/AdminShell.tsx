@@ -109,7 +109,7 @@ function Shell({ pathname, name, email, children }: ShellProps & { pathname: str
                           href={href}
                           aria-current={current ? "page" : undefined}
                           onClick={() => setMenuOpen(false)}
-                          className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors motion-reduce:transition-none ${focusRing} ${current ? "bg-card text-maroon shadow-sm" : "text-white/90 hover:bg-white/10 hover:text-white"}`}
+                          className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors motion-reduce:transition-none ${focusRing} ${current ? "bg-card text-maroon-ink shadow-sm" : "text-white/90 hover:bg-white/10 hover:text-white"}`}
                         >
                           <Icon size={18} aria-hidden="true" />
                           {label}
@@ -124,7 +124,7 @@ function Shell({ pathname, name, email, children }: ShellProps & { pathname: str
 
           <div className="mt-6 border-t border-white/15 pt-4 lg:mt-auto">
             <div className="flex items-center gap-3 px-3">
-              <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold-bright text-sm font-bold text-dark">
+              <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold-bright text-sm font-bold text-ink">
                 {name.slice(0, 1).toUpperCase()}
               </span>
               <div className="min-w-0">

@@ -8,8 +8,8 @@ export function EmptyState({ icon: Icon, title, description, action }: {
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border-[1.5px] border-dark bg-card shadow-pin px-6 py-10 text-center">
-      <span className="mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-gold text-dark">
+    <div className="flex flex-col items-center rounded-2xl border-[1.5px] border-edge bg-card shadow-pin px-6 py-10 text-center">
+      <span className="mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-gold text-ink">
         <Icon className="h-6 w-6" aria-hidden />
       </span>
       <h2 className="font-display text-lg font-bold text-dark">{title}</h2>

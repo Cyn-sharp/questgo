@@ -45,7 +45,7 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
         const existing = await tx.get(db.collection("quests").where("requesterId", "==", uid).where("status", "in", ACTIVE_STATUSES).limit(10));
         const now = Timestamp.now();
         if (existing.docs.some((record) => isActiveQuest(record.data() as WorkflowQuest, now.toMillis()))) {
-          throw new QuestError("You already have an active quest. Open My Requests to manage it before posting another.", 409);
+          throw new QuestError("You already have an active quest. Open My Quests to manage it before posting another.", 409);
         }
         tx.create(questRef, { ...data, ...(attachment ? { attachment } : {}), requesterId: uid, requesterName: name, status: "available",
           createdAt: now, expiresAt: Timestamp.fromMillis(now.toMillis() + QUEST_WINDOW_MS) });

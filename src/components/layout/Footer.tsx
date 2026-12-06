@@ -15,7 +15,7 @@ const legalLinks = [
 
 export const Footer = () => {
   return (
-    <footer className="bg-dark text-white">
+    <footer className="bg-ink text-white">
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-12 px-6 md:px-16 py-12 md:py-16 max-w-screen-2xl mx-auto">
         <div className="flex flex-col gap-4 max-w-sm">
           <Link href="/#home" className="inline-flex items-center gap-3">
@@ -66,7 +66,7 @@ export const Footer = () => {
         </div>
       </div>
 
-      <div className="border-t border-dark px-6 md:px-16 py-5 flex flex-col md:flex-row items-center justify-between gap-3 max-w-screen-2xl mx-auto">
+      <div className="border-t border-edge px-6 md:px-16 py-5 flex flex-col md:flex-row items-center justify-between gap-3 max-w-screen-2xl mx-auto">
         <p className="font-normal text-xs md:text-sm text-gold-bright">
           © 2026 QuestGo. Designed for the CIT-U student community.
         </p>

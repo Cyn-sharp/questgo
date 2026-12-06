@@ -274,7 +274,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
               </div>
             )}
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs font-semibold text-maroon">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs font-semibold text-maroon-ink">
               <Link href="/messenger" onClick={() => setPanel(false)} className="inline-flex items-center gap-1 hover:underline">
                 Open Messenger <ArrowRight size={13} />
               </Link>
@@ -308,7 +308,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
               animate={{ opacity: 1, y: 0, rotate: 0 }}
               exit={{ opacity: 0, y: -12, transition: { duration: 0.15 } }}
               transition={{ type: "spring", stiffness: 420, damping: 30 }}
-              className="relative flex items-start gap-3 overflow-hidden rounded-control border border-dark/15 bg-card py-3 pl-5 pr-2 text-dark shadow-pin-sm"
+              className="relative flex items-start gap-3 overflow-hidden rounded-control border border-edge/15 bg-card py-3 pl-5 pr-2 text-dark shadow-pin-sm"
             >
               <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-gold" />
               <Link className="flex-1 py-1 text-sm font-semibold" href={notice.href}>{notice.text}</Link>

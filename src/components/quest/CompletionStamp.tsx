@@ -35,7 +35,7 @@ export function CompletionStamp({ amount, role }: { amount: number; role: "runne
       <p className="mt-4 text-2xs font-bold uppercase tracking-[0.14em] text-muted">
         {role === "runner" ? "You earned" : "Reward paid"}
       </p>
-      <p className="font-mono text-display font-bold leading-none tracking-tight text-maroon tabular-nums" aria-live="off">
+      <p className="font-mono text-display font-bold leading-none tracking-tight text-maroon-ink tabular-nums" aria-live="off">
         <span className="peso-sign">₱</span>{shown.toLocaleString("en-PH")}
       </p>
       <span className="sr-only">{role === "runner" ? `You earned ₱${amount}.` : `Reward paid: ₱${amount}.`}</span>

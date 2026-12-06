@@ -11,6 +11,7 @@ import { useIdStatus } from "@/hooks/useIdStatus";
 import { db } from "@/lib/auth/firebase";
 import { getProfileName } from "@/lib/auth/profile-name";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { LabelTape } from "@/components/ui/LabelTape";
 import { Avatar } from "@/components/ui/Avatar";
 import { NavLink } from "@/components/navigation/NavLink";
 import { UnreadBadge } from "@/components/ui/UnreadBadge";
@@ -58,7 +59,7 @@ export const HeaderContainer = (): ReactElement => {
   }, [isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 flex w-full flex-col items-start border-b-[1.5px] border-dark bg-maroon">
+    <header className="sticky top-0 z-50 flex w-full flex-col items-start border-b-[1.5px] border-edge bg-maroon">
       <div className="mx-auto flex h-16 w-full max-w-screen-2xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
         <Link href="/#home" aria-label="QuestGo CIT-U Campus home" className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
           <BrandMark />
@@ -88,7 +89,7 @@ export const HeaderContainer = (): ReactElement => {
           </Link>
           <Link
             href="/register"
-            className="hidden h-10 items-center justify-center rounded-xl border-[1.5px] border-dark bg-gold px-4 text-sm font-bold text-dark shadow-pin-sm transition hover:-translate-x-px hover:-translate-y-px hover:shadow-pin active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-dark sm:inline-flex"
+            className="hidden h-10 items-center justify-center rounded-xl border-[1.5px] border-edge bg-gold px-4 text-sm font-bold text-ink shadow-pin-sm transition hover:-translate-x-px hover:-translate-y-px hover:shadow-pin active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-dark sm:inline-flex"
           >
             Register
           </Link>
@@ -162,7 +163,7 @@ export const HeaderContainer = (): ReactElement => {
 // --- DASHBOARD NAVBAR (Logged-In User App Shell) ---
 const dashboardNavItems = [
   { label: "Home", href: "/dashboard" },
-  { label: "Find a Quest", href: "/quests" },
+  { label: "Find Quests", href: "/quests" },
   { label: "Post a Quest", href: "/post-quest" },
   { label: "My Quests", href: "/requests" },
   { label: "Profile", href: "/profile" },
@@ -205,7 +206,7 @@ export const Navbar = (): ReactElement => {
   return (
     // Shown at every width: phones get the brand and avatar (links live in the bottom bar),
     // tablets and up get the full link row.
-    <header className="sticky top-0 z-[62] w-full border-b-[1.5px] border-dark bg-maroon">
+    <header className="sticky top-0 z-[62] w-full border-b-[1.5px] border-edge bg-maroon">
       <div className="mx-auto flex h-16 w-full max-w-screen-2xl items-center gap-4 px-4 sm:px-6 lg:px-10">
         <Link href="/dashboard" aria-label="QuestGo home" className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
           <BrandMark />
@@ -228,12 +229,12 @@ export const Navbar = (): ReactElement => {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 md:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-3 md:ml-0">
           {idApproved && (
-            <span className="hidden items-center gap-1.5 rounded-full border border-gold/25 bg-gold/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-gold-bright xl:inline-flex">
+            <LabelTape tone="gold" tilt={-1.5} className="hidden whitespace-nowrap 2xl:inline-flex">
               <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
               CIT-U Verified
-            </span>
+            </LabelTape>
           )}
           <button
             type="button"
@@ -242,7 +243,7 @@ export const Navbar = (): ReactElement => {
             className="hidden min-h-11 items-center gap-2 rounded-full px-3 text-sm text-white/60 ring-1 ring-white/10 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:flex"
           >
             <Search aria-hidden className="h-4 w-4" />
-            <kbd className="font-mono text-2xs">Ctrl K</kbd>
+            <kbd className="whitespace-nowrap font-mono text-2xs">Ctrl K</kbd>
           </button>
           <ModeSwitch />
           <NotificationBell />

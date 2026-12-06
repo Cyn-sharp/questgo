@@ -21,7 +21,7 @@ export default function SafetyPage() {
         </ul>
       </Panel>
       <Panel title="Need help now?">
-        <p className="text-sm text-muted">If you feel unsafe, leave and contact campus security immediately. Then open the quest in <Link href="/requests" className="font-semibold text-maroon underline">My Requests</Link> and report it.</p>
+        <p className="text-sm text-muted">If you feel unsafe, leave and contact campus security immediately. Then open the quest in <Link href="/requests" className="font-semibold text-maroon-ink underline">My Quests</Link> and report it.</p>
       </Panel>
     </SubPage>
   );

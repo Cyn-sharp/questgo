@@ -9,9 +9,10 @@ import { toMapPoint } from "@/lib/campus/map";
 const SEND_EVERY_MS = 10000;
 const SEND_IF_MOVED_M = 15;
 
-type LocationShare = { questId: string | null; error: string; start: (questId: string) => void; stop: () => void };
+// `fixed` turns true once the phone has produced a first position for this quest.
+type LocationShare = { questId: string | null; fixed: boolean; error: string; start: (questId: string) => void; stop: () => void };
 
-const Context = createContext<LocationShare>({ questId: null, error: "", start: () => undefined, stop: () => undefined });
+const Context = createContext<LocationShare>({ questId: null, fixed: false, error: "", start: () => undefined, stop: () => undefined });
 export const useLocationShare = () => useContext(Context);
 
 function metersBetween(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
@@ -25,6 +26,7 @@ function metersBetween(a: { lat: number; lng: number }, b: { lat: number; lng: n
 export function LocationShareProvider({ children }: { children: ReactNode }) {
   const [questId, setQuestId] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [fixedFor, setFixedFor] = useState<string | null>(null);
   const last = useRef<{ at: number; lat: number; lng: number } | null>(null);
   const pathname = usePathname() ?? "";
 
@@ -42,6 +44,7 @@ export function LocationShareProvider({ children }: { children: ReactNode }) {
     const watch = navigator.geolocation.watchPosition(
       (position) => {
         const { latitude: lat, longitude: lng, accuracy } = position.coords;
+        setFixedFor(questId);
         const previous = last.current;
         // Send at most every 10 s unless the runner has moved noticeably.
         if (previous && Date.now() - previous.at < SEND_EVERY_MS && metersBetween(previous, { lat, lng }) < SEND_IF_MOVED_M) return;
@@ -72,7 +75,7 @@ export function LocationShareProvider({ children }: { children: ReactNode }) {
 
   const onQuestPage = questId !== null && pathname.startsWith("/quests/active");
   return (
-    <Context.Provider value={{ questId, error, start, stop }}>
+    <Context.Provider value={{ questId, fixed: questId !== null && fixedFor === questId, error, start, stop }}>
       {children}
       {questId && !onQuestPage && (
         <div role="status" className="fixed left-1/2 top-[4.75rem] z-[61] flex -translate-x-1/2 items-center gap-1 rounded-full bg-success py-1 pl-3 pr-1 text-xs font-semibold text-white shadow-pin">

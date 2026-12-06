@@ -124,3 +124,16 @@ export function matchBuildings(...texts: (string | undefined)[]) {
     building.aliases.some((alias) => new RegExp(`(^|[^a-z])${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`).test(text)),
   ).map((building) => building.id);
 }
+
+// Inverse of toMapPoint: map metres back to [lng, lat].
+export function toLngLat([x, y]: Point): [number, number] {
+  return [ORIGIN.lng + x / METERS_PER_DEG_LNG, ORIGIN.lat - y / METERS_PER_DEG_LAT];
+}
+
+// The corners of the CIT-U campus as [west, south, east, north].
+export function campusBounds(): [number, number, number, number] {
+  const xs = OUTLINE.map(([x]) => x), ys = OUTLINE.map(([, y]) => y);
+  const [west, north] = toLngLat([Math.min(...xs), Math.min(...ys)]);
+  const [east, south] = toLngLat([Math.max(...xs), Math.max(...ys)]);
+  return [west, south, east, north];
+}

@@ -25,7 +25,7 @@ type Props = {
 function Group({ icon: Icon, label, children }: { icon: typeof MapPin; label: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3.5 py-4">
-      <span aria-hidden="true" className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-parchment text-maroon">
+      <span aria-hidden="true" className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-parchment text-maroon-ink">
         <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0 flex-1">
@@ -40,7 +40,7 @@ export function ReviewQuestDialogBody({ title, category, description, reward, pi
   return (
     <>
       <div className="px-5 pb-5 pt-6 sm:px-7">
-        <p className="text-xs font-semibold uppercase tracking-wide text-maroon">Final check</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-maroon-ink">Final check</p>
         <h2 id="review-title" className="mt-1 font-display text-2xl font-bold text-dark">Review your quest</h2>
         <p className="mt-1.5 text-sm text-muted">Check the details below. Runners will see exactly this.</p>
       </div>
@@ -48,11 +48,11 @@ export function ReviewQuestDialogBody({ title, category, description, reward, pi
       <div className="border-y border-border bg-cream px-5 py-5 sm:px-7">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <span className="inline-block rounded-full bg-parchment px-2.5 py-1 text-xs font-semibold capitalize text-maroon">{category}</span>
+            <span className="inline-block rounded-full bg-parchment px-2.5 py-1 text-xs font-semibold capitalize text-maroon-ink">{category}</span>
             <h3 className="mt-2.5 break-words font-display text-lg font-bold leading-snug text-dark">{title}</h3>
           </div>
           <div className="shrink-0 text-right">
-            <p className="text-2xl font-bold leading-none text-maroon"><Money amount={reward} /></p>
+            <p className="text-2xl font-bold leading-none text-maroon-ink"><Money amount={reward} /></p>
             <p className="mt-1 text-xs text-muted">Cash on delivery</p>
           </div>
         </div>

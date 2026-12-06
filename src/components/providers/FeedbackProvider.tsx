@@ -77,15 +77,15 @@ function ConfirmDialog({ options, onAnswer }: { options: ConfirmOptions; onAnswe
       aria-describedby="confirm-message"
       onCancel={(event) => { event.preventDefault(); onAnswer(false); }}
       onClick={(event) => { if (event.target === dialog.current) onAnswer(false); }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md overflow-visible bg-transparent p-0 backdrop:bg-dark/60"
+      className="m-auto w-[calc(100%-2rem)] max-w-md overflow-visible bg-transparent p-0 backdrop:bg-ink/60"
     >
       <m.div
         initial={{ opacity: 0, scale: 0.94, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 420, damping: 30 }}
-        className="rounded-card border border-dark/15 bg-card p-5 text-dark shadow-pin sm:p-6"
+        className="rounded-card border border-edge/15 bg-card p-5 text-dark shadow-pin sm:p-6"
       >
-        <h2 id="confirm-title" className={`font-display text-h3 font-bold ${danger ? "text-danger" : "text-maroon"}`}>{options.title}</h2>
+        <h2 id="confirm-title" className={`font-display text-h3 font-bold ${danger ? "text-danger" : "text-maroon-ink"}`}>{options.title}</h2>
         <p id="confirm-message" className="mt-2 text-sm leading-relaxed text-muted">{options.message}</p>
         <div className="mt-5 flex flex-col-reverse gap-2 border-t-2 border-dashed border-line pt-4 sm:flex-row sm:justify-end">
           <Button variant="outline" size="sm" autoFocus onClick={() => onAnswer(false)}>{options.cancelLabel ?? "Go back"}</Button>
@@ -99,7 +99,7 @@ function ConfirmDialog({ options, onAnswer }: { options: ConfirmOptions; onAnswe
 const TONE = {
   success: { icon: CheckCircle2, bar: "bg-success", color: "text-success" },
   error: { icon: TriangleAlert, bar: "bg-danger", color: "text-danger" },
-  info: { icon: Info, bar: "bg-maroon", color: "text-maroon" },
+  info: { icon: Info, bar: "bg-maroon", color: "text-maroon-ink" },
 } as const;
 
 function Toaster({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id: number) => void }) {
@@ -123,7 +123,7 @@ function Toaster({ toasts, onDismiss }: { toasts: Toast[]; onDismiss: (id: numbe
               dragConstraints={{ left: 0, right: 0 }}
               dragElastic={0.6}
               onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 80) onDismiss(item.id); }}
-              className="pointer-events-auto relative flex w-full max-w-sm cursor-grab items-start gap-3 overflow-hidden rounded-control border border-dark/15 bg-card py-3 pl-4 pr-2 text-dark shadow-pin-sm active:cursor-grabbing"
+              className="pointer-events-auto relative flex w-full max-w-sm cursor-grab items-start gap-3 overflow-hidden rounded-control border border-edge/15 bg-card py-3 pl-4 pr-2 text-dark shadow-pin-sm active:cursor-grabbing"
             >
               <span aria-hidden className={`absolute inset-y-0 left-0 w-1.5 ${tone.bar}`} />
               <Icon aria-hidden className={`mt-0.5 h-4 w-4 shrink-0 ${tone.color}`} />

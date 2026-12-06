@@ -19,7 +19,7 @@ export function LegalPageShell({
         <div className="mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-maroon hover:text-maroon-dark transition"
+            className="inline-flex items-center gap-2 text-sm font-medium text-maroon-ink hover:text-maroon-dark transition"
           >
             ← Back to Home
           </Link>
@@ -43,19 +43,19 @@ export function LegalPageShell({
         </article>
 
         <div className="mt-10 flex flex-wrap gap-4 text-sm">
-          <Link href="/terms" className="font-medium text-maroon hover:underline">
+          <Link href="/terms" className="font-medium text-maroon-ink hover:underline">
             Terms & Conditions
           </Link>
           <span className="text-subtle">•</span>
-          <Link href="/runner-terms" className="font-medium text-maroon hover:underline">
+          <Link href="/runner-terms" className="font-medium text-maroon-ink hover:underline">
             Runner Terms
           </Link>
           <span className="text-subtle">•</span>
-          <Link href="/privacy" className="font-medium text-maroon hover:underline">
+          <Link href="/privacy" className="font-medium text-maroon-ink hover:underline">
             Privacy Policy
           </Link>
           <span className="text-subtle">•</span>
-          <Link href="/" className="font-medium text-maroon hover:underline">
+          <Link href="/" className="font-medium text-maroon-ink hover:underline">
             Home
           </Link>
         </div>

@@ -34,10 +34,10 @@ export default async function PostQuestLayout({ children }: { children: React.Re
         className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm sm:p-8"
         aria-labelledby="post-locked-heading"
       >
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-maroon">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-maroon-ink">
           <Icon className="h-8 w-8" aria-hidden="true" />
         </div>
-        <h1 id="post-locked-heading" className="mt-5 font-display text-2xl font-extrabold text-maroon">
+        <h1 id="post-locked-heading" className="mt-5 font-display text-2xl font-extrabold text-maroon-ink">
           Posting Needs a Verified ID
         </h1>
         <p className="mx-auto mt-3 max-w-md font-sans text-sm leading-[21px] text-muted">{notice.text}</p>

@@ -29,6 +29,12 @@
   --color-paper-2: #efe7d6;
   --color-card: #fffdf8;
   --color-ink: #1b1416;
+  /* Fixed tones that never flip in dark mode: paper/vellum text on maroon, ink on gold. */
+  --color-paper: #f7f1e4;
+  --color-vellum: #f6ecc8;
+  /* Themeable roles: card borders and pin shadows, and maroon used as TEXT. */
+  --color-edge: #1b1416;
+  --color-maroon-ink: #7a1f32;
   --color-line: #e8e7e3;
   --color-maroon-wash: #fdf0f2;
   --color-success: #1f7a4c;
@@ -37,9 +43,10 @@
   --color-danger-bg: #fdecec;
 
   /* One name per font: display for headings, sans for body/UI, mono for numbers. */
-  --font-sans: var(--font-hanken-face), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage-face), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-face), ui-monospace, "Cascadia Mono", monospace;
+  --font-sans: var(--font-ronzino-face), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-zodiak-face), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-compagnon-face), ui-monospace, "Cascadia Mono", monospace;
+  --font-hand: var(--font-hand-face), cursive;
 
   /* Type scale. 11px is the smallest text anywhere. Headings are fluid. */
   --text-2xs: 0.6875rem;
@@ -66,14 +73,46 @@
   --shadow-md: 0 8px 24px rgb(22 20 20 / 0.12);
   --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.3);
   --shadow-brand: 0 8px 18px rgb(122 31 50 / 0.22);
-  --shadow-pin: 4px 4px 0 #1b1416;
-  --shadow-pin-sm: 3px 3px 0 #1b1416;
+  --shadow-pin: 4px 4px 0 var(--color-edge);
+  --shadow-pin-sm: 3px 3px 0 var(--color-edge);
   --shadow-card: var(--shadow-sm);
   --shadow-glow: var(--shadow-brand);
   --shadow-red-glow: var(--shadow-lg);
 
   --radius-control: 0.75rem;
   --radius-card: 1rem;
+}
+
+/* =========================================================
+   MAROON NIGHT (dark mode)
+   Only inside the signed-in app: the landing, auth and legal pages keep paper.
+   ThemeScript sets data-theme on <html> before paint; the app shells carry
+   data-app-shell. Maroon fills, gold fills, paper/vellum and ink stay fixed.
+   ========================================================= */
+
+html[data-theme="dark"]:has([data-app-shell]) {
+  color-scheme: dark;
+  --color-cream: #171012;
+  --color-card: #241a1d;
+  --color-surface-2: #1e1517;
+  --color-paper-2: #1e1517;
+  --color-dark: #f3ead9;
+  --color-muted: #bfb3a8;
+  --color-subtle: #4a3c3f;
+  --color-border: #3a2c30;
+  --color-line: #33262a;
+  --color-field: #7d716c;
+  --color-parchment: #3a2f17;
+  --color-gold-ink: #e8c25a;
+  --color-gold-star: #e0b33a;
+  --color-gold-deep: #e0b33a;
+  --color-maroon-wash: #3b1c24;
+  --color-maroon-ink: #f0909f;
+  --color-success: #5bd39a;
+  --color-success-bg: #14301f;
+  --color-danger: #ff7a6b;
+  --color-danger-bg: #3a1714;
+  --color-edge: #050304;
 }
 
 /* =========================================================
@@ -155,13 +194,13 @@
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 rounded-control px-5 py-3.5
       font-semibold text-md min-h-[48px];
-    border: 1.5px solid var(--color-dark);
+    border: 1.5px solid var(--color-edge);
     box-shadow: var(--shadow-pin-sm);
     transition: transform 120ms cubic-bezier(0.3, 0.7, 0.3, 1), box-shadow 120ms cubic-bezier(0.3, 0.7, 0.3, 1), background-color 150ms ease;
   }
 
   .btn-primary {
-    color: var(--color-cream);
+    color: var(--color-paper);
     background-color: var(--color-maroon);
   }
 
@@ -204,16 +243,15 @@
   /* A paper note pinned to the board. */
   .card-surface {
     @apply rounded-card bg-card;
-    border: 1.5px solid var(--color-dark);
+    border: 1.5px solid var(--color-edge);
     box-shadow: var(--shadow-pin);
   }
 
-  .badge-gold {
-    @apply inline-flex items-center gap-1 rounded-md border px-2 py-0.5
-      text-2xs font-bold uppercase tracking-[0.08em];
-    color: var(--color-gold-ink);
-    background-color: var(--color-parchment);
-    border-color: rgb(201 162 39 / 0.4);
+  /* Label-maker tape: swallowtail ends, embossed letters. See <LabelTape>. */
+  .label-tape {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 50%, 100% 100%, 0 100%, 6px 50%);
+    text-shadow: 0 1px 0 rgb(0 0 0 / 0.4);
+    filter: drop-shadow(1.5px 2px 0 rgb(27 20 22 / 0.25));
   }
 
   /* Quest cards are ticket stubs: paper, ink border, pinned shadow. Hover
@@ -223,7 +261,7 @@
     position: relative;
     padding: var(--ticket-pad);
     border-radius: var(--radius-card);
-    border: 1.5px solid var(--color-dark);
+    border: 1.5px solid var(--color-edge);
     background-color: var(--color-card);
     box-shadow: var(--shadow-pin);
     transition: transform 150ms ease, box-shadow 150ms ease;
@@ -238,14 +276,14 @@
   @media (hover: hover) {
     .ticket:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0 var(--color-dark);
+      box-shadow: 6px 6px 0 var(--color-edge);
     }
   }
 
   /* The tear line: a dashed rule with a punched notch at each edge. */
   .perforation {
     position: relative;
-    border-top: 2px dashed rgb(22 20 20 / 0.18);
+    border-top: 2px dashed color-mix(in srgb, var(--color-dark) 18%, transparent);
   }
 
   .perforation::before,
@@ -257,7 +295,7 @@
     height: 16px;
     border-radius: 9999px;
     background-color: var(--color-cream);
-    box-shadow: inset 0 0 0 1.5px var(--color-dark);
+    box-shadow: inset 0 0 0 1.5px var(--color-edge);
   }
 
   .perforation::before {
@@ -653,21 +691,48 @@ select:focus-visible {
 
 .hd {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 78;
-  font-weight: 800;
-  letter-spacing: -0.012em;
-  word-spacing: 0.08em;
-  line-height: 0.9;
-  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
 }
 
+/* The accent word: Zodiak Black Italic. */
 .lt {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 100;
-  font-weight: 200;
-  letter-spacing: -0.04em;
-  text-transform: none;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.03em;
 }
+
+/* Riso print: a gold pass sits just under the ink pass, nudged by --rx / --ry
+   (the cursor slides it, like a sheet fed through the press slightly crooked). */
+.riso-text {
+  text-shadow: var(--rx, 4px) var(--ry, 3px) 0 var(--color-gold);
+  transition: text-shadow 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Handwriting: Compagnon's cursive style, for small notes on the board only. */
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  color: var(--color-maroon-ink);
+}
+
+/* Typed text: Compagnon types itself in, with a caret (see TypedText). */
+.typing::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: caret-blink 700ms steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .riso-text { transition: none; } .typing::after { animation: none; } }
 
 .grid-paper {
   background-image:
@@ -687,6 +752,17 @@ select:focus-visible {
 .line-mask { display: block; overflow: hidden; padding: 0.04em 0.06em 0.1em; margin: -0.04em -0.06em -0.1em; }
 .line-mask > span { display: block; transform: translateY(110%); animation: line-rise 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: var(--d, 0ms); }
 @keyframes line-rise { to { transform: translateY(0); } }
+
+/* Page morphing: a quest card opens into its page (React <ViewTransition>, see QuestMorph). */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-image-pair(.morph) { animation-name: morph-settle; }
+@keyframes morph-settle { 40% { filter: blur(2px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
 
 /* The gold pen stroke draws itself under the emphasised word. */
 .pen { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pen-draw 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; animation-delay: var(--d, 1000ms); }
@@ -714,7 +790,7 @@ select:focus-visible {
   overflow: hidden;
   isolation: isolate;
   background: var(--color-card);
-  border: 1.5px solid var(--color-dark);
+  border: 1.5px solid var(--color-edge);
   box-shadow: var(--shadow-pin-sm);
 }
 
@@ -739,7 +815,7 @@ select:focus-visible {
 /* Tickets on the landing lift and straighten on hover. */
 .note-card { transition: transform 220ms cubic-bezier(0.3, 0.7, 0.3, 1), box-shadow 220ms cubic-bezier(0.3, 0.7, 0.3, 1); }
 @media (hover: hover) {
-  .note-card:hover { transform: translate(-3px, -4px) rotate(0deg) !important; box-shadow: 8px 8px 0 var(--color-dark); }
+  .note-card:hover { transform: translate(-3px, -4px) rotate(0deg) !important; box-shadow: 8px 8px 0 var(--color-edge); }
 }
 
 @keyframes pin-drop {
@@ -759,3 +835,102 @@ select:focus-visible {
   .paper-shine::after { display: none; }
   .pin-drop { animation: none; }
 }
+
+/* =========================================================
+   3D + DEMO: tilt cards, the extruded hero pin, demo stage
+   ========================================================= */
+
+.tilt-card {
+  position: relative;
+  transform: perspective(800px) rotate(var(--rot, 0deg)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 220ms cubic-bezier(0.3, 0.7, 0.3, 1), box-shadow 220ms ease;
+  will-change: transform;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(224 179 58 / 0.34), transparent 58%);
+  transition: opacity 200ms ease;
+}
+
+.tilt-card[data-on="1"] .tilt-glare { opacity: 1; }
+
+/* The hero pin: tilts with the cursor, sinks and spins as the hero scrolls away. */
+.pin3d {
+  display: block;
+  transform-style: preserve-3d;
+  transform:
+    rotateX(calc(var(--my, 0) * -24deg))
+    rotateY(calc(var(--mx, 0) * 30deg))
+    translate3d(0, calc(var(--sp, 0) * 120px), 0)
+    rotateZ(calc(var(--sp, 0) * 55deg))
+    scale(calc(1 - var(--sp, 0) * 0.3));
+  transition: transform 340ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.pin3d-float { animation: float 5.5s ease-in-out infinite; transform-style: preserve-3d; }
+.pin3d-slam { transform-style: preserve-3d; animation: pin-slam 620ms cubic-bezier(0.3, 0.7, 0.3, 1); }
+@keyframes pin-slam {
+  0% { transform: translateZ(170px) scale(1.25); }
+  52% { transform: translateZ(-14px) scale(0.93); }
+  76% { transform: translateZ(14px) scale(1.02); }
+  100% { transform: translateZ(0) scale(1); }
+}
+
+.pin-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40%;
+  height: 40%;
+  border: 3px solid var(--color-gold);
+  border-radius: 9999px;
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+  animation: pin-ripple 700ms ease-out 180ms;
+}
+@keyframes pin-ripple {
+  0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.6); }
+}
+
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes caret { 50% { border-color: transparent; } }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes ring-pulse { 0% { box-shadow: 0 0 0 0 rgb(224 179 58 / 0.7); } 100% { box-shadow: 0 0 0 14px rgb(224 179 58 / 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card { transform: rotate(var(--rot, 0deg)); }
+  .pin3d { transform: none; }
+  .pin3d-float, .pin3d-slam, .pin-ripple { animation: none; }
+}
+
+
+/* ── Live map (MapLibre) ───────────────────────────────────────────── */
+.qg-map .maplibregl-ctrl-group { border: 1.5px solid var(--color-edge); border-radius: 10px; box-shadow: var(--shadow-pin-sm); background: #fffdf6; }
+.qg-map .maplibregl-ctrl-group button { background-color: #fffdf6; }
+.qg-map .maplibregl-ctrl-attrib { font-size: 10px; background: rgb(255 253 246 / 0.85); }
+.qg-map .ml { white-space: nowrap; pointer-events: none; font-family: var(--font-mono), monospace; text-shadow: 0 0 3px #f7f1e4, 0 0 3px #f7f1e4, 0 0 2px #f7f1e4; }
+.qg-map .ml-place { font-size: 10px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; color: #2a2224; }
+.qg-map .ml-gate { color: #7a1f32; }
+.qg-map .ml-road { font-size: 10px; color: #7a7066; letter-spacing: 0.03em; }
+.qg-map .ml-water { font-size: 10px; font-style: italic; color: #3f7da0; }
+.qg-map .ml-near { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 500; color: #2a2224; }
+.qg-map .ml-near::before { content: ""; width: 9px; height: 9px; background: var(--color-gold); border: 1.5px solid #1b1416; transform: rotate(45deg); }
+.qg-map [data-z="far"] .ml-place, .qg-map [data-z="mid"] .ml-place, .qg-map [data-z="far"] .ml-minor { display: none; }
+.qg-map .qg-runner { position: relative; width: 0; height: 0; }
+.qg-map .qg-runner .cone { max-width: none; position: absolute; left: -80px; top: -80px; width: 160px; height: 160px; transition: transform 900ms cubic-bezier(.2,.8,.2,1), opacity 300ms; transform-origin: 80px 80px; }
+.qg-map .qg-runner .pulse { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 9999px; background: #7a1f32; opacity: .3; animation: runner-pulse 2s ease-out infinite; }
+.qg-map .qg-runner .dot { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 9999px; background: #7a1f32; border: 3px solid #fffdf6; box-shadow: 0 1px 4px rgb(0 0 0 / .35); }
+.qg-map .qg-runner .tag { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); padding: 1px 7px; background: #1b1416; color: #f7f1e4; font: 500 10px var(--font-mono), monospace; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.qg-map .qg-runner.is-stale { opacity: .55; }
+.qg-map .qg-runner.is-stale .pulse { animation: none; opacity: 0; }
+@keyframes runner-pulse { 0% { transform: scale(.5); opacity: .45; } 100% { transform: scale(2.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .qg-map .qg-runner .pulse { animation: none; } .qg-map .qg-runner .cone { transition: none; } }
+.qg-map .qg-dest { width: 18px; height: 18px; border-radius: 9999px; background: var(--color-gold); border: 2.5px solid #1b1416; box-shadow: 0 0 0 5px rgb(224 179 58 / .35); }

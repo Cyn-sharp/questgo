@@ -31,5 +31,5 @@ export function questNextStep(quest: ProgressQuest, requester: boolean) {
   if (quest.workflowVersion === 2 && quest.status === "in_progress" && !quest.committedAt) return requester ? "Confirm vendor payment or approve the runner’s quoted cost before they commit work." : "Check funding below, then record the purchase or collection commitment before proceeding.";
   if (quest.completionRequestedAt && quest.paymentReceivedAt) return requester ? "The runner acknowledged payment. Show your handover QR below to finish." : "Scan the requester’s handover QR code below to complete the quest.";
   if (quest.completionRequestedAt) return requester ? "Check that you received the item or service, pay the runner, then show your handover QR below." : "Scan the requester’s handover QR code after receiving payment to complete the quest.";
-  return requester ? "Your runner is working on the quest. Use chat for updates and wait until they mark it ready." : "Complete the task and arrange the handover in chat. Tap Mark Work Ready when it is ready.";
+  return requester ? "Your runner is working on the quest. Use chat for updates and wait until they mark it ready." : "Complete the task and arrange the handover in chat. Tap Ready for Handover when it is ready.";
 }

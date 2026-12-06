@@ -11,7 +11,7 @@ export function SegmentedControl<T extends string>({ label, options, value, onCh
   className?: string;
 }) {
   return (
-    <div role="group" aria-label={label} className={cn("inline-flex max-w-full overflow-x-auto rounded-xl border-[1.5px] border-dark bg-card p-1 scrollbar-hide", className)}>
+    <div role="group" aria-label={label} className={cn("inline-flex max-w-full overflow-x-auto rounded-xl border-[1.5px] border-edge bg-card p-1 scrollbar-hide", className)}>
       {options.map((option) => {
         const selected = option.value === value;
         return (
@@ -23,13 +23,13 @@ export function SegmentedControl<T extends string>({ label, options, value, onCh
             className={cn(
               "inline-flex h-9 shrink-0 items-center gap-2 rounded-lg px-3.5 text-ui font-semibold transition-colors",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
-              selected ? "bg-maroon text-cream" : "text-dark hover:bg-cream",
+              selected ? "bg-maroon text-paper" : "text-dark hover:bg-cream",
             )}
           >
             {option.label}
             {option.count !== undefined && (
               <span className={cn("min-w-5 rounded-full px-1.5 text-center text-xs font-bold tabular-nums leading-5",
-                selected ? "bg-gold text-dark" : "bg-cream text-muted")}>
+                selected ? "bg-gold text-ink" : "bg-cream text-muted")}>
                 {option.count}
               </span>
             )}

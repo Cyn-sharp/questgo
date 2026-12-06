@@ -18,13 +18,13 @@ export const SafetyChecklist = () => {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="safety" aria-labelledby="safety-checklist-title" className="border-b-[1.5px] border-dark bg-paper-2 px-4 py-20 sm:px-6 md:px-12 md:py-28">
+    <section id="safety" aria-labelledby="safety-checklist-title" className="border-b-[1.5px] border-edge bg-paper-2 px-4 py-20 sm:px-6 md:px-12 md:py-28">
       <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-12">
         <ScrollReveal className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-maroon">The checklist</p>
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-maroon-ink">The checklist</p>
             <h2 id="safety-checklist-title" className="hd mt-3 text-dark" style={{ fontSize: "clamp(2.8rem, 7vw, 6rem)" }}>
-              Campus <span className="lt text-maroon" style={{ fontSize: "1.04em" }}>safety</span> first
+              Campus <span className="lt text-maroon-ink" style={{ fontSize: "1.04em" }}>safety</span> first
             </h2>
             <p className="mt-5 max-w-sm text-md leading-relaxed text-muted">Multiple layers of verification and transparency. Tap a line to see how it works.</p>
           </div>
@@ -40,18 +40,18 @@ export const SafetyChecklist = () => {
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? null : index)}
                   onMouseEnter={() => window.matchMedia("(hover: hover)").matches && setOpen(index)}
-                  className={`group flex w-full items-start gap-4 rounded-xl border-[1.5px] border-dark px-4 py-4 text-left transition-[background-color,box-shadow,transform] duration-200 ${isOpen ? "bg-maroon text-cream shadow-pin" : "bg-card text-dark shadow-pin-sm hover:-translate-y-px"}`}
+                  className={`group flex w-full items-start gap-4 rounded-xl border-[1.5px] border-edge px-4 py-4 text-left transition-[background-color,box-shadow,transform] duration-200 ${isOpen ? "bg-maroon text-paper shadow-pin" : "bg-card text-dark shadow-pin-sm hover:-translate-y-px"}`}
                 >
-                  <span className={`mt-0.5 font-mono text-sm font-medium ${isOpen ? "text-gold" : "text-maroon"}`}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={`mt-0.5 font-mono text-sm font-medium ${isOpen ? "text-gold" : "text-maroon-ink"}`}>{String(index + 1).padStart(2, "0")}</span>
                   <span className="flex-1">
                     <span className="block text-md font-bold leading-snug">{check.title}</span>
                     <span className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                       <span className="overflow-hidden">
-                        <span className="mt-2 block text-sm leading-relaxed text-cream/90">{check.description}</span>
+                        <span className="mt-2 block text-sm leading-relaxed text-paper/90">{check.description}</span>
                       </span>
                     </span>
                   </span>
-                  <span aria-hidden className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-[1.5px] border-dark text-sm font-bold transition-transform duration-300 ${isOpen ? "rotate-45 bg-gold text-dark" : "bg-cream text-dark"}`}>+</span>
+                  <span aria-hidden className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-[1.5px] border-edge text-sm font-bold transition-transform duration-300 ${isOpen ? "rotate-45 bg-gold text-ink" : "bg-cream text-ink"}`}>+</span>
                 </button>
               </li>
             );

@@ -18,7 +18,7 @@ export function useQuest(id: string) {
   }, [user, id, key]);
   return { user, quest: state?.key === key ? state.quest : null,
     loading: authLoading || Boolean(user && id && state?.key !== key),
-    error: !id ? "Select a quest from My Requests or the marketplace." : state?.key === key ? state.error : "" };
+    error: !id ? "Select a quest from My Quests or Find Quests." : state?.key === key ? state.error : "" };
 }
 
 export function useMyQuests() {
@@ -93,7 +93,8 @@ export function useAvailableQuests() {
   }, [user, attempt]);
   const current = state?.uid === user?.uid ? state : undefined;
   const hidden = new Set(blocked.map((entry) => entry.id));
-  return { records: (current?.records ?? []).filter((quest) => !hidden.has(quest.requesterId)), isLoading: authLoading || Boolean(user && !current),
+  // Your own quest is not an offer to you: it lives under My Quests, not on the board of quests to take.
+  return { records: (current?.records ?? []).filter((quest) => !hidden.has(quest.requesterId) && quest.requesterId !== user?.uid), isLoading: authLoading || Boolean(user && !current),
     hasError: current?.error ?? false, retry: () => setAttempt((value) => value + 1) };
 }
 

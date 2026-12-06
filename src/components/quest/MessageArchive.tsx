@@ -54,7 +54,7 @@ function ArchiveRecords({ uid, field }: { uid: string; field: string }) {
     <div className="space-y-3">{records.map((quest) => <article key={quest.id} className="rounded-xl bg-surface-2 p-5 text-muted">
       <div className="flex flex-wrap justify-between gap-2"><h2 className="font-bold">{quest.title}</h2><span className="text-sm capitalize">{quest.status} · Read-only</span></div>
       <p className="my-2 text-sm">{field === "requesterId" ? `Runner: ${quest.runnerName || "No runner assigned"}` : `Requester: ${quest.requesterName || "Requester"}`}</p>
-      {quest.questRunnerId ? <Link href={`/messenger?id=${encodeURIComponent(quest.id)}`} className="text-maroon underline">Read conversation</Link> : <p className="text-sm">Cancelled before a runner accepted. No conversation.</p>}
+      {quest.questRunnerId ? <Link href={`/messenger?id=${encodeURIComponent(quest.id)}`} className="text-maroon-ink underline">Read conversation</Link> : <p className="text-sm">Cancelled before a runner accepted. No conversation.</p>}
     </article>)}</div>
     {!loading && !error && !records.length && <p>No archived quests yet.</p>}
     {error && <p role="alert" className="mt-4">{error}</p>}

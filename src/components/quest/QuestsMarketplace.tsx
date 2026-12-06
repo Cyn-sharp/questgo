@@ -1,5 +1,6 @@
 "use client";
 
+import { holdQuestMorph } from "@/lib/quest-morph";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, m } from "framer-motion";
@@ -22,6 +23,8 @@ import { useMinimumLoading } from "@/hooks/useMinimumLoading";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { Money } from "@/components/ui/Money";
 import { MascotEmpty } from "@/components/ui/MascotEmpty";
+import { QuestMorph } from "@/components/ui/QuestMorph";
+import { LabelTape } from "@/components/ui/LabelTape";
 
 /* ─────────────────────────────────────────────────────────
    SCROLL REVEAL UTILITY
@@ -64,7 +67,7 @@ function formatTimeLeft(expiresAt: number): string {
 }
 
 function formatPreferredTime(value: string): string {
-  return value || "Not specified";
+  return value || "Time: agree in Messenger";
 }
 
 function toDisplayQuest(quest: FirestoreQuest): Quest | null {
@@ -97,6 +100,7 @@ function toDisplayQuest(quest: FirestoreQuest): Quest | null {
 ───────────────────────────────────────────────────────── */
 function QuestCard({ quest }: { quest: Quest }) {
   return (
+    <QuestMorph id={quest.id}>
     <article
       className="group ticket h-full flex flex-col"
     >
@@ -104,12 +108,12 @@ function QuestCard({ quest }: { quest: Quest }) {
         {/* Header */}
         <div className="flex justify-between items-center mb-3 sm:mb-4">
           <span
-            className="bg-maroon-wash text-maroon text-xs sm:text-xs font-bold px-2.5 py-1 rounded-md tracking-wide uppercase"
+            className="bg-maroon-wash text-maroon-ink text-xs sm:text-xs font-bold px-2.5 py-1 rounded-md tracking-wide uppercase"
           >
             {quest.category}
           </span>
           <div
-            className="flex items-center text-maroon text-xs sm:text-sm font-semibold gap-1.5"
+            className="flex items-center text-maroon-ink text-xs sm:text-sm font-semibold gap-1.5"
           >
             <Clock className="w-3.5 h-3.5" />
             <span className="font-mono tabular-nums">{quest.timeLeft}</span>
@@ -132,7 +136,7 @@ function QuestCard({ quest }: { quest: Quest }) {
           </span>
         </div>
 
-        <p className="mb-4 text-sm text-maroon">{quest.fundingLabel}<br />{quest.upfront === null ? "Upfront cost not recorded" : quest.upfront === 0 ? "₱0 upfront — earn without advancing money" : "Advance up to " + money(quest.upfront)}</p>
+        <p className="mb-4 text-sm text-maroon-ink">{quest.fundingLabel}<br />{quest.upfront === null ? "Upfront cost not recorded" : quest.upfront === 0 ? "₱0 upfront — earn without advancing money" : "Advance up to " + money(quest.upfront)}</p>
         {/* Location & Details */}
         <div className="flex flex-col gap-2 text-xs sm:text-xs text-muted mb-4 sm:mb-5 flex-grow">
           <div className="flex items-center gap-1.5">
@@ -157,12 +161,13 @@ function QuestCard({ quest }: { quest: Quest }) {
 
         {/* Footer */}
         <div className="flex items-center justify-between gap-2 mt-auto pt-3 sm:pt-4 perforation">
-          <span className="badge-gold gap-1 text-xs sm:text-xs">
+          <LabelTape tone="gold" tilt={-1.5}>
             <CheckCircle2 className="w-3 h-3" />
-            CIT-U VERIFIED
-          </span>
+            CIT-U verified
+          </LabelTape>
           <Link
             href={`/quests/viewquest?id=${encodeURIComponent(quest.id)}`}
+            onClick={() => holdQuestMorph(quest.id)}
             className="inline-flex min-h-11 items-center bg-maroon text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 rounded-lg transition-surface duration-300 active:scale-95"
           >
             View Quest
@@ -170,6 +175,7 @@ function QuestCard({ quest }: { quest: Quest }) {
         </div>
       </div>
     </article>
+    </QuestMorph>
   );
 }
 
@@ -210,14 +216,14 @@ export function QuestsMarketplace() {
         <ScrollReveal>
           <PageHeader
             eyebrow="Find a quest"
-            title="Campus Quest Marketplace"
+            title="Find Quests"
             description="Browse and claim quick tasks posted by other Wildcats. Quests stay open for 30 minutes."
           />
         </ScrollReveal>
 
         {/* Search & Category Filter Card */}
         <ScrollReveal delayMs={80}>
-          <div className="rounded-card border-[1.5px] border-dark bg-card p-4 sm:p-5 mb-6 sm:mb-8 shadow-pin">
+          <div className="rounded-card border-[1.5px] border-edge bg-card p-4 sm:p-5 mb-6 sm:mb-8 shadow-pin">
             {/* Search Input */}
             <div className="relative mb-4">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted/80" />
@@ -241,7 +247,7 @@ export function QuestsMarketplace() {
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`px-4 min-h-11 rounded-full text-xs sm:text-sm font-semibold transition-surface duration-300 active:scale-95 ${ isActive ? "bg-maroon text-white border-[1.5px] border-dark shadow-pin-sm" : "bg-card text-muted border border-border hover:border-maroon hover:text-maroon" }`}
+                    className={`px-4 min-h-11 rounded-full text-xs sm:text-sm font-semibold transition-surface duration-300 active:scale-95 ${ isActive ? "bg-maroon text-white border-[1.5px] border-edge shadow-pin-sm" : "bg-card text-muted border border-border hover:border-maroon hover:text-maroon-ink" }`}
                   >
                     {cat}
                   </button>
@@ -255,7 +261,7 @@ export function QuestsMarketplace() {
         {isLoading ? (
           <QuestGridSkeleton count={6} withDescription />
         ) : hasError ? (
-          <div className="rounded-card border-[1.5px] border-dark bg-card p-10 text-center shadow-pin">
+          <div className="rounded-card border-[1.5px] border-edge bg-card p-10 text-center shadow-pin">
             <p className="text-base sm:text-lg font-bold text-dark mb-2">
               Unable to load quests right now.
             </p>
@@ -263,7 +269,7 @@ export function QuestsMarketplace() {
             <button
               type="button"
               onClick={() => void loadQuests()}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold active:scale-95 transition-surface border-[1.5px] border-dark shadow-pin-sm"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold active:scale-95 transition-surface border-[1.5px] border-edge shadow-pin-sm"
             >
               Try again
             </button>

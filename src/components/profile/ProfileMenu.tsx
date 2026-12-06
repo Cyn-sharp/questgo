@@ -11,10 +11,10 @@ const ID_STATUS_TEXT = {
 } as const;
 
 const ITEMS: { id: string; title: string; description: string; href: string; icon: LucideIcon; tone: string }[] = [
-  { id: "verification", title: "Verification", description: "Check your CIT-U ID status", href: "/profile/verification", icon: ShieldCheck, tone: "bg-maroon-wash text-maroon" },
+  { id: "verification", title: "Verification", description: "Check your CIT-U ID status", href: "/profile/verification", icon: ShieldCheck, tone: "bg-maroon-wash text-maroon-ink" },
   { id: "history", title: "Message Archive", description: "Read past completed and cancelled conversations", href: "/profile/archive", icon: History, tone: "bg-parchment text-gold-ink" },
   { id: "wallet", title: "Quest Wallet", description: "Your completed earnings and payouts", href: "/profile/wallet", icon: Wallet, tone: "bg-parchment text-gold-ink" },
-  { id: "safety", title: "Safety Center", description: "Rules, public meet-ups and code of conduct", href: "/safety", icon: LifeBuoy, tone: "bg-maroon-wash text-maroon" },
+  { id: "safety", title: "Safety Center", description: "Rules, public meet-ups and code of conduct", href: "/safety", icon: LifeBuoy, tone: "bg-maroon-wash text-maroon-ink" },
   { id: "notifications", title: "Notifications", description: "Chat and quest alerts", href: "/notifications", icon: Bell, tone: "bg-surface-2 text-muted" },
   { id: "settings", title: "Settings", description: "Password and notification settings", href: "/profile/settings", icon: Settings, tone: "bg-surface-2 text-muted" },
 ];
@@ -28,7 +28,7 @@ export function ProfileMenu({ idStatus, signingOut, signOutError, onSignOut }: {
   idStatus: keyof typeof ID_STATUS_TEXT; signingOut: boolean; signOutError: string; onSignOut: () => void;
 }) {
   return (
-    <nav aria-label="Profile" className="overflow-hidden rounded-card border-[1.5px] border-dark bg-card shadow-pin">
+    <nav aria-label="Profile" className="overflow-hidden rounded-card border-[1.5px] border-edge bg-card shadow-pin">
       <ul className="divide-y divide-line">
         {ITEMS.map((item) => {
           const Icon = item.icon;
@@ -37,10 +37,10 @@ export function ProfileMenu({ idStatus, signingOut, signOutError, onSignOut }: {
               <Link href={item.href} className={`${row} hover:bg-cream`}>
                 <span className={`${tile} ${item.tone}`}><Icon aria-hidden className="h-5 w-5" /></span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-bold text-dark transition-colors group-hover:text-maroon">{item.title}</span>
+                  <span className="block font-bold text-dark transition-colors group-hover:text-maroon-ink">{item.title}</span>
                   <span className="block truncate text-sm text-muted">{item.id === "verification" ? ID_STATUS_TEXT[idStatus] : item.description}</span>
                 </span>
-                <ChevronRight aria-hidden className={`${chevron} group-hover:text-maroon`} />
+                <ChevronRight aria-hidden className={`${chevron} group-hover:text-maroon-ink`} />
               </Link>
             </li>
           );

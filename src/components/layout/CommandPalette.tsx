@@ -92,16 +92,16 @@ function Palette({ onClose }: { onClose: () => void }) {
       aria-label="Jump to"
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => { if (event.target === dialog.current) onClose(); }}
-      className="mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-lg overflow-visible bg-transparent p-0 backdrop:bg-dark/60"
+      className="mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-lg overflow-visible bg-transparent p-0 backdrop:bg-ink/60"
     >
       <m.div
         initial={{ opacity: 0, y: -8, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 460, damping: 32 }}
-        className="overflow-hidden rounded-card border border-dark/15 bg-card text-dark shadow-pin"
+        className="overflow-hidden rounded-card border border-edge/15 bg-card text-dark shadow-pin"
       >
         <div className="group flex items-center gap-3 border-b-2 border-dashed border-line bg-surface-2/60 px-4 transition-colors focus-within:border-solid focus-within:border-maroon/40 focus-within:bg-card">
-          <Search aria-hidden className="h-4 w-4 shrink-0 text-muted transition-colors group-focus-within:text-maroon" />
+          <Search aria-hidden className="h-4 w-4 shrink-0 text-muted transition-colors group-focus-within:text-maroon-ink" />
           <input
             autoFocus
             value={text}
@@ -135,7 +135,7 @@ function Palette({ onClose }: { onClose: () => void }) {
                   aria-selected={active}
                   onMouseMove={() => setIndex(i)}
                   onClick={() => go(command)}
-                  className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-control px-3 text-sm ${active ? "bg-maroon-wash text-maroon" : "text-dark"}`}
+                  className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-control px-3 text-sm ${active ? "bg-maroon-wash text-maroon-ink" : "text-dark"}`}
                 >
                   <Icon aria-hidden className="h-4 w-4 shrink-0" />
                   <span className="min-w-0 flex-1 truncate font-semibold">{command.label}</span>

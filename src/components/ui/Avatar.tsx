@@ -27,7 +27,7 @@ export function Avatar({ name, src, size = 32, className }: { name: string; src?
     <span
       aria-hidden
       style={{ width: size, height: size, fontSize: Math.round(size * 0.38) }}
-      className={cn("inline-flex shrink-0 select-none items-center justify-center rounded-full bg-maroon font-display font-bold leading-none text-parchment", className)}
+      className={cn("inline-flex shrink-0 select-none items-center justify-center rounded-full bg-maroon font-display font-bold leading-none text-vellum", className)}
     >
       {initials(name)}
     </span>

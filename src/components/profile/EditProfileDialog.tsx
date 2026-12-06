@@ -42,7 +42,7 @@ export function EditProfileDialog({ name, course, onSave, onClose }: {
       aria-labelledby="edit-profile-title"
       onCancel={(event) => { event.preventDefault(); if (!saving) onClose(); }}
       onClick={(event) => { if (event.target === dialog.current && !saving) onClose(); }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md overflow-visible bg-transparent p-0 backdrop:bg-dark/60"
+      className="m-auto w-[calc(100%-2rem)] max-w-md overflow-visible bg-transparent p-0 backdrop:bg-ink/60"
     >
       <m.form
         onSubmit={submit}
@@ -50,9 +50,9 @@ export function EditProfileDialog({ name, course, onSave, onClose }: {
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 420, damping: 30 }}
-        className="rounded-card border border-dark/15 bg-card p-5 text-dark shadow-pin sm:p-6"
+        className="rounded-card border border-edge/15 bg-card p-5 text-dark shadow-pin sm:p-6"
       >
-        <h2 id="edit-profile-title" className="font-display text-h3 font-bold text-maroon">Edit profile</h2>
+        <h2 id="edit-profile-title" className="font-display text-h3 font-bold text-maroon-ink">Edit profile</h2>
         <p className="mt-1 text-sm text-muted">Runners and requesters see these on your quests.</p>
 
         <div className="mt-5 space-y-4">

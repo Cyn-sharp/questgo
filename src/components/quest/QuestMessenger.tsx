@@ -19,7 +19,7 @@ import { ConversationList } from "./messenger/ConversationList";
 import { MessageList } from "./messenger/MessageList";
 import { MessageComposer } from "./messenger/MessageComposer";
 
-const frame = "grid overflow-hidden rounded-card border-[1.5px] border-dark bg-card shadow-pin";
+const frame = "grid overflow-hidden rounded-card border-[1.5px] border-edge bg-card shadow-pin";
 
 export function QuestMessenger({ id }: { id: string }) {
   const { user } = useAuth();
@@ -34,7 +34,7 @@ export function QuestMessenger({ id }: { id: string }) {
         <div className={`${frame} min-h-[70dvh] lg:grid-cols-[320px_1fr]`}>
           {list("")}
           <div className="hidden flex-col items-center justify-center p-10 text-center lg:flex">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-parchment text-maroon">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-parchment text-maroon-ink">
               <MessageCircle size={26} aria-hidden />
             </div>
             <h1 className="mt-4 font-display text-h3 font-bold text-dark">Select a conversation</h1>
@@ -109,7 +109,7 @@ function ChatView({ quest, uid, sidebar, feed }: { quest: Quest; uid?: string; s
             </div>
             <div className="flex items-center gap-2">
               <StatusBadge status={quest.status} />
-              <Link href={`/quests/active?id=${encodeURIComponent(quest.id)}`} className="inline-flex min-h-11 items-center gap-1 rounded-control border border-line px-3 text-sm font-semibold text-maroon hover:bg-cream">
+              <Link href={`/quests/active?id=${encodeURIComponent(quest.id)}`} className="inline-flex min-h-11 items-center gap-1 rounded-control border border-line px-3 text-sm font-semibold text-maroon-ink hover:bg-cream">
                 Open quest <ExternalLink size={13} aria-hidden />
               </Link>
             </div>

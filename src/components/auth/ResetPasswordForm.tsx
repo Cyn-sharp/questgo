@@ -53,14 +53,14 @@ export function ResetPasswordForm({ code }: { code: string }) {
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-transparent p-4 sm:p-6">
-      <section className="w-full max-w-[420px] rounded-card border-[1.5px] border-dark bg-card p-6 shadow-pin sm:p-8">
+      <section className="w-full max-w-[420px] rounded-card border-[1.5px] border-edge bg-card p-6 shadow-pin sm:p-8">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/40 bg-cream text-gold-deep">
           <svg viewBox="0 0 32 32" className="h-7 w-7" fill="none" aria-hidden="true">
             <rect x="7" y="14" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.8" />
             <path d="M11 14V10a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
         </div>
-        <h1 className="mt-4 text-center font-display text-xl font-extrabold text-maroon sm:text-h3">
+        <h1 className="mt-4 text-center font-display text-xl font-extrabold text-maroon-ink sm:text-h3">
           Create a New Password
         </h1>
         <p className="mt-2 text-center font-sans text-xs leading-4 text-muted sm:text-ui">

@@ -39,9 +39,9 @@ export function Switch({ checked, onChange, label, description, disabled, id, ic
         aria-describedby={description ? `${id}-description` : undefined}
         disabled={disabled}
         onClick={(event) => { event.stopPropagation(); onChange(!checked); }}
-        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-50 ${checked ? "bg-maroon border-[1.5px] border-dark shadow-pin-sm" : "bg-subtle"}`}
+        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-50 ${checked ? "bg-maroon border-[1.5px] border-edge shadow-pin-sm" : "bg-subtle"}`}
       >
-        <span aria-hidden="true" className={`inline-block h-5 w-5 rounded-full bg-card shadow-md transition-transform duration-300 ${checked ? "translate-x-6" : "translate-x-1"}`} />
+        <span aria-hidden="true" className={`inline-block h-5 w-5 rounded-full bg-paper shadow-md transition-transform duration-300 ${checked ? "translate-x-6" : "translate-x-1"}`} />
       </button>
     </div>
   );

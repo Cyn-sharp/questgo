@@ -44,8 +44,7 @@ export function Wordmark({ tone = "maroon", className }: { tone?: "maroon" | "pa
   const paper = tone === "paper";
   return (
     <span
-      className={cn("inline-flex items-center font-display text-[1.65rem] font-extrabold leading-none tracking-[-0.045em]", paper ? "text-dark" : "text-cream", className)}
-      style={{ fontVariationSettings: "'wdth' 85" }}
+      className={cn("inline-flex items-center font-display text-[1.6rem] font-black leading-none tracking-[-0.04em]", paper ? "text-dark" : "text-paper", className)}
     >
       questg
       <svg viewBox="0 0 40 40" className="ml-[0.03em] h-[0.8em] w-[0.8em]" fill="none" aria-hidden="true">

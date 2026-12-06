@@ -21,16 +21,16 @@ export function LoginWelcomeSection() {
           <span className="text-white">Welcome Back to </span>
           <span className="text-gold-bright">QuestGo.</span>
         </h1>
-        <p className="font-sans text-lg leading-relaxed text-cream">
+        <p className="font-sans text-lg leading-relaxed text-paper">
           Your next Quest is waiting. Hop on to resolve pending tasks, deliver favors, or post something you need completed today.
         </p>
       </section>
 
       <footer className="inline-flex flex-wrap items-center gap-3">
-        <span className="inline-flex items-center gap-1 rounded-full border border-parchment bg-cream px-2 py-1 font-sans text-xs font-semibold tracking-[0.06px] text-maroon">
+        <span className="inline-flex items-center gap-1 rounded-full border border-parchment bg-cream px-2 py-1 font-sans text-xs font-semibold tracking-[0.06px] text-maroon-ink">
           <span aria-hidden="true">&#10003;</span> CIT-U VERIFIED
         </span>
-        <p className="font-sans text-ui text-parchment">Safer peer-to-peer campus platform</p>
+        <p className="font-sans text-ui text-vellum">Safer peer-to-peer campus platform</p>
       </footer>
     </aside>
   );

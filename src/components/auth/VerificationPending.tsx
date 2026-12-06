@@ -7,6 +7,7 @@ import { auth } from "@/lib/auth/firebase";
 import { sendEmailVerification, signOut } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
 import { nextFromLocation } from "@/lib/auth/next-path";
+import { CircledWord } from "@/components/ui/CircledWord";
 
 type VerificationPendingProps = {
   email: string;
@@ -81,8 +82,8 @@ export function VerificationPending({ email }: VerificationPendingProps) {
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-transparent p-4 sm:p-6">
-      <section className="w-full max-w-[400px] rounded-card border-[1.5px] border-dark bg-card p-6 text-center shadow-pin sm:p-8">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-maroon">
+      <section className="w-full max-w-[400px] rounded-card border-[1.5px] border-edge bg-card p-6 text-center shadow-pin sm:p-8">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-maroon-ink">
           <svg viewBox="0 0 32 32" className="h-8 w-8" fill="none" aria-hidden="true">
             <rect x="4" y="8" width="24" height="17" rx="2" stroke="currentColor" strokeWidth="1.8" />
             <path
@@ -94,7 +95,7 @@ export function VerificationPending({ email }: VerificationPendingProps) {
             />
           </svg>
         </div>
-        <h1 className="mt-5 font-display text-xl font-extrabold text-maroon sm:text-h3">
+        <h1 className="mt-5 font-display text-xl font-extrabold text-maroon-ink sm:text-h3">
           Verify Your Email
         </h1>
         <p className="mt-2 font-sans text-xs leading-[16px] text-muted sm:text-ui">
@@ -103,9 +104,7 @@ export function VerificationPending({ email }: VerificationPendingProps) {
         <p className="mt-4 truncate rounded-lg bg-cream px-3 py-2.5 font-sans text-ui font-semibold text-dark">
           {email}
         </p>
-        <span className="mt-3 inline-flex rounded-full bg-cream px-2.5 py-1 font-sans text-xs font-bold uppercase tracking-[0.08em] text-gold-ink">
-          {isVerified ? "Verified" : "Verification pending"}
-        </span>
+        <CircledWord className="mt-3 text-gold-ink">{isVerified ? "Verified" : "Verification pending"}</CircledWord>
         <p className="mt-5 font-sans text-xs leading-[16px] text-muted sm:text-ui">
           Please check your email and click the verification link to activate your QuestGo account.
         </p>
@@ -113,19 +112,19 @@ export function VerificationPending({ email }: VerificationPendingProps) {
           type="button"
           onClick={resend}
           disabled={isSending || isVerified}
-          className="mt-5 h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white border-[1.5px] border-dark shadow-pin-sm transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+          className="mt-5 h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white border-[1.5px] border-edge shadow-pin-sm transition-surface hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
           {isSending ? "SENDING..." : "RESEND VERIFICATION EMAIL"}
         </button>
         <button
           type="button"
           onClick={continueToLogin}
-          className="mt-2 h-11 w-full rounded-lg border border-maroon font-sans text-xs font-semibold text-maroon transition-colors hover:bg-cream active:scale-[0.98]"
+          className="mt-2 h-11 w-full rounded-lg border border-maroon font-sans text-xs font-semibold text-maroon-ink transition-colors hover:bg-cream active:scale-[0.98]"
         >
           {isVerified ? "CONTINUE TO LOGIN" : "CHANGE EMAIL"}
         </button>
         {message ? (
-          <p role="status" className="mt-3 font-sans text-xs leading-4 text-maroon">
+          <p role="status" className="mt-3 font-sans text-xs leading-4 text-maroon-ink">
             {message}
           </p>
         ) : null}
@@ -134,7 +133,7 @@ export function VerificationPending({ email }: VerificationPendingProps) {
         </p>
         <Link
           href="/login"
-          className="mt-2 inline-block font-sans text-xs font-semibold text-maroon hover:underline"
+          className="mt-2 inline-block font-sans text-xs font-semibold text-maroon-ink hover:underline"
         >
           Back to Login
         </Link>

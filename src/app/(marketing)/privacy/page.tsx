@@ -41,6 +41,14 @@ export default function PrivacyPage() {
             status, locations indicated, rewards, ratings, and reports
           </li>
           <li>
+            <strong>Live location (runners):</strong> while you run a quest, your
+            phone&apos;s GPS position is shared with the requester of that quest so
+            they can see you on the map. Sharing starts when you accept a quest
+            and stops automatically when the quest is completed, cancelled or
+            expires, and the stored position is deleted. It is not used for
+            anything else and no one else can see it.
+          </li>
+          <li>
             <strong>Communications:</strong> in-app messages after quest acceptance
           </li>
           <li>

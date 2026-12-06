@@ -21,8 +21,8 @@ import { PostQuestSkeleton } from "@/components/skeletons/PageSkeletons";
 import { ReviewQuestDialogBody } from "@/components/quest/ReviewQuestDialogBody";
 import { useToast } from "@/components/providers/FeedbackProvider";
 import { basicErrors, fieldProblems, initialForm, printFileProblem, stepsDone, type FieldErrors, type FormState } from "@/lib/quests/post-form";
-import { FormProgress, Reveal } from "@/components/quest/post/parts";
-import { DetailsStep, FundingStep, LocationStep, PaymentStep, RewardStep, ScheduleStep, TaskStep } from "@/components/quest/post/sections";
+import { MoreOptions, Reveal } from "@/components/quest/post/parts";
+import { DetailsStep, FundingStep, LocationStep, ScheduleStep, TaskStep } from "@/components/quest/post/sections";
 import { PostQuestSummary } from "@/components/quest/post/PostQuestSummary";
 
 export default function PostQuestPage() {
@@ -103,10 +103,8 @@ export default function PostQuestPage() {
   const unlocked = firstUndone === -1 ? stepDone.length : firstUndone;
   if (unlocked > reached) setReached(unlocked);
   const shown = Math.max(reached, unlocked);
-  // Title and description count as one section in the progress bar.
-  const sectionDone = [stepDone[0] && stepDone[1], ...stepDone.slice(2)];
-  const firstOpen = sectionDone.indexOf(false);
-  const sectionsComplete = firstOpen === -1 ? 6 : firstOpen;
+  // Printing and Shopping always buy something, so "who pays" is asked up front; for the rest it sits under More options.
+  const fundingInline = ["Printing", "Shopping"].includes(form.category);
 
   function validate(): boolean {
     const next = basicErrors(form);
@@ -166,7 +164,7 @@ export default function PostQuestPage() {
       <div className="page-container py-10">
         <div className="card-surface mx-auto max-w-lg space-y-4 p-6 sm:p-8">
           <p className="text-2xs font-bold uppercase tracking-[0.14em] text-muted">One quest at a time</p>
-          <h1 className="font-display text-h2 font-bold text-maroon">You already have an active quest</h1>
+          <h1 className="font-display text-h2 font-bold text-maroon-ink">You already have an active quest</h1>
           <p className="font-semibold text-dark">{activeQuest.title}</p>
           <p className="text-sm text-muted">Complete or cancel your current quest before posting another. Unaccepted quests expire after 30 minutes.</p>
           <Link className="btn-primary" href={`/quests/active?id=${encodeURIComponent(activeQuest.id)}`}>Manage my quest</Link>
@@ -178,7 +176,7 @@ export default function PostQuestPage() {
     return (
       <div className="flex min-h-dvh items-center justify-center p-6">
         <div className="card-surface max-w-md p-8 text-center">
-          <AlertCircle className="mx-auto mb-4 h-12 w-12 text-maroon" aria-hidden />
+          <AlertCircle className="mx-auto mb-4 h-12 w-12 text-maroon-ink" aria-hidden />
           <h2 className="mb-2 font-display text-h3 font-bold text-dark">Access restricted</h2>
           <p className="mb-6 text-sm text-muted">You must be logged in with your verified CIT-U account to create a quest.</p>
           <Link href="/login" className="btn-primary w-full justify-center">Log in now</Link>
@@ -194,7 +192,7 @@ export default function PostQuestPage() {
 
   return (
     <div className="min-h-full bg-transparent">
-      <dialog ref={dialog} onCancel={(event) => { if (submitting) event.preventDefault(); else setReview(false); }} aria-labelledby="review-title" className="m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto overscroll-contain rounded-card border border-dark/15 bg-card p-0 text-dark shadow-pin backdrop:bg-dark/60">
+      <dialog ref={dialog} onCancel={(event) => { if (submitting) event.preventDefault(); else setReview(false); }} aria-labelledby="review-title" className="m-auto max-h-[88dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto overscroll-contain rounded-card border border-edge/15 bg-card p-0 text-dark shadow-pin backdrop:bg-ink/60">
         <ReviewQuestDialogBody
           title={form.title}
           category={form.category}
@@ -205,7 +203,7 @@ export default function PostQuestPage() {
           time={previewTime}
           details={(CATEGORY_FIELDS[form.category] || []).map((field) => ({ label: field.label, value: requirements[field.key] }))}
           fileLabel={attachedFile ? `${attachedFile.name} · ${(attachedFile.size / 1024).toFixed(1)} KB` : undefined}
-          funding={{ method: funding === "abono" ? "Runner advances payment" : funding === "prepaid" ? "Requester pays vendor directly" : "No purchase needed", budget: purchaseLimit || "0" }}
+          funding={{ method: funding === "abono" ? "Runner pays first, you repay at handover" : funding === "prepaid" ? "Requester pays vendor directly" : "No purchase needed", budget: purchaseLimit || "0" }}
           vendorInstructions={needsVendorInstructions(funding) ? form.vendorInstructions : undefined}
           error={submissionError}
           submitting={submitting}
@@ -214,7 +212,7 @@ export default function PostQuestPage() {
         />
       </dialog>
       <div className="page-container py-6 sm:py-10 lg:py-12">
-        <PageHeader eyebrow="Post a quest" title="Post a New Quest" description="Describe your task and reward. Runners on campus can accept it for the next 30 minutes." />
+        <PageHeader eyebrow="Post a quest" title="Post a Quest" description="Say what you need and where. A student nearby can accept it in the next 30 minutes." />
 
         <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-8">
           <ScrollReveal className="lg:col-span-8">
@@ -223,21 +221,23 @@ export default function PostQuestPage() {
                 {draftRestored && (
                   <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-gold/40 bg-parchment/60 px-4 py-2 text-sm text-dark">
                     <span>Draft restored from your last visit.{form.category === "Printing" && " Re-attach your file."}</span>
-                    <button type="button" onClick={discardDraft} className="min-h-11 px-2 font-semibold text-maroon underline underline-offset-2">Discard</button>
+                    <button type="button" onClick={discardDraft} className="min-h-11 px-2 font-semibold text-maroon-ink underline underline-offset-2">Discard</button>
                   </div>
                 )}
                 {submissionError && !review && <div ref={errorSummary} tabIndex={-1}><FormNotice>{submissionError}</FormNotice></div>}
-                <p className="text-sm text-muted"><span aria-hidden="true" className="font-bold text-maroon">*</span> Required. Anything optional can be agreed in Messenger after a runner accepts.</p>
+                <p className="text-sm text-muted"><span aria-hidden="true" className="font-bold text-maroon-ink">*</span> Required. Anything else you can sort out in Messenger.</p>
               </div>
-              <FormProgress complete={sectionsComplete} />
 
               <DetailsStep form={form} update={update} errors={errors} showDescription={shown >= 1} />
-              <Reveal show={shown >= 2}><RewardStep form={form} update={update} errors={errors} /></Reveal>
               <Reveal show={shown >= 3}><TaskStep form={form} requirements={requirements} setRequirement={setRequirement} problems={problems} file={file} setFile={setFile} /></Reveal>
-              <Reveal show={shown >= 4}><FundingStep form={form} update={update} funding={funding} requirements={requirements} problems={problems} /></Reveal>
+              <Reveal show={shown >= 4 && fundingInline}><FundingStep form={form} update={update} funding={funding} requirements={requirements} problems={problems} asSection /></Reveal>
               <Reveal show={shown >= 5}><LocationStep form={form} update={update} errors={errors} /></Reveal>
-              <Reveal show={shown >= 6}><ScheduleStep form={form} update={update} /></Reveal>
-              <Reveal show={shown >= 7}><PaymentStep /></Reveal>
+              <Reveal show={shown >= 6}>
+                <MoreOptions>
+                  {!fundingInline && <FundingStep form={form} update={update} funding={funding} requirements={requirements} problems={problems} asSection={false} />}
+                  <ScheduleStep form={form} update={update} />
+                </MoreOptions>
+              </Reveal>
 
               <div className="mt-8 lg:hidden">
                 <Button type="submit" disabled={submitting || shown < 7} className="h-12 w-full">

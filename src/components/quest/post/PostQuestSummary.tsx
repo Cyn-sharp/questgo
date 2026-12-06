@@ -19,7 +19,7 @@ export function PostQuestSummary({ form, time, canReview, submitting, onReview }
       <p className={`mt-2 line-clamp-2 font-display text-h3 font-bold ${form.title.trim() ? "text-dark" : "text-muted/70"}`}>
         {form.title.trim() || "Your title will appear here"}
       </p>
-      <p className="mt-3 text-h2 font-bold text-maroon"><Money amount={form.reward || "0"} /></p>
+      <p className="mt-3 text-h2 font-bold text-maroon-ink"><Money amount={form.reward || "0"} /></p>
 
       <dl className="perforation mt-5 space-y-2.5 pt-5 text-sm">
         {rows.map((row) => (
@@ -31,8 +31,8 @@ export function PostQuestSummary({ form, time, canReview, submitting, onReview }
       </dl>
 
       <ul className="mt-5 space-y-3 border-t border-line pt-4 text-sm text-muted">
-        <li className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-maroon" aria-hidden />Your quest expires after 30 minutes if no runner accepts it.</li>
-        <li className="flex gap-3"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-maroon" aria-hidden />Meet only at verified public campus locations.</li>
+        <li className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-maroon-ink" aria-hidden />Your quest expires after 30 minutes if no runner accepts it.</li>
+        <li className="flex gap-3"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-maroon-ink" aria-hidden />Meet only at verified public campus locations.</li>
       </ul>
 
       <div className="mt-6 hidden lg:block">

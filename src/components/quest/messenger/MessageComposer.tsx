@@ -42,7 +42,7 @@ export function MessageComposer({ questId, status, rateLabel, onSent }: {
       <div className="border-t border-line bg-card p-3 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-dashed border-line bg-surface-2 px-4 py-3 text-sm text-muted">
           <span className="inline-flex items-center gap-2 font-medium"><Lock size={14} aria-hidden />This quest is {status}. The conversation is read-only.</span>
-          {status === "completed" && <Link href={`/requests/rate?id=${encodeURIComponent(questId)}`} className="font-semibold text-maroon underline underline-offset-2">{rateLabel}</Link>}
+          {status === "completed" && <Link href={`/requests/rate?id=${encodeURIComponent(questId)}`} className="font-semibold text-maroon-ink underline underline-offset-2">{rateLabel}</Link>}
         </div>
       </div>
     );

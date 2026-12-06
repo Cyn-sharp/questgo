@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { LabelTape } from "@/components/ui/LabelTape";
 import { ArrowRight, CheckCircle2, MapPin, MessageCircle, Plus, Search } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatusBadge } from "@/components/quest/StatusBadge";
@@ -50,7 +51,7 @@ export default function DashboardHero() {
     return (
       <section className="bg-transparent pt-5 pb-2 sm:pt-6">
         <div className="page-container">
-          <div className="h-[260px] animate-pulse rounded-2xl border border-white/15 bg-dark/80 sm:rounded-2xl" />
+          <div className="h-[260px] animate-pulse rounded-2xl border border-white/15 bg-ink/80 sm:rounded-2xl" />
         </div>
       </section>
     );
@@ -68,15 +69,13 @@ export default function DashboardHero() {
       <section className="bg-transparent pt-5 pb-2 sm:pt-6">
         <div className="page-container">
           <ScrollReveal>
-            <div className="relative overflow-hidden rounded-2xl border border-gold/30 bg-dark p-6 text-white shadow-pin sm:rounded-2xl sm:p-8">
+            <div className="relative overflow-hidden rounded-2xl border border-gold/30 bg-ink p-6 text-white shadow-pin sm:rounded-2xl sm:p-8">
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(122,31,50,0.55)_0%,transparent_60%),radial-gradient(circle_at_100%_0%,rgba(201,162,39,0.16)_0%,transparent_45%)]" />
 
               <div className="relative z-10 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold/15 px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] text-gold-bright">
-                      {requester ? "Your active request" : "You're running"}
-                    </span>
+                    <LabelTape tone="gold" tilt={-1.5}>{requester ? "Your active request" : "You're running"}</LabelTape>
                     <StatusBadge status={primary.status} />
                   </div>
 
@@ -103,10 +102,10 @@ export default function DashboardHero() {
                     <h1 className="break-words text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">
                       {primary.title}
                     </h1>
-                    <p className="max-w-2xl text-sm leading-relaxed text-cream/85 sm:text-base">
+                    <p className="max-w-2xl text-sm leading-relaxed text-paper/85 sm:text-base">
                       {questNextStep(primary, requester)}
                     </p>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs font-medium text-parchment/85 sm:text-sm">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs font-medium text-vellum/85 sm:text-sm">
                       <span className="font-bold text-gold-bright">
                         <Money amount={Number(primary.reward || 0)} /> reward
                       </span>
@@ -129,7 +128,7 @@ export default function DashboardHero() {
                   <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:shrink-0">
                     <Link
                       href={activeHref}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 text-md font-bold text-dark border-[1.5px] border-dark shadow-pin-sm transition hover:bg-gold-ink active:scale-[0.98]"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 text-md font-bold text-ink border-[1.5px] border-edge shadow-pin-sm transition hover:bg-gold-ink active:scale-[0.98]"
                     >
                       Open Quest
                       <ArrowRight className="h-4 w-4" />
@@ -197,7 +196,7 @@ export default function DashboardHero() {
     <section className="bg-transparent pt-5 pb-2 sm:pt-6">
       <div className="page-container">
         <ScrollReveal>
-          <div className="relative grid overflow-hidden rounded-2xl border border-white/15 bg-dark shadow-pin sm:rounded-2xl md:grid-cols-[1.35fr_1fr]">
+          <div className="relative grid overflow-hidden rounded-2xl border border-white/15 bg-ink shadow-pin sm:rounded-2xl md:grid-cols-[1.35fr_1fr]">
             {/* Photo: a banner strip on mobile, a side panel on desktop */}
             <div className="relative h-36 sm:h-44 md:order-last md:h-auto md:min-h-[260px]">
               <Image
@@ -208,30 +207,30 @@ export default function DashboardHero() {
                 className="object-cover object-[center_35%]"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/30 to-transparent md:hidden" />
-              <div className="absolute inset-0 hidden bg-gradient-to-r from-dark via-dark/35 to-transparent md:block" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent md:hidden" />
+              <div className="absolute inset-0 hidden bg-gradient-to-r from-ink via-ink/35 to-transparent md:block" />
             </div>
 
             <div className="relative z-10 flex flex-col justify-center gap-4 p-6 sm:p-8 md:p-10">
               <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_0%_0%,rgba(122,31,50,0.55)_0%,transparent_60%)]" />
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-gold-bright" />
-                <span className="text-xs font-semibold uppercase tracking-[0.08em] text-parchment">
+                <span className="text-xs font-semibold uppercase tracking-[0.08em] text-vellum">
                   Welcome back, {firstName}
                 </span>
               </span>
               <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
                 Turn tasks into <span className="text-gold-bright">opportunities</span>
               </h1>
-              <p className="max-w-md text-sm leading-relaxed text-cream/80 sm:text-base">
+              <p className="max-w-md text-sm leading-relaxed text-paper/80 sm:text-base">
                 Help a fellow Wildcat, complete a quest, and earn extra cash on campus. Simple, secure, and cash-on-delivery.
               </p>
               <div className="flex flex-col gap-3 pt-1 sm:flex-row">
                 <Link
                   href="/quests"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-md font-bold text-dark border-[1.5px] border-dark shadow-pin-sm transition-surface duration-200 hover:bg-gold-ink active:scale-[0.98]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-md font-bold text-ink border-[1.5px] border-edge shadow-pin-sm transition-surface duration-200 hover:bg-gold-ink active:scale-[0.98]"
                 >
-                  Find a Quest
+                  Find Quests
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link

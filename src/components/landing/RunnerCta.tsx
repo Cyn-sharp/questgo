@@ -10,7 +10,7 @@ const STEPS = [
 
 export function RunnerCta() {
   return (
-    <section id="runner" className="grid-maroon border-b-[1.5px] border-dark bg-maroon px-4 py-20 text-cream sm:px-6 md:px-12 md:py-28" aria-labelledby="runner-heading">
+    <section id="runner" className="grid-maroon border-b-[1.5px] border-edge bg-maroon px-4 py-20 text-paper sm:px-6 md:px-12 md:py-28" aria-labelledby="runner-heading">
       <ScrollReveal>
         <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
@@ -18,16 +18,16 @@ export function RunnerCta() {
             <h2 id="runner-heading" className="hd mt-3" style={{ fontSize: "clamp(2.8rem, 7vw, 6rem)" }}>
               Free between classes? <span className="lt text-gold" style={{ fontSize: "1.04em" }}>earn</span> on campus
             </h2>
-            <p className="mt-6 max-w-md text-md leading-relaxed text-cream/90 sm:text-lg">
+            <p className="mt-6 max-w-md text-md leading-relaxed text-paper/90 sm:text-lg">
               Every verified CIT-U student can run quests. There&apos;s no separate application: once your ID is approved, you&apos;re ready.
             </p>
             <Link
               href="/register"
-              className="mt-8 inline-flex min-h-12 items-center rounded-control border-[1.5px] border-dark bg-gold px-6 py-3 text-md font-bold text-dark shadow-[3px_3px_0_#2a0a13] transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_#2a0a13] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+              className="mt-8 inline-flex min-h-12 items-center rounded-control border-[1.5px] border-edge bg-gold px-6 py-3 text-md font-bold text-ink shadow-[3px_3px_0_#2a0a13] transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_#2a0a13] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
             >
               Create your account
             </Link>
-            <p className="mt-4 text-xs text-cream/80">
+            <p className="mt-4 text-xs text-paper/80">
               Read the <Link href="/runner-terms" className="underline underline-offset-2">Runner Terms</Link> first.
             </p>
           </div>
@@ -36,10 +36,10 @@ export function RunnerCta() {
             {STEPS.map((step, i) => (
               <li
                 key={step.n}
-                className="note-card flex gap-4 rounded-2xl border-[1.5px] border-dark bg-cream p-5 text-dark"
+                className="note-card flex gap-4 rounded-2xl border-[1.5px] border-edge bg-cream p-5 text-dark"
                 style={{ boxShadow: "6px 6px 0 #2a0a13", transform: `translateX(${i * 18}px) rotate(${i === 1 ? 0.8 : -0.8}deg)` }}
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[1.5px] border-dark bg-gold font-mono text-lg font-medium">{step.n}</span>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[1.5px] border-edge bg-gold font-mono text-lg font-medium">{step.n}</span>
                 <div>
                   <h3 className="hd text-2xl">{step.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted">{step.body}</p>

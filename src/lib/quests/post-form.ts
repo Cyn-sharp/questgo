@@ -29,7 +29,7 @@ export const initialForm = (): FormState => ({
   category: "Pickup",
   description: "",
   reward: "30",
-  fundingMethod: "prepaid",
+  fundingMethod: "no_purchase",
   purchaseBudget: "",
   vendorInstructions: "",
   pickupLocation: PICKUP_LOCATIONS[0],

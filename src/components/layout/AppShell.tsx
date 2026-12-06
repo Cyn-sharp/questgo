@@ -7,7 +7,7 @@ import { CommandPalette } from "@/components/layout/CommandPalette";
 // bottom tab bar on phones (the header carries the links from tablet width up).
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col bg-transparent">
+    <div data-app-shell className="flex min-h-dvh flex-col bg-transparent">
       <Navbar />
       <main className="flex-grow pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-10">{children}</main>
       <DashboardBottomNav />

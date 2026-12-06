@@ -51,7 +51,7 @@ export function DashboardBottomNav() {
           damping: 30,
           delay: 0.15,
         }}
-        className="pointer-events-auto relative w-full border-t-[1.5px] border-dark bg-card"
+        className="pointer-events-auto relative w-full border-t-[1.5px] border-edge bg-card"
       >
         <ul className="flex items-stretch justify-around px-2 py-2">
           {tabs.map((tab) => {
@@ -79,7 +79,7 @@ export function DashboardBottomNav() {
                         stiffness: 400,
                         damping: 18,
                       }}
-                      className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gold border-[1.5px] border-dark shadow-pin-sm"
+                      className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gold border-[1.5px] border-edge shadow-pin-sm"
                     >
                       <Icon
                         className="h-6 w-6 text-dark relative z-10"
@@ -88,7 +88,7 @@ export function DashboardBottomNav() {
                     </m.div>
 
                     <span
-                      className={`mt-2 whitespace-nowrap text-xs font-extrabold tracking-[0.04em] uppercase leading-none transition-colors duration-300 ${ active ? "text-gold-ink" : "text-muted/70 group-hover:text-maroon" }`}
+                      className={`mt-2 whitespace-nowrap text-xs font-extrabold tracking-[0.04em] uppercase leading-none transition-colors duration-300 ${ active ? "text-gold-ink" : "text-muted/70 group-hover:text-maroon-ink" }`}
                     >
                       {tab.label}
                     </span>
@@ -149,7 +149,7 @@ export function DashboardBottomNav() {
                       stiffness: 400,
                       damping: 18,
                     }}
-                    className={`relative flex items-center justify-center rounded-xl transition-surface duration-300 ${ active ? "text-maroon" : "text-muted/80 group-hover:text-maroon" }`}
+                    className={`relative flex items-center justify-center rounded-xl transition-surface duration-300 ${ active ? "text-maroon-ink" : "text-muted/80 group-hover:text-maroon-ink" }`}
                   >
                     <Icon
                       className="h-5 w-5"
@@ -159,7 +159,7 @@ export function DashboardBottomNav() {
                   </m.div>
 
                   <span
-                    className={`whitespace-nowrap text-xs font-bold tracking-[0.04em] uppercase leading-none transition-surface duration-300 ${ active ? "text-maroon" : "text-muted group-hover:text-maroon" }`}
+                    className={`whitespace-nowrap text-xs font-bold tracking-[0.04em] uppercase leading-none transition-surface duration-300 ${ active ? "text-maroon-ink" : "text-muted group-hover:text-maroon-ink" }`}
                   >
                     {tab.label}
                   </span>

@@ -40,7 +40,7 @@ export const TOUR_STEPS: TourStep[] = [
   },
   {
     id: "find",
-    title: "Find a Quest",
+    title: "Find Quests",
     text: "Want to help and earn? Tap Find to see open quests, then accept one.",
     pose: "/mascot/pose-think.png",
     target: 'nav a[href="/quests"]',

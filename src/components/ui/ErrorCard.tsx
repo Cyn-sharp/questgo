@@ -8,7 +8,7 @@ export function ErrorCard({ message, backHref = "/dashboard", backLabel = "Go to
   const router = useRouter();
   return (
     <div className="page-container py-10">
-      <div role="alert" className="mx-auto max-w-md space-y-4 rounded-card border-[1.5px] border-dark bg-card p-6 text-dark shadow-pin">
+      <div role="alert" className="mx-auto max-w-md space-y-4 rounded-card border-[1.5px] border-edge bg-card p-6 text-dark shadow-pin">
         <p className="font-semibold">{message}</p>
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={() => router.refresh()} className="btn-primary min-h-11">Try Again</button>

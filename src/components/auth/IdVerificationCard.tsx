@@ -29,13 +29,13 @@ function StepsRail({ step }: { step: number }) {
     <ol aria-label="Verification progress" className="flex flex-wrap items-center gap-x-3 gap-y-2">
       {ID_STEPS.map((label, index) => {
         const state = stateOf(index, step);
-        const look = state === "done" ? "bg-gold-bright text-dark" : state === "current" ? "border-2 border-gold-bright text-gold-bright" : "border border-white/30 text-white/70";
+        const look = state === "done" ? "bg-gold-bright text-ink" : state === "current" ? "border-2 border-gold-bright text-gold-bright" : "border border-white/30 text-white/70";
         return (
           <li key={label} className="flex items-center gap-2" aria-current={state === "current" ? "step" : undefined}>
             <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${look}`}>
               {state === "done" ? <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" /> : index + 1}
             </span>
-            <span className={`text-xs ${state === "current" ? "font-semibold text-white" : "text-parchment/80"}`}>{label}</span>
+            <span className={`text-xs ${state === "current" ? "font-semibold text-white" : "text-vellum/80"}`}>{label}</span>
             {index < ID_STEPS.length - 1 && <span aria-hidden="true" className="hidden h-px w-6 bg-white/25 sm:block" />}
           </li>
         );
@@ -51,21 +51,21 @@ export function IdVerificationCardView({ status, reason }: { status: IdCheckStat
 
   return (
     <section aria-labelledby="id-card-title" className="page-container pb-8">
-      <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-dark shadow-pin sm:rounded-2xl">
+      <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-ink shadow-pin sm:rounded-2xl">
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(122,31,50,0.75)_0%,transparent_60%),radial-gradient(circle_at_0%_100%,rgba(201,162,39,0.10)_0%,transparent_45%)]" />
 
         <div className="relative grid items-center gap-6 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:gap-12 md:px-12 md:py-10">
           <div className="min-w-0 md:max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-bright">{copy.eyebrow}</p>
             <h2 id="id-card-title" className="mt-2 font-display text-2xl font-bold leading-tight text-white sm:text-3xl">{copy.title}</h2>
-            <p className="mt-3 text-md leading-relaxed text-parchment/85">{body}</p>
+            <p className="mt-3 text-md leading-relaxed text-vellum/85">{body}</p>
 
             <div className="mt-6"><StepsRail step={copy.step} /></div>
 
             {copy.action && (
               <Link
                 href={copy.href}
-                className={`mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 text-md font-bold transition ${status === "approved" ? "border-2 border-white/25 text-white hover:bg-white/10" : "bg-gold-bright text-dark hover:brightness-95"}`}
+                className={`mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 text-md font-bold transition ${status === "approved" ? "border-2 border-white/25 text-white hover:bg-white/10" : "bg-gold-bright text-ink hover:brightness-95"}`}
               >
                 {copy.action}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

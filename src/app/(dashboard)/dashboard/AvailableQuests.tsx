@@ -59,7 +59,7 @@ export default function AvailableQuests() {
 
   return (
     <section className="bg-transparent">
-      <div className="page-container py-10 sm:py-12 lg:py-14">
+      <div className="page-container pt-6 pb-10 sm:pt-8 sm:pb-12 lg:pb-14">
         {hasError && <p role="alert" className="text-dark">Unable to load quests. <button onClick={retry} className="underline">Retry</button></p>}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6 sm:mb-8">
           <ScrollReveal>
@@ -76,7 +76,7 @@ export default function AvailableQuests() {
           <ScrollReveal delayMs={100}>
             <Link
               href="/quests"
-              className="text-maroon font-semibold text-sm inline-flex items-center gap-1 hover:underline shrink-0 transition-surface duration-300 hover:-translate-y-0.5 active:scale-95"
+              className="text-maroon-ink font-semibold text-sm inline-flex items-center gap-1 hover:underline shrink-0 transition-surface duration-300 hover:-translate-y-0.5 active:scale-95"
             >
               See All Quests
               <ArrowRight className="w-4 h-4" />
@@ -87,7 +87,7 @@ export default function AvailableQuests() {
         {isLoading ? (
           <QuestGridSkeleton count={3}/>
         ) : quests.length === 0 ? (
-          <div className="text-center py-16 rounded-2xl border-[1.5px] border-dark bg-card shadow-pin">
+          <div className="text-center py-16 rounded-2xl border-[1.5px] border-edge bg-card shadow-pin">
             <p className="text-muted text-sm sm:text-base">
               No available quests right now. Check back soon!
             </p>

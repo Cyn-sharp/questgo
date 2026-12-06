@@ -231,7 +231,7 @@ export function GuideTour() {
             <p className="text-xs font-bold uppercase tracking-wider text-gold-deep">
               Step {step + 1} of {TOUR_STEPS.length}
             </p>
-            <h2 id="guide-tour-title" className="font-display text-lg font-bold text-maroon">
+            <h2 id="guide-tour-title" className="font-display text-lg font-bold text-maroon-ink">
               {current.title}
             </h2>
             <p id="guide-tour-text" className="mt-1 text-sm text-muted">
@@ -254,7 +254,7 @@ export function GuideTour() {
                 type="button"
                 onClick={() => setStep((value) => clampStep(value - 1))}
                 disabled={step === 0}
-                className="min-h-11 rounded-lg border-2 border-maroon px-4 text-sm font-semibold text-maroon disabled:opacity-40"
+                className="min-h-11 rounded-lg border-2 border-maroon px-4 text-sm font-semibold text-maroon-ink disabled:opacity-40"
               >
                 Back
               </button>

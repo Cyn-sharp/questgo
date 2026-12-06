@@ -18,7 +18,7 @@ export function ConversationList({ selectedId, uid, active, closed, unreadIds, l
     <aside aria-label="Quest conversations" className="flex flex-col border-b border-line bg-cream/60 lg:border-b-0 lg:border-r">
       <div className="flex items-center justify-between border-b border-line px-4 py-4">
         <h2 className="font-display text-h3 font-bold text-dark">Chats</h2>
-        <Link href="/profile/archive" className="text-sm font-semibold text-maroon hover:underline">Archive</Link>
+        <Link href="/profile/archive" className="text-sm font-semibold text-maroon-ink hover:underline">Archive</Link>
       </div>
 
       <div className="flex-1 space-y-4 overflow-y-auto p-3">
@@ -29,10 +29,10 @@ export function ConversationList({ selectedId, uid, active, closed, unreadIds, l
         )}
         {!loading && empty && (
           <div className="rounded-control border border-dashed border-line bg-card p-4 text-center">
-            <MessageCircle className="mx-auto h-7 w-7 text-maroon/60" aria-hidden />
+            <MessageCircle className="mx-auto h-7 w-7 text-maroon-ink/60" aria-hidden />
             <p className="mt-2 text-sm font-semibold text-dark">No conversations yet</p>
             <p className="mt-1 text-xs text-muted">Messaging unlocks once a quest is accepted.</p>
-            <Link href="/quests" className="mt-3 inline-block text-sm font-semibold text-maroon underline underline-offset-2">Browse quests</Link>
+            <Link href="/quests" className="mt-3 inline-block text-sm font-semibold text-maroon-ink underline underline-offset-2">Browse quests</Link>
           </div>
         )}
 
@@ -51,7 +51,7 @@ export function ConversationList({ selectedId, uid, active, closed, unreadIds, l
                       aria-current={selected ? "page" : undefined}
                       className={`flex items-center gap-3 rounded-control border px-3 py-2.5 transition-colors ${ selected ? "border-maroon/40 bg-card shadow-pin-sm" : group.muted ? "border-transparent opacity-80 hover:bg-white/70" : "border-transparent bg-white/60 hover:bg-card" }`}
                     >
-                      <Avatar name={other} size={36} className={group.muted ? "bg-subtle" : undefined} />
+                      <Avatar name={other} size={36} className={group.muted ? "bg-subtle text-muted" : undefined} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
                           <span className={`truncate text-sm text-dark ${unread ? "font-bold" : "font-semibold"}`}>{other}</span>

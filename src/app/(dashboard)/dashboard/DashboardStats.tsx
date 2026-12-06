@@ -32,7 +32,7 @@ const STAT_CONFIG: StatConfig[] = [
     key: "available",
     icon: Search,
     iconBg: "bg-maroon-wash",
-    iconColor: "text-maroon",
+    iconColor: "text-maroon-ink",
     href: "/quests",
     emptyHint: "None open right now",
   },
@@ -121,15 +121,15 @@ export default function DashboardStats() {
               <ScrollReveal key={stat.label} delayMs={i * 80} variant="scale" className="h-full">
                 <Link
                   href={stat.href}
-                  className="group note-card block h-full rounded-2xl border-[1.5px] border-dark bg-card p-4 sm:p-5 shadow-pin-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="group note-card block h-full rounded-2xl border-[1.5px] border-edge bg-card p-4 sm:p-5 shadow-pin-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
-                  <div className="relative z-[1] flex items-center gap-3 sm:gap-4">
+                  <div className="relative z-[1] flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-4">
                     <div
                       className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-500 ${stat.iconBg}`}
                     >
                       <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${stat.iconColor}`} />
                     </div>
-                    <div className="min-w-0 flex-1">
+                    <div className="w-full min-w-0 sm:w-auto sm:flex-1">
                       <p className="text-xs sm:text-sm text-dark font-semibold truncate">
                         {stat.label}
                       </p>

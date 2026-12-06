@@ -220,7 +220,7 @@ export function RegisterForm() {
         <header className="flex flex-col gap-1.5">
           <h1
             id="registration-heading"
-            className="max-w-full font-display text-h3 font-extrabold leading-[1.1] text-maroon sm:text-h2"
+            className="max-w-full font-display text-h3 font-extrabold leading-[1.1] text-maroon-ink sm:text-h2"
           >
             Create Your QuestGo Account
           </h1>
@@ -230,7 +230,7 @@ export function RegisterForm() {
         </header>
 
         <form
-          className="flex flex-col gap-4 rounded-card border-[1.5px] border-dark bg-card p-5 shadow-pin-sm sm:p-6"
+          className="flex flex-col gap-4 rounded-card border-[1.5px] border-edge bg-card p-5 shadow-pin-sm sm:p-6"
           onSubmit={handleSubmit}
           noValidate
           aria-describedby={formMessage ? "registration-status" : undefined}
@@ -304,7 +304,7 @@ export function RegisterForm() {
 
             <div className="flex flex-col gap-1.5">
               <span className="font-sans text-sm font-semibold text-dark">
-                CIT-U ID Photo <span className="text-maroon">*</span>
+                CIT-U ID Photo <span className="text-maroon-ink">*</span>
               </span>
               <input
                 ref={idInputRef}
@@ -320,7 +320,7 @@ export function RegisterForm() {
               <button
                 type="button"
                 onClick={() => idInputRef.current?.click()}
-                className={`flex min-h-[52px] items-center gap-3 rounded-control border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-cream active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon ${idPhoto ? "border-maroon bg-cream" : fieldErrors.idPhoto ? "border-danger/60 bg-danger-bg" : "border-maroon/30 bg-cream"}`}
+                className={`flex min-h-[52px] items-center gap-3 rounded-control border-[1.5px] border-dashed p-2.5 text-left text-maroon-ink transition-colors hover:border-maroon hover:bg-cream active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon ${idPhoto ? "border-maroon bg-cream" : fieldErrors.idPhoto ? "border-danger/60 bg-danger-bg" : "border-maroon/30 bg-cream"}`}
                 aria-label="Upload a photo of your CIT-U ID (required)"
                 aria-describedby={fieldErrors.idPhoto ? "student-id-help idPhoto-error" : "student-id-help"}
                 id="student-id-button"
@@ -346,7 +346,7 @@ export function RegisterForm() {
             </div>
           </div>
 
-          <label className={`flex min-h-11 items-start gap-2 font-sans text-ui cursor-pointer ${fieldErrors.terms ? "text-maroon" : "text-muted"}`}>
+          <label className={`flex min-h-11 items-start gap-2 font-sans text-ui cursor-pointer ${fieldErrors.terms ? "text-maroon-ink" : "text-muted"}`}>
             <input
               type="checkbox"
               checked={hasAgreedToTerms}
@@ -365,7 +365,7 @@ export function RegisterForm() {
                 href="/terms"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-maroon underline-offset-2 hover:underline"
+                className="font-semibold text-maroon-ink underline-offset-2 hover:underline"
               >
                 Terms &amp; Conditions
               </a>{" "}
@@ -374,7 +374,7 @@ export function RegisterForm() {
                 href="/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-maroon underline-offset-2 hover:underline"
+                className="font-semibold text-maroon-ink underline-offset-2 hover:underline"
               >
                 Privacy Policy
               </a>
@@ -392,7 +392,7 @@ export function RegisterForm() {
           </Button>
           <p className="text-center font-sans text-sm text-muted">
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-maroon hover:underline">
+            <Link href="/login" className="font-semibold text-maroon-ink hover:underline">
               Log In
             </Link>
           </p>

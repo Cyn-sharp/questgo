@@ -72,7 +72,7 @@ function IdPhoto({ uid, name, getToken }: { uid: string; name: string; getToken:
             <button
               type="button"
               onClick={() => { setPhoto(null); setAttempt((value) => value + 1); }}
-              className="mt-2 font-semibold text-maroon underline underline-offset-2"
+              className="mt-2 font-semibold text-maroon-ink underline underline-offset-2"
             >
               Try again
             </button>
@@ -82,7 +82,7 @@ function IdPhoto({ uid, name, getToken }: { uid: string; name: string; getToken:
         )}
       </div>
       {photo?.url ? (
-        <a href={photo.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-maroon underline underline-offset-2">
+        <a href={photo.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-maroon-ink underline underline-offset-2">
           Open full size <ExternalLink size={13} aria-hidden="true" />
         </a>
       ) : null}
@@ -252,7 +252,7 @@ export default function AdminIdChecksPage() {
                             key={text}
                             type="button"
                             onClick={() => setReasons((current) => ({ ...current, [student.uid]: text }))}
-                            className={`rounded-full border px-2.5 py-1 text-left text-xs transition ${reason === text ? "border-maroon bg-rose-50 text-maroon" : "border-slate-300 bg-card text-slate-700 hover:border-slate-400"}`}
+                            className={`rounded-full border px-2.5 py-1 text-left text-xs transition ${reason === text ? "border-maroon bg-rose-50 text-maroon-ink" : "border-slate-300 bg-card text-slate-700 hover:border-slate-400"}`}
                           >
                             {text}
                           </button>
@@ -270,7 +270,7 @@ export default function AdminIdChecksPage() {
                         type="button"
                         onClick={() => void decide(student, "reject")}
                         disabled={Boolean(busy) || !reasonOk}
-                        className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-maroon bg-card px-4 text-sm font-semibold text-maroon transition hover:bg-rose-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon disabled:opacity-50"
+                        className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-maroon bg-card px-4 text-sm font-semibold text-maroon-ink transition hover:bg-rose-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon disabled:opacity-50"
                       >
                         Reject photo
                       </button>

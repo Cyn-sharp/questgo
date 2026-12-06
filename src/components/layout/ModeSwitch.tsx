@@ -17,7 +17,7 @@ export function ModeSwitch({ className }: { className?: string }) {
   const active = MODES.find((mode) => mode.match.some((prefix) => pathname.startsWith(prefix)))?.label;
 
   return (
-    <nav aria-label="Switch between requesting and running" className={cn("inline-flex rounded-lg border-[1.5px] border-dark bg-maroon-deep p-0.5", className)}>
+    <nav aria-label="Switch between requesting and running" className={cn("inline-flex rounded-lg border-[1.5px] border-edge bg-maroon-deep p-0.5", className)}>
       {MODES.map((mode) => {
         const on = active === mode.label;
         return (
@@ -28,7 +28,7 @@ export function ModeSwitch({ className }: { className?: string }) {
             className={cn(
               "inline-flex h-8 items-center rounded-md px-3 font-mono text-2xs font-medium uppercase tracking-[0.1em] transition-[background-color,color] duration-150",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
-              on ? "bg-gold text-dark" : "text-cream/80 hover:text-cream",
+              on ? "bg-gold text-ink" : "text-paper/80 hover:text-paper",
             )}
           >
             <span className="sm:hidden">{mode.short}</span>

@@ -8,7 +8,7 @@ import { useQuestNotifications } from "@/components/quest/QuestNotifications";
 import { NOTIFICATION_CATEGORIES, toggleCategory, type NotificationPrefs } from "@/lib/notifications/preferences";
 import { deviceAlertState, disableDeviceAlerts, enableDeviceAlerts, showDeviceAlert, subscribeDeviceAlerts, type DeviceAlertState } from "@/lib/notifications/device";
 
-const card = "overflow-hidden rounded-card border border-dark/15 bg-card shadow-pin";
+const card = "overflow-hidden rounded-card border border-edge/15 bg-card shadow-pin";
 
 export function NotificationSettings() {
   const { prefs, prefsLoaded, prefsError, savePrefs } = useQuestNotifications();
@@ -28,16 +28,16 @@ export function NotificationSettings() {
 
   return (
     <div className="page-container max-w-3xl py-6 sm:py-10">
-      <Link href="/profile" className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -ml-2 text-sm font-semibold text-maroon transition hover:underline">
+      <Link href="/profile" className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -ml-2 text-sm font-semibold text-maroon-ink transition hover:underline">
         <ArrowLeft className="h-4 w-4" /> Profile
       </Link>
 
       {/* Hero */}
-      <section className="relative mt-3 mb-4 sm:mb-5 overflow-hidden rounded-card border border-dark/15 bg-card shadow-pin">
+      <section className="relative mt-3 mb-4 sm:mb-5 overflow-hidden rounded-card border border-edge/15 bg-card shadow-pin">
         <div className="relative border-b-2 border-dashed border-white/25 bg-maroon px-5 sm:px-6 py-6 sm:py-7 text-white">
           <div className="relative flex items-center gap-4">
             <div className="flex h-12 w-12 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
-              <Bell className="h-6 w-6 sm:h-7 sm:w-7 text-parchment" />
+              <Bell className="h-6 w-6 sm:h-7 sm:w-7 text-vellum" />
             </div>
             <div className="min-w-0">
               <h1 className="text-2xl sm:text-h2 font-extrabold leading-tight">Notifications</h1>
@@ -55,10 +55,10 @@ export function NotificationSettings() {
       <section aria-labelledby="alerts-heading" className={card}>
         <header className="flex items-center justify-between gap-3 border-b border-line px-4 sm:px-5 py-3.5">
           <div>
-            <h2 id="alerts-heading" className="text-xs font-extrabold uppercase tracking-[0.08em] text-maroon">Alerts</h2>
+            <h2 id="alerts-heading" className="text-xs font-extrabold uppercase tracking-[0.08em] text-maroon-ink">Alerts</h2>
             <p className="text-2xs sm:text-xs text-muted">Saved to your account · applies on every device</p>
           </div>
-          {prefsLoaded && <span className="rounded-full bg-parchment px-2.5 py-1 text-2xs font-bold text-maroon">{activeCount} of 3 on</span>}
+          {prefsLoaded && <span className="rounded-full bg-parchment px-2.5 py-1 text-2xs font-bold text-maroon-ink">{activeCount} of 3 on</span>}
         </header>
 
         {!prefsLoaded ? (
@@ -73,7 +73,7 @@ export function NotificationSettings() {
           </div>
         ) : (
           <div className="divide-y divide-line">
-            <Switch id="pref-messages" icon={MessageCircle} iconBg="bg-maroon-wash" iconColor="text-maroon"
+            <Switch id="pref-messages" icon={MessageCircle} iconBg="bg-maroon-wash" iconColor="text-maroon-ink"
               label="Chat messages" description="New messages in your quest chats"
               checked={prefs.messages} onChange={(messages) => update({ ...prefs, messages })} />
             <Switch id="pref-updates" icon={Activity} iconBg="bg-surface-2" iconColor="text-dark"
@@ -93,7 +93,7 @@ export function NotificationSettings() {
                       const selected = prefs.newQuestCategories.includes(category);
                       return (
                         <button key={category} type="button" aria-pressed={selected} onClick={() => update(toggleCategory(prefs, category))}
-                          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs sm:text-sm font-semibold transition-surface duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${selected ? "border-maroon bg-maroon text-white border-[1.5px] border-dark shadow-pin-sm" : "border-subtle bg-card text-muted hover:border-maroon hover:text-maroon"}`}>
+                          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs sm:text-sm font-semibold transition-surface duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${selected ? "border-maroon bg-maroon text-white border-[1.5px] border-edge shadow-pin-sm" : "border-subtle bg-card text-muted hover:border-maroon hover:text-maroon-ink"}`}>
                           {selected && <Check aria-hidden="true" className="h-3.5 w-3.5" />}{category}
                         </button>
                       );
@@ -163,13 +163,13 @@ function DeviceAlerts() {
     <section aria-labelledby="device-heading" className={`${card} mt-4 sm:mt-5`}>
       <header className="flex items-center justify-between gap-3 border-b border-line px-4 sm:px-5 py-3.5">
         <div>
-          <h2 id="device-heading" className="text-xs font-extrabold uppercase tracking-[0.08em] text-maroon">This device</h2>
+          <h2 id="device-heading" className="text-xs font-extrabold uppercase tracking-[0.08em] text-maroon-ink">This device</h2>
           <p className="text-2xs sm:text-xs text-muted">Set separately on each browser</p>
         </div>
         <span className={`rounded-full px-2.5 py-1 text-2xs font-bold ${badge.className}`}>{badge.text}</span>
       </header>
 
-      <Switch id="pref-device" icon={MonitorSmartphone} iconBg="bg-cream" iconColor="text-maroon"
+      <Switch id="pref-device" icon={MonitorSmartphone} iconBg="bg-cream" iconColor="text-maroon-ink"
         label="System notifications" description="Pop-ups from your computer or phone when QuestGo is in another tab or minimised"
         checked={state === "on"} disabled={state === "checking" || state === "unsupported" || state === "denied"} onChange={change} />
 
@@ -186,7 +186,7 @@ function DeviceAlerts() {
             <BellRing className="h-4 w-4 text-gold-ink" /> Check that pop-ups reach you
           </div>
           <button type="button" onClick={test}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-sm font-bold text-white border-[1.5px] border-dark shadow-pin-sm transition-surface duration-300 hover:bg-maroon-dark active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2">
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-sm font-bold text-white border-[1.5px] border-edge shadow-pin-sm transition-surface duration-300 hover:bg-maroon-dark active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2">
             <Send className="h-4 w-4" /> Send a test
           </button>
         </div>

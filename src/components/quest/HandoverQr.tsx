@@ -61,7 +61,7 @@ function RequesterQr({ questId, user }: { questId: string; user: User }) {
 
   return (
     <section aria-label="Handover QR code" className="space-y-3 rounded-xl border border-gold/40 bg-parchment/60 p-4">
-      <h3 className="font-bold text-maroon">Handover verification QR</h3>
+      <h3 className="font-bold text-maroon-ink">Handover verification QR</h3>
       <p className="text-sm text-muted">
         Inspect your item or service and pay the runner first. Then check both boxes below to show your unique QR code for the runner to scan.
       </p>
@@ -80,7 +80,7 @@ function RequesterQr({ questId, user }: { questId: string; user: User }) {
         <div className="flex flex-col items-center gap-2 rounded-xl border bg-card p-4 text-center">
           <canvas ref={canvasRef} aria-label="Quest handover QR code" />
           <p className="text-xs text-muted">Backup code (if camera fails):</p>
-          <p className="font-mono text-xl font-bold tracking-widest text-maroon">{data.shortCode}</p>
+          <p className="font-mono text-xl font-bold tracking-widest text-maroon-ink">{data.shortCode}</p>
           <p className="text-xs text-muted">
             Waiting for runner to scan… you will be taken to the rating page automatically.
           </p>
@@ -175,7 +175,7 @@ function RunnerScanner({ questId, disabled }: { questId: string; disabled: boole
 
   return (
     <section aria-label="Scan requester handover QR" className="space-y-3 rounded-xl border border-gold/40 bg-parchment/60 p-4">
-      <h3 className="font-bold text-maroon">Confirm handover with requester QR</h3>
+      <h3 className="font-bold text-maroon-ink">Confirm handover with requester QR</h3>
       <p className="text-sm text-muted">
         Once you hand over the item and receive payment, scan the requester&apos;s QR code to mark the quest complete.
       </p>

@@ -77,14 +77,14 @@ export function AuthPromoPanel() {
             <span className="text-white">{content.heading} </span>
             <span style={{ color: content.accentColor }}>{content.accentWord}</span>
           </h2>
-          <p className="font-sans text-sm leading-relaxed text-cream/95 sm:text-base lg:text-lg">
+          <p className="font-sans text-sm leading-relaxed text-paper/95 sm:text-base lg:text-lg">
             {content.copy}
           </p>
         </m.section>
       </AnimatePresence>
 
       <footer className="inline-flex flex-wrap items-center gap-2 sm:gap-3">
-        <span className="inline-flex items-center gap-1 rounded-full border border-parchment bg-cream px-2.5 py-1 font-sans text-xs font-semibold tracking-[0.06px] text-maroon">
+        <span className="inline-flex items-center gap-1 rounded-full border border-parchment bg-cream px-2.5 py-1 font-sans text-xs font-semibold tracking-[0.06px] text-maroon-ink">
           <span aria-hidden="true">&#10003;</span> CIT-U VERIFIED
         </span>
         <AnimatePresence mode="wait">
@@ -94,7 +94,7 @@ export function AuthPromoPanel() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="font-sans text-xs text-parchment sm:text-ui"
+            className="font-sans text-xs text-vellum sm:text-ui"
           >
             {content.badgeCaption}
           </m.p>
