@@ -49,11 +49,7 @@ export function ConversationList({ selectedId, uid, active, closed, unreadIds, l
                     <Link
                       href={`/messenger?id=${encodeURIComponent(item.id)}`}
                       aria-current={selected ? "page" : undefined}
-                      className={`flex items-center gap-3 rounded-control border px-3 py-2.5 transition-colors ${
-                        selected ? "border-maroon/40 bg-white shadow-pin-sm"
-                        : group.muted ? "border-transparent opacity-80 hover:bg-white/70"
-                        : "border-transparent bg-white/60 hover:bg-white"
-                      }`}
+                      className={`flex items-center gap-3 rounded-control border px-3 py-2.5 transition-colors ${ selected ? "border-maroon/40 bg-white shadow-pin-sm" : group.muted ? "border-transparent opacity-80 hover:bg-white/70" : "border-transparent bg-white/60 hover:bg-white" }`}
                     >
                       <Avatar name={other} size={36} className={group.muted ? "bg-subtle" : undefined} />
                       <div className="min-w-0 flex-1">

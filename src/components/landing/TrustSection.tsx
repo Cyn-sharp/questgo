@@ -96,48 +96,23 @@ export const TrustSection = () => {
                 }}
               >
                 <article
-                  className="
-                    group shine-wrap card-interactive
-                    flex h-full flex-col items-start gap-4 p-6
-                    rounded-2xl border border-white/15 bg-white
-                    shadow-lg
-                    hover:bg-maroon-dark hover:border-gold/50
-                    hover:shadow-lg
-                  "
+                  className="group shine-wrap card-interactive flex h-full flex-col items-start gap-4 p-6 rounded-2xl border border-white/15 bg-white shadow-lg hover:bg-maroon-dark hover:border-gold/50 hover:shadow-lg"
                 >
                   <div
-                    className="
-                      relative z-[1]
-                      w-12 h-12 flex items-center justify-center rounded-xl
-                      bg-maroon/10 text-maroon
-                      transition-surface duration-500
-                      group-hover:bg-white/10
-                      group-hover:text-gold-bright
-                      group-hover:scale-110
-                    "
+                    className="relative z-[1] w-12 h-12 flex items-center justify-center rounded-xl bg-maroon/10 text-maroon transition-surface duration-500 group-hover:bg-white/10 group-hover:text-gold-bright group-hover:scale-110"
                     aria-hidden="true"
                   >
                     {card.icon}
                   </div>
 
                   <h3
-                    className="
-                      relative z-[1]
-                      font-bold text-xl tracking-tight text-dark
-                      transition-colors duration-500
-                      group-hover:text-white
-                    "
+                    className="relative z-[1] font-bold text-xl tracking-tight text-dark transition-colors duration-500 group-hover:text-white"
                   >
                     {card.title}
                   </h3>
 
                   <p
-                    className="
-                      relative z-[1]
-                      self-stretch font-normal text-sm leading-relaxed text-muted
-                      transition-colors duration-500
-                      group-hover:text-white/90
-                    "
+                    className="relative z-[1] self-stretch font-normal text-sm leading-relaxed text-muted transition-colors duration-500 group-hover:text-white/90"
                   >
                     {card.description}
                   </p>

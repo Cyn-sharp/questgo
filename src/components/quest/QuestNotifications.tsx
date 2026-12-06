@@ -256,13 +256,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
                           key={quest.id}
                           href={`/messenger?id=${encodeURIComponent(quest.id)}`}
                           onClick={() => setPanel(false)}
-                          className={`my-1 flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-sm transition ${
-                            group.muted
-                              ? "border-line bg-surface-2 text-muted hover:bg-surface-2"
-                              : hasUnread
-                                ? "border-maroon/30 bg-parchment/60 text-dark hover:bg-parchment/60"
-                                : "border-border bg-cream/70 text-dark hover:bg-parchment/60"
-                          }`}
+                          className={`my-1 flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-sm transition ${ group.muted ? "border-line bg-surface-2 text-muted hover:bg-surface-2" : hasUnread ? "border-maroon/30 bg-parchment/60 text-dark hover:bg-parchment/60" : "border-border bg-cream/70 text-dark hover:bg-parchment/60" }`}
                         >
                           <span className="min-w-0">
                             <span className="block truncate font-semibold">{quest.title}</span>

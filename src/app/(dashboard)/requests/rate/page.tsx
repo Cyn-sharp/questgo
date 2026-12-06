@@ -160,11 +160,7 @@ export default function RateQuestPage() {
                       aria-label={`Rate ${star} star${star > 1 ? "s" : ""}`}
                     >
                       <Star
-                        className={`w-9 h-9 transition-colors duration-200 ${
-                          active
-                            ? "text-gold-star fill-gold-star"
-                            : "text-subtle fill-transparent"
-                        }`}
+                        className={`w-9 h-9 transition-colors duration-200 ${ active ? "text-gold-star fill-gold-star" : "text-subtle fill-transparent" }`}
                       />
                     </button>
                   );

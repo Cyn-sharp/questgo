@@ -104,11 +104,7 @@ export const SafetyChecklist = () => {
                 <m.button
                   type="button"
                   whileTap={{ scale: 0.98 }}
-                  className={`group relative flex min-h-[68px] w-full items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-[box-shadow,border-color,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
-                    isActive
-                      ? "border-gold bg-white shadow-md"
-                      : "border-white/15 bg-white hover:border-gold hover:bg-white hover:shadow-md"
-                  }`}
+                  className={`group relative flex min-h-[68px] w-full items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-[box-shadow,border-color,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${ isActive ? "border-gold bg-white shadow-md" : "border-white/15 bg-white hover:border-gold hover:bg-white hover:shadow-md" }`}
                   onClick={() => setSelectedIndex(selectedIndex === index ? null : index)}
                   aria-expanded={isActive}
                   aria-pressed={selectedIndex === index}

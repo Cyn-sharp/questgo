@@ -70,24 +70,11 @@ export const HowItWorks = () => {
               style={{
                 transform: `translate3d(calc(var(--px, 0) * ${(index + 1) * 3}px), calc(var(--py, 0) * ${(index + 1) * 3}px), 0)`,
               }}
-              className="
-                group shine-wrap card-interactive
-                flex h-full flex-col items-start gap-2.5 p-5 sm:p-6
-                rounded-2xl border border-white/15 bg-white
-                shadow-md
-                hover:bg-maroon-dark hover:border-gold/50
-                hover:shadow-lg
-              "
+              className="group shine-wrap card-interactive flex h-full flex-col items-start gap-2.5 p-5 sm:p-6 rounded-2xl border border-white/15 bg-white shadow-md hover:bg-maroon-dark hover:border-gold/50 hover:shadow-lg"
             >
               {/* Number */}
               <span
-                className="
-                  relative z-[1]
-                  font-extrabold text-3xl sm:text-h1 leading-none tracking-tight text-gold-ink
-                  transition-surface duration-300
-                  group-hover:text-parchment
-                  group-hover:scale-105
-                "
+                className="relative z-[1] font-extrabold text-3xl sm:text-h1 leading-none tracking-tight text-gold-ink transition-surface duration-300 group-hover:text-parchment group-hover:scale-105"
                 aria-hidden="true"
               >
                 {step.number}
@@ -95,24 +82,14 @@ export const HowItWorks = () => {
 
               {/* Title */}
               <h3
-                className="
-                  relative z-[1]
-                  font-bold text-base sm:text-lg tracking-wide text-maroon
-                  transition-colors duration-300
-                  group-hover:text-white
-                "
+                className="relative z-[1] font-bold text-base sm:text-lg tracking-wide text-maroon transition-colors duration-300 group-hover:text-white"
               >
                 {step.title}
               </h3>
 
               {/* Description */}
               <p
-                className="
-                  relative z-[1]
-                  self-stretch font-normal text-xs sm:text-sm leading-relaxed text-muted
-                  transition-colors duration-300
-                  group-hover:text-white/90
-                "
+                className="relative z-[1] self-stretch font-normal text-xs sm:text-sm leading-relaxed text-muted transition-colors duration-300 group-hover:text-white/90"
               >
                 {step.description}
               </p>

@@ -98,26 +98,18 @@ function toDisplayQuest(quest: FirestoreQuest): Quest | null {
 function QuestCard({ quest }: { quest: Quest }) {
   return (
     <article
-      className="
-        group ticket h-full flex flex-col
-      "
+      className="group ticket h-full flex flex-col"
     >
       <div className="relative z-[1] flex flex-col h-full">
         {/* Header */}
         <div className="flex justify-between items-center mb-3 sm:mb-4">
           <span
-            className="
-              bg-maroon-wash text-maroon text-xs sm:text-xs font-bold px-2.5 py-1 rounded-md
-              tracking-wide uppercase
-            "
+            className="bg-maroon-wash text-maroon text-xs sm:text-xs font-bold px-2.5 py-1 rounded-md tracking-wide uppercase"
           >
             {quest.category}
           </span>
           <div
-            className="
-              flex items-center text-maroon text-xs sm:text-sm font-semibold gap-1.5
-             
-            "
+            className="flex items-center text-maroon text-xs sm:text-sm font-semibold gap-1.5"
           >
             <Clock className="w-3.5 h-3.5" />
             <span className="font-mono tabular-nums">{quest.timeLeft}</span>
@@ -171,10 +163,7 @@ function QuestCard({ quest }: { quest: Quest }) {
           </span>
           <Link
             href={`/quests/viewquest?id=${encodeURIComponent(quest.id)}`}
-            className="
-              inline-flex min-h-11 items-center bg-maroon text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 rounded-lg
-              transition-surface duration-300 active:scale-95
-            "
+            className="inline-flex min-h-11 items-center bg-maroon text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 rounded-lg transition-surface duration-300 active:scale-95"
           >
             View Quest
           </Link>
@@ -238,12 +227,7 @@ export function QuestsMarketplace() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search quests, categories, or tasks..."
-                className="
-                  w-full rounded-full border border-field bg-cream
-                  pl-12 pr-4 py-3 text-sm text-dark placeholder:text-muted/80
-                  outline-none transition-surface duration-300
-                  focus:border-gold focus:ring-2 focus:ring-gold/25
-                "
+                className="w-full rounded-full border border-field bg-cream pl-12 pr-4 py-3 text-sm text-dark placeholder:text-muted/80 outline-none transition-surface duration-300 focus:border-gold focus:ring-2 focus:ring-gold/25"
               />
             </div>
 
@@ -257,14 +241,7 @@ export function QuestsMarketplace() {
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`
-                      px-4 min-h-11 rounded-full text-xs sm:text-sm font-semibold transition-surface duration-300 active:scale-95
-                      ${
-                        isActive
-                          ? "bg-maroon text-white shadow-brand"
-                          : "bg-white text-muted border border-border hover:border-maroon hover:text-maroon"
-                      }
-                    `}
+                    className={`px-4 min-h-11 rounded-full text-xs sm:text-sm font-semibold transition-surface duration-300 active:scale-95 ${ isActive ? "bg-maroon text-white shadow-brand" : "bg-white text-muted border border-border hover:border-maroon hover:text-maroon" }`}
                   >
                     {cat}
                   </button>

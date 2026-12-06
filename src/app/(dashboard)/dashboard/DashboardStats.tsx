@@ -121,18 +121,11 @@ export default function DashboardStats() {
               <ScrollReveal key={stat.label} delayMs={i * 80} variant="scale" className="h-full">
                 <Link
                   href={stat.href}
-                  className="
-                    group shine-wrap card-interactive block h-full rounded-2xl border border-white/15
-                    bg-white p-4 sm:p-5 shadow-md
-                    hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold
-                  "
+                  className="group shine-wrap card-interactive block h-full rounded-2xl border border-white/15 bg-white p-4 sm:p-5 shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <div className="relative z-[1] flex items-center gap-3 sm:gap-4">
                     <div
-                      className={`
-                        w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0
-                        transition-colors duration-500 ${stat.iconBg}
-                      `}
+                      className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-500 ${stat.iconBg}`}
                     >
                       <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${stat.iconColor}`} />
                     </div>
