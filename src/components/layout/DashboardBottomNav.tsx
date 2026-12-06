@@ -65,7 +65,7 @@ export function DashboardBottomNav() {
           bg-white/90
           backdrop-blur-2xl
           border border-white/60
-          shadow-[0_8px_32px_rgba(0,0,0,0.12),0_2px_8px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.8)]
+          shadow-lg
         "
       >
         {/* Subtle top specular line — NOT clipped because no overflow-hidden */}
@@ -112,10 +112,10 @@ export function DashboardBottomNav() {
                         relative flex h-14 w-14 items-center justify-center
                         rounded-full
                         bg-gradient-to-br from-[#e0c353] via-gold to-[#9a7d14]
-                        shadow-[0_6px_24px_rgba(201,162,39,0.5),0_2px_8px_rgba(201,162,39,0.3)]
+                        shadow-brand
                         border-[3px] border-white
                         transition-shadow duration-300
-                        group-hover:shadow-[0_10px_36px_rgba(201,162,39,0.6),0_2px_10px_rgba(201,162,39,0.4)]
+                        group-hover:shadow-brand
                       "
                     >
                       {/* Inner specular highlight */}
@@ -210,8 +210,8 @@ export function DashboardBottomNav() {
                       transition-all duration-300
                       ${
                         active
-                          ? "text-maroon drop-shadow-[0_1px_4px_rgba(122,31,50,0.15)]"
-                          : "text-muted/55 group-hover:text-maroon"
+                          ? "text-maroon drop-shadow-brand"
+                          : "text-muted/80 group-hover:text-maroon"
                       }
                     `}
                   >
@@ -229,7 +229,7 @@ export function DashboardBottomNav() {
                       ${
                         active
                           ? "text-maroon"
-                          : "text-muted/50 group-hover:text-maroon"
+                          : "text-muted group-hover:text-maroon"
                       }
                     `}
                   >

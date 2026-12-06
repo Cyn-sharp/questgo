@@ -21,7 +21,7 @@ export function SegmentedControl<T extends string>({ label, options, value, onCh
             aria-pressed={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "inline-flex h-9 shrink-0 items-center gap-2 rounded-xl px-3.5 text-[13.5px] font-semibold transition-colors",
+              "inline-flex h-9 shrink-0 items-center gap-2 rounded-xl px-3.5 text-ui font-semibold transition-colors",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
               selected ? "bg-cream text-maroon-dark shadow-sm" : "text-white/75 hover:text-white",
             )}

@@ -51,7 +51,7 @@ const FIELD_IDS: Record<FieldKey, string> = {
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
-  return <span id={id} className="font-inter text-xs font-medium text-maroon">{message}</span>;
+  return <span id={id} className="font-sans text-xs font-medium text-maroon">{message}</span>;
 }
 
 export function RegisterForm() {
@@ -225,23 +225,23 @@ export function RegisterForm() {
         <header className="flex flex-col gap-1.5">
           <h1
             id="registration-heading"
-            className="max-w-full font-outfit text-[24px] font-extrabold leading-[1.1] text-maroon sm:text-[32px]"
+            className="max-w-full font-display text-h3 font-extrabold leading-[1.1] text-maroon sm:text-h2"
           >
             Create Your QuestGo Account
           </h1>
-          <p className="font-inter text-sm text-muted sm:text-[15px]">
+          <p className="font-sans text-sm text-muted sm:text-md">
             Join the CIT-U student community.
           </p>
         </header>
 
         <form
-          className="flex flex-col gap-4 rounded-2xl border border-[#e5e0d9] bg-white p-5 shadow-[0_10px_24px_#00000012] sm:p-6"
+          className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-5 shadow-md sm:p-6"
           onSubmit={handleSubmit}
           noValidate
           aria-describedby={formMessage ? "registration-status" : undefined}
         >
           <div className="flex flex-col gap-3">
-            <label className="flex flex-col gap-1.5 font-inter text-sm font-semibold text-dark">
+            <label className="flex flex-col gap-1.5 font-sans text-sm font-semibold text-dark">
               Full Name
               <input
                 id="full-name"
@@ -252,13 +252,13 @@ export function RegisterForm() {
                 value={formValues.fullName}
                 onChange={(event) => updateField("fullName", event.target.value)}
                 {...invalidProps("fullName")}
-                className="h-11 rounded-xl border border-[#e8e7e3] bg-cream px-3.5 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-[#7a1f3233]"
+                className="h-11 rounded-xl border border-line bg-cream px-3.5 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-maroon/20"
                 required
               />
               <FieldError id="fullName-error" message={fieldErrors.fullName} />
             </label>
 
-            <label className="flex flex-col gap-1.5 font-inter text-sm font-semibold text-dark">
+            <label className="flex flex-col gap-1.5 font-sans text-sm font-semibold text-dark">
               Course
               <span className="relative flex">
                 <select
@@ -267,7 +267,7 @@ export function RegisterForm() {
                   value={formValues.course}
                   onChange={(event) => updateField("course", event.target.value)}
                   {...invalidProps("course")}
-                  className={`h-11 w-full appearance-none rounded-xl border border-[#e8e7e3] bg-cream pl-3.5 pr-10 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-[#7a1f3233] ${formValues.course ? "text-dark" : "text-gray-500"}`}
+                  className={`h-11 w-full appearance-none rounded-xl border border-line bg-cream pl-3.5 pr-10 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-maroon/20 ${formValues.course ? "text-dark" : "text-gray-500"}`}
                   required
                 >
                   <option value="" disabled>
@@ -284,7 +284,7 @@ export function RegisterForm() {
               <FieldError id="course-error" message={fieldErrors.course} />
             </label>
 
-            <label className="flex flex-col gap-1.5 font-inter text-sm font-semibold text-dark">
+            <label className="flex flex-col gap-1.5 font-sans text-sm font-semibold text-dark">
               Email
               <input
                 id="cit-u-email"
@@ -296,7 +296,7 @@ export function RegisterForm() {
                 value={formValues.email}
                 onChange={(event) => updateField("email", event.target.value)}
                 {...invalidProps("email")}
-                className="h-11 rounded-xl border border-[#e8e7e3] bg-cream px-3.5 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-[#7a1f3233]"
+                className="h-11 rounded-xl border border-line bg-cream px-3.5 font-normal outline-none transition-colors focus:border-maroon focus:bg-white focus:ring-2 focus:ring-maroon/20"
                 required
               />
               <FieldError id="email-error" message={fieldErrors.email} />
@@ -322,7 +322,7 @@ export function RegisterForm() {
             />
 
             <div className="flex flex-col gap-1.5">
-              <span className="font-inter text-sm font-semibold text-dark">
+              <span className="font-sans text-sm font-semibold text-dark">
                 CIT-U ID Photo <span className="text-maroon">*</span>
               </span>
               <input
@@ -332,12 +332,14 @@ export function RegisterForm() {
                 type="file"
                 accept={STUDENT_ID_ACCEPT}
                 className="sr-only"
+                tabIndex={-1}
+                aria-hidden="true"
                 onChange={handleIdSelection}
               />
               <button
                 type="button"
                 onClick={() => idInputRef.current?.click()}
-                className={`flex min-h-[52px] items-center gap-3 rounded-xl border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-[#fdf9eb] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon ${idPhoto ? "border-maroon bg-[#fdf9eb]" : "border-[#d9b8bf] bg-cream"}`}
+                className={`flex min-h-[52px] items-center gap-3 rounded-xl border-[1.5px] border-dashed p-2.5 text-left text-maroon transition-colors hover:border-maroon hover:bg-cream active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-maroon ${idPhoto ? "border-maroon bg-cream" : "border-[#d9b8bf] bg-cream"}`}
                 aria-label="Upload a photo of your CIT-U ID (required)"
                 aria-describedby={fieldErrors.idPhoto ? "student-id-help idPhoto-error" : "student-id-help"}
                 id="student-id-button"
@@ -348,22 +350,22 @@ export function RegisterForm() {
                   </span>
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-inter text-[13px] font-semibold">
+                  <span className="block truncate font-sans text-ui font-semibold">
                     {idPhoto ? idPhoto.name : "Click to upload your CIT-U ID"}
                   </span>
-                  <span className="block font-inter text-xs font-normal text-muted">
+                  <span className="block font-sans text-xs font-normal text-muted">
                     Front side, JPG or PNG. Your name and photo must be clear.
                   </span>
                 </span>
               </button>
-              <p id="student-id-help" className="font-inter text-xs leading-4 text-muted">
+              <p id="student-id-help" className="font-sans text-xs leading-4 text-muted">
                 An admin checks your ID to confirm you&apos;re a CIT-U student. Only QuestGo admins can see it.
               </p>
               <FieldError id="idPhoto-error" message={fieldErrors.idPhoto} />
             </div>
           </div>
 
-          <label className={`flex min-h-11 items-start gap-2 font-inter text-[13px] cursor-pointer ${fieldErrors.terms ? "text-maroon" : "text-muted"}`}>
+          <label className={`flex min-h-11 items-start gap-2 font-sans text-ui cursor-pointer ${fieldErrors.terms ? "text-maroon" : "text-muted"}`}>
             <input
               type="checkbox"
               checked={hasAgreedToTerms}
@@ -401,7 +403,7 @@ export function RegisterForm() {
           {formMessage ? (
             <p
               id="registration-status"
-              className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 font-inter text-[13px] text-maroon"
+              className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 font-sans text-ui text-maroon"
               role="alert"
             >
               {formMessage}
@@ -411,13 +413,13 @@ export function RegisterForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="h-12 rounded-xl bg-maroon px-6 py-2.5 font-inter text-[15px] font-semibold text-white shadow-[0_8px_18px_#7a1f3226] transition-all hover:opacity-95 hover:shadow-[0_12px_24px_#7a1f3240] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-maroon focus:ring-offset-2 disabled:opacity-60 disabled:active:scale-100"
+            className="h-12 rounded-xl bg-maroon px-6 py-2.5 font-sans text-md font-semibold text-white shadow-brand transition-all hover:opacity-95 hover:shadow-brand active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-maroon focus:ring-offset-2 disabled:opacity-60 disabled:active:scale-100"
           >
             {isSubmitting
               ? idUploadFailed ? "UPLOADING ID..." : "CREATING ACCOUNT..."
               : idUploadFailed ? "UPLOAD ID & CONTINUE" : "CREATE ACCOUNT"}
           </button>
-          <p className="text-center font-inter text-sm text-muted">
+          <p className="text-center font-sans text-sm text-muted">
             Already have an account?{" "}
             <Link href="/login" className="font-semibold text-maroon hover:underline">
               Log In
@@ -440,9 +442,9 @@ type PasswordFieldProps = {
 
 function PasswordField({ id, label, value, visible, onChange, onToggle, error }: PasswordFieldProps & { error?: string }) {
   return (
-    <label className="flex flex-col gap-1.5 font-inter text-sm font-semibold text-dark">
+    <label className="flex flex-col gap-1.5 font-sans text-sm font-semibold text-dark">
       {label}
-      <span className="flex h-11 items-center rounded-xl border border-[#e8e7e3] bg-cream px-3.5 transition-colors focus-within:border-maroon focus-within:bg-white focus-within:ring-2 focus-within:ring-[#7a1f3233]">
+      <span className="flex h-11 items-center rounded-xl border border-line bg-cream px-3.5 transition-colors focus-within:border-maroon focus-within:bg-white focus-within:ring-2 focus-within:ring-maroon/20">
         <input
           id={id}
           name={id}
@@ -460,7 +462,7 @@ function PasswordField({ id, label, value, visible, onChange, onToggle, error }:
         <button
           type="button"
           onClick={onToggle}
-          className="ml-1 -mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-[#e8e7e3] bg-white text-muted transition-all hover:text-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#7a1f3233]"
+          className="ml-1 -mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-line bg-white text-muted transition-all hover:text-dark active:scale-95 focus:outline-none focus:ring-2 focus:ring-maroon/20"
           aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`}
           aria-pressed={visible}
         >

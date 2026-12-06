@@ -12,6 +12,7 @@ import { getQuestExpirationMillis } from "@/lib/db/quests";
 import { timestampMillis } from "@/lib/quests/conversations";
 import { questNextStep } from "@/lib/quests/progress";
 import type { Quest } from "@/types/quest";
+import { Money } from "@/components/ui/Money";
 
 const ONGOING_STATUSES = new Set(["accepted", "in_progress", "settlement"]);
 
@@ -67,7 +68,7 @@ export default function DashboardHero() {
       <section className="bg-transparent pt-5 pb-2 sm:pt-6">
         <div className="page-container">
           <ScrollReveal>
-            <div className="relative overflow-hidden rounded-2xl border border-gold/30 bg-dark p-6 text-white shadow-[0_20px_60px_rgba(0,0,0,0.4)] sm:rounded-3xl sm:p-8">
+            <div className="relative overflow-hidden rounded-2xl border border-gold/30 bg-dark p-6 text-white shadow-lg sm:rounded-3xl sm:p-8">
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(122,31,50,0.55)_0%,transparent_60%),radial-gradient(circle_at_100%_0%,rgba(201,162,39,0.16)_0%,transparent_45%)]" />
 
               <div className="relative z-10 space-y-5">
@@ -107,7 +108,7 @@ export default function DashboardHero() {
                     </p>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs font-medium text-parchment/85 sm:text-sm">
                       <span className="font-bold text-gold-bright">
-                        ₱{Number(primary.reward || 0).toLocaleString()} reward
+                        <Money amount={Number(primary.reward || 0)} /> reward
                       </span>
                       {primary.location && (
                         <span className="inline-flex items-center gap-1">
@@ -128,7 +129,7 @@ export default function DashboardHero() {
                   <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:shrink-0">
                     <Link
                       href={activeHref}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 text-[15px] font-bold text-dark shadow-[0_4px_20px_rgba(201,162,39,0.3)] transition hover:bg-[#b08b1e] active:scale-[0.98]"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 text-md font-bold text-dark shadow-brand transition hover:bg-gold-ink active:scale-[0.98]"
                     >
                       Open Quest
                       <ArrowRight className="h-4 w-4" />
@@ -158,7 +159,7 @@ export default function DashboardHero() {
 
                 {others.length > 0 && (
                   <div className="border-t border-white/10 pt-4">
-                    <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-white/60">
+                    <p className="mb-2.5 text-2xs font-bold uppercase tracking-[0.1em] text-white/60">
                       Other ongoing quests ({others.length})
                     </p>
                     <div className="grid gap-2 sm:grid-cols-2">
@@ -172,7 +173,7 @@ export default function DashboardHero() {
                           >
                             <div className="min-w-0">
                               <p className="truncate text-sm font-semibold text-white">{quest.title}</p>
-                              <p className="text-[11px] text-white/65">
+                              <p className="text-2xs text-white/65">
                                 {isReq ? "Your request" : "Running"} ·{" "}
                                 {quest.status.replaceAll("_", " ")}
                               </p>
@@ -196,7 +197,7 @@ export default function DashboardHero() {
     <section className="bg-transparent pt-5 pb-2 sm:pt-6">
       <div className="page-container">
         <ScrollReveal>
-          <div className="relative grid overflow-hidden rounded-2xl border border-white/15 bg-dark shadow-[0_20px_60px_rgba(0,0,0,0.4)] sm:rounded-3xl md:grid-cols-[1.35fr_1fr]">
+          <div className="relative grid overflow-hidden rounded-2xl border border-white/15 bg-dark shadow-lg sm:rounded-3xl md:grid-cols-[1.35fr_1fr]">
             {/* Photo: a banner strip on mobile, a side panel on desktop */}
             <div className="relative h-36 sm:h-44 md:order-last md:h-auto md:min-h-[260px]">
               <Image
@@ -228,14 +229,14 @@ export default function DashboardHero() {
               <div className="flex flex-col gap-3 pt-1 sm:flex-row">
                 <Link
                   href="/quests"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-[15px] font-bold text-dark shadow-[0_4px_20px_rgba(201,162,39,0.3)] transition-all duration-200 hover:bg-[#b08b1e] active:scale-[0.98]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3 text-md font-bold text-dark shadow-brand transition-all duration-200 hover:bg-gold-ink active:scale-[0.98]"
                 >
                   Find a Quest
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/post-quest"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/20 px-6 py-3 text-[15px] font-semibold text-white transition-all duration-200 hover:border-gold hover:bg-white/10 active:scale-[0.98]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/20 px-6 py-3 text-md font-semibold text-white transition-all duration-200 hover:border-gold hover:bg-white/10 active:scale-[0.98]"
                 >
                   Post a Quest
                 </Link>

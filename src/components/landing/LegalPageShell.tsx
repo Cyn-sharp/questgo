@@ -74,7 +74,7 @@ export function LegalSection({
   return (
     <section className="space-y-3">
       <h2 className="text-xl font-bold text-dark tracking-tight">{title}</h2>
-      <div className="space-y-3 text-[15px]">{children}</div>
+      <div className="space-y-3 text-md">{children}</div>
     </section>
   );
 }

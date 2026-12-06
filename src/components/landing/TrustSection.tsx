@@ -67,7 +67,7 @@ export const TrustSection = () => {
         <header className="flex flex-col items-center gap-2 self-stretch w-full text-center">
           <h2
             id="trust-section-heading"
-            className="font-bold text-3xl md:text-[32px] tracking-tight text-white"
+            className="font-bold text-3xl md:text-h2 tracking-tight text-white"
           >
             Built for the CIT-U Student Community
           </h2>
@@ -100,9 +100,9 @@ export const TrustSection = () => {
                     group shine-wrap card-interactive
                     flex h-full flex-col items-start gap-4 p-6
                     rounded-2xl border border-white/15 bg-white
-                    shadow-[0_12px_32px_rgba(0,0,0,0.25)]
+                    shadow-lg
                     hover:bg-maroon-dark hover:border-gold/50
-                    hover:shadow-[0_18px_44px_rgba(0,0,0,0.45)]
+                    hover:shadow-lg
                   "
                 >
                   <div

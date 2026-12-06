@@ -36,6 +36,7 @@ import type { User as UserProfile } from "@/types/user";
 import { ProfileSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useIdStatus } from "@/hooks/useIdStatus";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { Money } from "@/components/ui/Money";
 
 /* ─────────────────────────────────────────────────────────
    SCROLL REVEAL
@@ -57,7 +58,7 @@ const MENU_ITEMS = [
     description: "Check your CIT-U ID status",
     href: "/profile/verification",
     icon: ShieldCheck,
-    iconBg: "bg-[#f6f0e8]",
+    iconBg: "bg-cream",
     iconColor: "text-maroon",
   },
   {
@@ -66,7 +67,7 @@ const MENU_ITEMS = [
     description: "Read past completed and cancelled conversations",
     href: "/profile/archive",
     icon: History,
-    iconBg: "bg-[#fbf0d6]",
+    iconBg: "bg-cream",
     iconColor: "text-gold-ink",
   },
   {
@@ -75,7 +76,7 @@ const MENU_ITEMS = [
     description: "Manage your completed earnings and options",
     href: "/profile/wallet",
     icon: Wallet,
-    iconBg: "bg-[#fdecec]",
+    iconBg: "bg-danger-bg",
     iconColor: "text-maroon",
   },
   {
@@ -84,7 +85,7 @@ const MENU_ITEMS = [
     description: "Rules, public meetups and code of conduct",
     href: "/safety",
     icon: LifeBuoy,
-    iconBg: "bg-[#f6f0e8]",
+    iconBg: "bg-cream",
     iconColor: "text-maroon",
   },
   {
@@ -93,7 +94,7 @@ const MENU_ITEMS = [
     description: "Configure chat and alert systems",
     href: "/notifications",
     icon: Bell,
-    iconBg: "bg-[#f4f2ef]",
+    iconBg: "bg-surface-2",
     iconColor: "text-muted",
   },
   {
@@ -102,7 +103,7 @@ const MENU_ITEMS = [
     description: "Adjust password and profile settings",
     href: "/profile/settings",
     icon: Settings,
-    iconBg: "bg-[#f4f2ef]",
+    iconBg: "bg-surface-2",
     iconColor: "text-muted",
   },
 ] as const;
@@ -178,6 +179,14 @@ export default function ProfilePage() {
     };
   }, [isAuthLoading, router, user]);
 
+  // Keyboard users can leave the edit dialog with Escape, as with a click outside it.
+  useEffect(() => {
+    if (!editOpen) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape" && !isSaving) setEditOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [editOpen, isSaving]);
+
   async function handleSignOut() {
     if (isSigningOut) return;
     setIsSigningOut(true);
@@ -240,7 +249,7 @@ export default function ProfilePage() {
       <div className="page-container py-6 sm:py-10 lg:py-12">
         {/* ───── Profile Hero Card ───── */}
         <ScrollReveal>
-          <section className="relative rounded-2xl bg-white border border-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.3)] mb-4 sm:mb-5">
+          <section className="relative rounded-2xl bg-white border border-white/40 shadow-lg mb-4 sm:mb-5">
             {/* Banner strip — rounded only on top so avatar can hang over cleanly */}
             <div className="relative h-16 sm:h-20 rounded-t-2xl overflow-hidden bg-gradient-to-br from-maroon via-maroon-dark to-maroon-deep">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(201,162,39,0.25)_0%,transparent_50%)]" />
@@ -260,7 +269,7 @@ export default function ProfilePage() {
                         alt={profileName}
                         width={96}
                         height={96}
-                        className="rounded-full bg-white border-4 border-white shadow-[0_8px_20px_rgba(0,0,0,0.2)] w-20 h-20 sm:w-24 sm:h-24"
+                        className="rounded-full bg-white border-4 border-white shadow-md w-20 h-20 sm:w-24 sm:h-24"
                         unoptimized
                       />
                       {idApproved && (
@@ -273,7 +282,7 @@ export default function ProfilePage() {
                     {/* Name + meta — sits fully in white area, never clipped */}
                     <div className="min-w-0 sm:pb-1">
                       <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <h1 className="text-xl sm:text-2xl md:text-[28px] font-extrabold text-dark leading-tight">
+                        <h1 className="text-xl sm:text-2xl md:text-h2 font-extrabold text-dark leading-tight">
                           {profileName}
                         </h1>
 
@@ -311,7 +320,7 @@ export default function ProfilePage() {
                       rounded-xl bg-maroon hover:bg-maroon-dark
                       text-white text-sm font-bold
                       px-5 py-2.5 transition-all duration-300
-                      shadow-[0_8px_18px_rgba(122,31,50,0.28)]
+                      shadow-brand
                       active:scale-[0.98] shrink-0
                       w-full sm:w-auto sm:mb-1
                     "
@@ -334,7 +343,7 @@ export default function ProfilePage() {
               icon: Trophy,
               accentClass: "from-maroon to-maroon-dark",
               valueClass: "text-maroon",
-              iconBg: "bg-[#fdf0f2]",
+              iconBg: "bg-maroon-wash",
             },
             {
               label: "Posted",
@@ -342,13 +351,13 @@ export default function ProfilePage() {
               icon: Send,
               accentClass: "from-dark to-muted",
               valueClass: "text-dark",
-              iconBg: "bg-[#f4f2ef]",
+              iconBg: "bg-surface-2",
             },
             {
               label: "Earnings",
-              value: `₱${stats.earnings.toLocaleString()}`,
+              value: <Money amount={stats.earnings} />,
               icon: Coins,
-              accentClass: "from-gold to-[#b08b1e]",
+              accentClass: "from-gold to-gold-ink",
               valueClass: "text-gold-ink",
               iconBg: "bg-parchment",
             },
@@ -360,8 +369,8 @@ export default function ProfilePage() {
                   className="
                     group shine-wrap card-interactive relative overflow-hidden
                     rounded-2xl border border-white/40 bg-white
-                    p-3 sm:p-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)]
-                    hover:shadow-[0_16px_36px_rgba(0,0,0,0.2)]
+                    p-3 sm:p-5 shadow-md
+                    hover:shadow-lg
                   "
                 >
                   <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${stat.accentClass}`} />
@@ -385,7 +394,7 @@ export default function ProfilePage() {
 
         {/* ───── Menu List ───── */}
         <ScrollReveal delayMs={120}>
-          <section className="rounded-2xl bg-white border border-white/40 shadow-[0_12px_32px_rgba(0,0,0,0.15)] overflow-hidden">
+          <section className="rounded-2xl bg-white border border-white/40 shadow-lg overflow-hidden">
             <ul className="divide-y divide-border">
               {MENU_ITEMS.map((item) => {
                 const Icon = item.icon;
@@ -396,7 +405,7 @@ export default function ProfilePage() {
                       className="
                         group flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4
                         transition-all duration-300
-                        hover:bg-cream active:bg-[#f6f0e8]
+                        hover:bg-cream active:bg-cream
                       "
                     >
                       <div
@@ -420,7 +429,7 @@ export default function ProfilePage() {
 
                       <ChevronRight
                         className="
-                          w-5 h-5 text-subtle shrink-0
+                          w-5 h-5 text-muted/80 shrink-0
                           transition-all duration-300
                           group-hover:text-maroon group-hover:translate-x-0.5
                         "
@@ -439,15 +448,15 @@ export default function ProfilePage() {
                   className="
                     w-full text-left group flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4
                     transition-all duration-300
-                    hover:bg-[#fdecec]/50 active:bg-[#fdecec]
+                    hover:bg-danger-bg/50 active:bg-danger-bg
                   "
                 >
-                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#fdecec] flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
-                    <LogOut className="w-4 h-4 sm:w-5 sm:h-5 text-[#b42318]" />
+                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-danger-bg flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
+                    <LogOut className="w-4 h-4 sm:w-5 sm:h-5 text-danger" />
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm sm:text-base font-bold text-[#b42318]">
+                    <p className="text-sm sm:text-base font-bold text-danger">
                       {isSigningOut ? "Signing out..." : "Sign Out"}
                     </p>
                     <p className="text-xs sm:text-sm text-muted truncate">
@@ -455,7 +464,7 @@ export default function ProfilePage() {
                     </p>
                   </div>
 
-                  <ChevronRight className="w-5 h-5 text-subtle shrink-0 transition-all duration-300 group-hover:text-[#b42318] group-hover:translate-x-0.5" />
+                  <ChevronRight className="w-5 h-5 text-muted/80 shrink-0 transition-all duration-300 group-hover:text-danger group-hover:translate-x-0.5" />
                 </button>
                 {signOutError && (
                   <p role="alert" className="px-5 pb-4 text-sm text-red-700">
@@ -478,7 +487,7 @@ export default function ProfilePage() {
             onClick={() => { if (!isSaving) setEditOpen(false); }}
           >
             <div
-              className="rounded-2xl bg-white border border-white/40 w-full max-w-md p-5 sm:p-6 animate-fade-up shadow-[0_24px_70px_rgba(0,0,0,0.4)]"
+              className="rounded-2xl bg-white border border-white/40 w-full max-w-md p-5 sm:p-6 animate-fade-up shadow-lg"
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
@@ -502,6 +511,7 @@ export default function ProfilePage() {
                   <input
                     type="text"
                     id="profile-name" maxLength={100}
+                    autoFocus
                     value={editName}
                     onChange={(event) => setEditName(event.target.value)}
                     disabled={isSaving}
@@ -541,7 +551,7 @@ export default function ProfilePage() {
                         </option>
                       ))}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/55" />
+                    <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/80" />
                   </div>
                 </div>
               </div>
@@ -565,7 +575,7 @@ export default function ProfilePage() {
                   type="button"
                   onClick={handleSaveProfile}
                   disabled={isSaving}
-                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold shadow-[0_4px_12px_rgba(122,31,50,0.2)] active:scale-95 transition-all"
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold shadow-brand active:scale-95 transition-all"
                 >
                   {isSaving ? "Saving..." : "Save Changes"}
                 </button>

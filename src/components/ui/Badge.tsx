@@ -5,14 +5,15 @@ type Props = HTMLAttributes<HTMLSpanElement> & {
   tone?: "gold" | "maroon" | "muted";
 };
 
+// Atom: a small printed label, like a tag stapled to a notice.
 export function Badge({ className, tone = "gold", ...props }: Props) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide",
-        tone === "gold" && "bg-parchment text-maroon",
-        tone === "maroon" && "bg-[#fff0f0] text-maroon",
-        tone === "muted" && "bg-[#f3f1ec] text-muted",
+        "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-2xs font-bold uppercase tracking-[0.08em]",
+        tone === "gold" && "border-gold/40 bg-parchment text-gold-ink",
+        tone === "maroon" && "border-maroon/20 bg-maroon-wash text-maroon",
+        tone === "muted" && "border-line bg-surface-2 text-muted",
         className
       )}
       {...props}

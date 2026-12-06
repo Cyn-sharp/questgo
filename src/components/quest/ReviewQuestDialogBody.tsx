@@ -1,4 +1,5 @@
 import { Banknote, Clock, MapPin, Paperclip, Wallet } from "lucide-react";
+import { Money } from "@/components/ui/Money";
 
 export type ReviewRow = { label: string; value: string };
 
@@ -28,7 +29,7 @@ function Group({ icon: Icon, label, children }: { icon: typeof MapPin; label: st
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
-        <div className="mt-1 text-[15px] text-dark">{children}</div>
+        <div className="mt-1 text-md text-dark">{children}</div>
       </div>
     </div>
   );
@@ -50,7 +51,7 @@ export function ReviewQuestDialogBody({ title, category, description, reward, pi
             <h3 className="mt-2.5 break-words font-display text-lg font-bold leading-snug text-dark">{title}</h3>
           </div>
           <div className="shrink-0 text-right">
-            <p className="font-display text-2xl font-bold leading-none text-maroon">₱{reward}</p>
+            <p className="text-2xl font-bold leading-none text-maroon"><Money amount={reward} /></p>
             <p className="mt-1 text-xs text-muted">Cash on delivery</p>
           </div>
         </div>

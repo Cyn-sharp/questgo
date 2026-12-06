@@ -14,7 +14,7 @@ const STYLES: Record<string, { label: string; className: string }> = {
 export function StatusBadge({ status, className }: { status: string; className?: string }) {
   const style = STYLES[status] ?? { label: status.replaceAll("_", " "), className: "bg-stone-100 text-stone-600" };
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-semibold", style.className, className)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-2xs font-semibold", style.className, className)}>
       <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
       {style.label}
     </span>

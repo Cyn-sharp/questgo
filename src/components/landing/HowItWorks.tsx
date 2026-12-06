@@ -47,7 +47,7 @@ export const HowItWorks = () => {
         <header className="flex flex-col items-center gap-2 self-stretch w-full text-center">
           <h2
             id="how-it-works-heading"
-            className="font-bold text-2xl sm:text-3xl md:text-[32px] tracking-tight text-white animate-fade-up"
+            className="font-bold text-2xl sm:text-3xl md:text-h2 tracking-tight text-white animate-fade-up"
           >
             How It Works
           </h2>
@@ -74,16 +74,16 @@ export const HowItWorks = () => {
                 group shine-wrap card-interactive
                 flex h-full flex-col items-start gap-2.5 p-5 sm:p-6
                 rounded-2xl border border-white/15 bg-white
-                shadow-[0_8px_24px_rgba(0,0,0,0.2)]
+                shadow-md
                 hover:bg-maroon-dark hover:border-gold/50
-                hover:shadow-[0_18px_44px_rgba(0,0,0,0.4)]
+                hover:shadow-lg
               "
             >
               {/* Number */}
               <span
                 className="
                   relative z-[1]
-                  font-extrabold text-3xl sm:text-[40px] leading-none tracking-tight text-gold-ink
+                  font-extrabold text-3xl sm:text-h1 leading-none tracking-tight text-gold-ink
                   transition-all duration-300
                   group-hover:text-parchment
                   group-hover:scale-105

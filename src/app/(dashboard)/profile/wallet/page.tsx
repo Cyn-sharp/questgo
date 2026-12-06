@@ -41,9 +41,9 @@ export default function WalletPage() {
         <>
           <Panel>
             <div className="grid gap-4 sm:grid-cols-3">
-              <div><p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Rewards earned</p><p className="text-2xl font-bold">{money(earned)}</p></div>
-              <div><p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Purchases reimbursed</p><p className="text-2xl font-bold">{money(reimbursed)}</p></div>
-              <div><p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Total received</p><p className="text-2xl font-bold">{money(earned + reimbursed)}</p></div>
+              <div><p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Rewards earned</p><p className="font-mono tabular-nums text-2xl font-bold">{money(earned)}</p></div>
+              <div><p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Purchases reimbursed</p><p className="font-mono tabular-nums text-2xl font-bold">{money(reimbursed)}</p></div>
+              <div><p className="text-xs font-semibold uppercase tracking-wide text-stone-500">Total received</p><p className="font-mono tabular-nums text-2xl font-bold">{money(earned + reimbursed)}</p></div>
             </div>
           </Panel>
           <Panel title="Completed quests">
@@ -52,7 +52,7 @@ export default function WalletPage() {
               {rows.map((row) => (
                 <li key={row.id} className="flex items-center justify-between gap-3 py-3">
                   <span className="min-w-0 truncate font-semibold">{row.title}</span>
-                  <span className="shrink-0 text-sm">{money(row.reward)}{row.reimbursement ? ` + ${money(row.reimbursement)} reimbursed` : ""}</span>
+                  <span className="shrink-0 font-mono text-sm tabular-nums">{money(row.reward)}{row.reimbursement ? ` + ${money(row.reimbursement)} reimbursed` : ""}</span>
                 </li>
               ))}
             </ul>

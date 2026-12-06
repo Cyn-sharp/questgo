@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { QuestCard } from "./QuestCard";
+import { Money } from "@/components/ui/Money";
 
 type FloatingCardProps = {
   width: number;
@@ -218,7 +219,7 @@ export const HeroSection = () => {
             <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-2">
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center gap-2 bg-gold active:scale-95 text-dark px-6 py-3.5 rounded-xl font-bold text-[15px] shadow-[0_4px_20px_rgba(201,162,39,0.25)] transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 bg-gold active:scale-95 text-dark px-6 py-3.5 rounded-xl font-bold text-md shadow-brand transition-all duration-200"
               >
                 Find a Quest
                 <svg
@@ -237,7 +238,7 @@ export const HeroSection = () => {
               </Link>
               <Link
                 href="/login"
-                className="inline-flex items-center justify-center border-2 border-solid border-white/20 active:scale-95 text-white px-6 py-3.5 rounded-xl transition-all duration-200 font-semibold text-[15px]"
+                className="inline-flex items-center justify-center border-2 border-solid border-white/20 active:scale-95 text-white px-6 py-3.5 rounded-xl transition-all duration-200 font-semibold text-md"
               >
                 Post a Quest
               </Link>
@@ -258,12 +259,11 @@ export const HeroSection = () => {
               mouseY={mouse.y}
               depth={0.6}
             >
-              <p className="text-xs font-bold tracking-[0.06em] uppercase text-[#8a6a1f]">
+              <p className="text-xs font-bold tracking-[0.06em] uppercase text-gold-deep">
                 Quest reward
               </p>
               <p className="mt-0.5 font-extrabold text-lg text-maroon">
-                ₱250
-                <span className="text-xs font-semibold text-muted inline-block">.00</span>
+                <Money amount="250.00" />
               </p>
               <p className="mt-0.5 text-xs text-muted font-medium leading-tight">
                 Print &amp; deliver docs
@@ -288,7 +288,7 @@ export const HeroSection = () => {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-dark leading-tight">Abejo C.</p>
-                  <p className="text-xs font-semibold text-[#8a6a1f] leading-tight">BS CpE</p>
+                  <p className="text-xs font-semibold text-gold-deep leading-tight">BS CpE</p>
                 </div>
               </div>
               <div className="mt-1.5 flex items-center gap-1">
@@ -312,7 +312,7 @@ export const HeroSection = () => {
               depth={0.7}
             >
               <div className="flex items-center gap-1">
-                <div className="h-3.5 w-3.5 rounded-full bg-[#1f7a4c] flex items-center justify-center shrink-0">
+                <div className="h-3.5 w-3.5 rounded-full bg-success flex items-center justify-center shrink-0">
                   <svg
                     width="8"
                     height="8"
@@ -326,7 +326,7 @@ export const HeroSection = () => {
                     <path d="M20 6L9 17l-5-5" />
                   </svg>
                 </div>
-                <span className="text-xs font-extrabold tracking-[0.04em] uppercase text-[#1f7a4c]">
+                <span className="text-xs font-extrabold tracking-[0.04em] uppercase text-success">
                   Completed
                 </span>
               </div>

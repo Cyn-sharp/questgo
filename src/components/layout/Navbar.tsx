@@ -68,7 +68,7 @@ export const HeaderContainer = (): ReactElement => {
               <li key={item.label}>
                 <Link
                   href={item.href}
-                  className="inline-flex h-9 items-center rounded-full px-3.5 text-[14px] font-medium text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium text-white/75 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   {item.label}
                 </Link>
@@ -80,13 +80,13 @@ export const HeaderContainer = (): ReactElement => {
         <div className="inline-flex shrink-0 items-center gap-2 sm:gap-3">
           <Link
             href="/login"
-            className="hidden h-10 items-center justify-center rounded-xl border border-white/20 px-4 text-[14px] font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:inline-flex"
+            className="hidden h-10 items-center justify-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:inline-flex"
           >
             Log In
           </Link>
           <Link
             href="/register"
-            className="hidden h-10 items-center justify-center rounded-xl bg-gold px-4 text-[14px] font-semibold text-dark shadow-[0_4px_18px_rgba(201,162,39,0.25)] transition hover:bg-[#b08b1e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-dark sm:inline-flex"
+            className="hidden h-10 items-center justify-center rounded-xl bg-gold px-4 text-sm font-semibold text-dark shadow-brand transition hover:bg-gold-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-dark sm:inline-flex"
           >
             Register
           </Link>
@@ -133,7 +133,7 @@ export const HeaderContainer = (): ReactElement => {
                 <Link 
                   href="/login" 
                   onClick={() => setIsMenuOpen(false)} 
-                  className="flex min-h-11 items-center rounded-lg px-3 font-inter text-sm font-semibold text-white/90 hover:bg-white/10"
+                  className="flex min-h-11 items-center rounded-lg px-3 font-sans text-sm font-semibold text-white/90 hover:bg-white/10"
                 >
                   Log In
                 </Link>
@@ -142,7 +142,7 @@ export const HeaderContainer = (): ReactElement => {
                 <Link 
                   href="/register" 
                   onClick={() => setIsMenuOpen(false)} 
-                  className="flex min-h-11 items-center rounded-lg px-3 font-inter text-sm font-semibold text-white/90 hover:bg-white/10"
+                  className="flex min-h-11 items-center rounded-lg px-3 font-sans text-sm font-semibold text-white/90 hover:bg-white/10"
                 >
                   Register
                 </Link>
@@ -239,7 +239,7 @@ export const Navbar = (): ReactElement => {
             className="flex min-h-11 min-w-11 items-center gap-2.5 rounded-full p-1.5 ring-1 ring-white/10 transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:pr-3.5"
           >
             <Avatar name={headerName} src={currentProfile?.profilePhotoUrl || firebaseUser?.photoURL} size={30} />
-            <span className="hidden max-w-[9rem] truncate text-[14px] font-medium text-white lg:block">{firstName}</span>
+            <span className="hidden max-w-[9rem] truncate text-sm font-medium text-white lg:block">{firstName}</span>
           </Link>
         </div>
       </div>

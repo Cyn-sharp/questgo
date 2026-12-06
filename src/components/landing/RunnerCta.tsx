@@ -21,7 +21,7 @@ export function RunnerCta() {
             <p className="mt-4 text-base text-parchment/85">
               Every verified CIT-U student can run quests. There&apos;s no separate application: once your ID is approved, you&apos;re ready.
             </p>
-            <Link href="/register" className="mt-6 inline-flex min-h-12 items-center rounded-xl bg-gold-bright px-6 py-3 text-[15px] font-semibold text-dark hover:brightness-95">
+            <Link href="/register" className="mt-6 inline-flex min-h-12 items-center rounded-xl bg-gold-bright px-6 py-3 text-md font-semibold text-dark hover:brightness-95">
               Create your account
             </Link>
             <p className="mt-3 text-xs text-parchment/75">
@@ -30,7 +30,7 @@ export function RunnerCta() {
           </div>
           <ol className="grid max-w-xl gap-3">
             {STEPS.map((step) => (
-              <li key={step.n} className="flex gap-4 rounded-2xl bg-white p-4 shadow-[0_8px_24px_rgba(0,0,0,0.15)]">
+              <li key={step.n} className="flex gap-4 rounded-2xl bg-white p-4 shadow-md">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-maroon text-sm font-bold text-white">{step.n}</span>
                 <div>
                   <h3 className="text-base font-bold text-dark">{step.title}</h3>

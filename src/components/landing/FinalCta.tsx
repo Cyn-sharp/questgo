@@ -36,13 +36,13 @@ export const FinalCta = () => {
           >
             <a
               href="/register"
-              className="inline-flex items-center justify-center px-6 py-3 bg-gold hover:bg-[#b08b1e] rounded-xl font-bold text-[15px] text-dark shadow-[0_4px_20px_rgba(201,162,39,0.3)] hover:shadow-[0_6px_24px_rgba(201,162,39,0.55)] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="inline-flex items-center justify-center px-6 py-3 bg-gold hover:bg-gold-ink rounded-xl font-bold text-md text-dark shadow-brand hover:shadow-brand transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               Create an Account
             </a>
             <a
               href="/login"
-              className="inline-flex items-center justify-center px-6 py-3 bg-transparent hover:bg-white/10 rounded-xl border-2 border-solid border-white/20 transition font-semibold text-[15px] text-white hover:border-gold hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="inline-flex items-center justify-center px-6 py-3 bg-transparent hover:bg-white/10 rounded-xl border-2 border-solid border-white/20 transition font-semibold text-md text-white hover:border-gold hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               Log In
             </a>

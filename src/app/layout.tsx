@@ -1,19 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-// Font pairing: Outfit (geometric display) for headings and the brand,
-// Inter (neutral, highly legible) for body text and interface labels.
+// Campus-noticeboard type: Bricolage Grotesque (expressive, poster-like) for
+// headings and the brand, Inter for body text and interface labels, and
+// JetBrains Mono for every peso amount, countdown and handover code.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter-face",
   display: "swap",
 });
 
-const outfit = Outfit({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-outfit-face",
+  variable: "--font-bricolage-face",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-jetbrains-face",
   display: "swap",
 });
 
@@ -37,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
+    <html lang="en" className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable}`}>
       <body className="min-h-dvh font-sans antialiased">
         {children}
       </body>

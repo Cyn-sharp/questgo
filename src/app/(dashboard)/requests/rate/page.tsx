@@ -228,7 +228,7 @@ export default function RateQuestPage() {
                 </div>
 
                 {pageError && (
-                  <div className="rounded-xl border border-[#f1c0c0] bg-[#fff3f3] p-3 text-sm text-[#b42318]">
+                  <div className="rounded-xl border border-[#f1c0c0] bg-danger-bg p-3 text-sm text-danger">
                     {pageError}
                   </div>
                 )}
@@ -238,7 +238,7 @@ export default function RateQuestPage() {
                     <button
                       type="submit"
                       disabled={submitting || !quest || !revieweeId}
-                      className="btn-primary w-full justify-center py-3.5 text-[15px] font-bold"
+                      className="btn-primary w-full justify-center py-3.5 text-md font-bold"
                     >
                       {submitting ? "Submitting..." : "Submit Rating"}
                     </button>
@@ -259,7 +259,7 @@ export default function RateQuestPage() {
                     </div>
                   </div>
                 ) : (
-                  <div className="rounded-xl bg-[#eefbf3] border border-green-200 p-4 text-center">
+                  <div className="rounded-xl bg-success-bg border border-green-200 p-4 text-center">
                     <div className="flex items-center justify-center gap-2 text-green-800 font-bold text-sm">
                       <CheckCircle2 className="w-4 h-4 text-green-600" />
                       Thank you! Rating submitted.
@@ -269,9 +269,9 @@ export default function RateQuestPage() {
               </form>
 
               {/* Bottom Notice Banner */}
-              <div className="mt-8 rounded-xl border border-[#f0e0a8] bg-[#fbf6e4] p-3.5 text-left flex items-start gap-2.5">
-                <Info className="w-4 h-4 text-[#8a6a1f] shrink-0 mt-0.5" />
-                <p className="text-xs text-[#8a6a1f] leading-relaxed">
+              <div className="mt-8 rounded-xl border border-[#f0e0a8] bg-cream p-3.5 text-left flex items-start gap-2.5">
+                <Info className="w-4 h-4 text-gold-deep shrink-0 mt-0.5" />
+                <p className="text-xs text-gold-deep leading-relaxed">
                   Your rating helps build trust between students in the QuestGo
                   community.
                 </p>

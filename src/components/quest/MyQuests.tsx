@@ -12,6 +12,7 @@ import { StatusBadge } from "./StatusBadge";
 import type { Quest } from "@/types/quest";
 import { MyQuestsSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
+import { Money } from "@/components/ui/Money";
 
 type Section = "active" | "attention" | "history";
 
@@ -93,10 +94,10 @@ export function MyQuests() {
 
       <div className="grid gap-4 md:grid-cols-2">
         {!loading && records.map((quest) => (
-          <article key={quest.id} className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:p-6">
+          <article key={quest.id} className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-5 shadow-md sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <StatusBadge status={expired(quest) ? "expired" : quest.status} />
-              <span className="font-display text-xl font-bold text-maroon tabular-nums">₱{quest.reward.toLocaleString()}</span>
+              <Money amount={quest.reward} className="text-xl font-bold text-maroon" />
             </div>
             <h2 className="font-display text-lg font-semibold leading-snug text-dark">{quest.title}</h2>
             <dl className="grid gap-1.5 text-sm text-muted">

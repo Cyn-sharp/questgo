@@ -6,12 +6,12 @@
 
 ---
 
-## ▶ RESUME HERE — progress log (updated 2026-12-04, handoff to Sean)
+## ▶ RESUME HERE — progress log (updated 2026-12-06, Phase 5 done by Sean)
 
-**To continue, tell Claude:** "Continue TODO_FINAL_POLISH.md from the progress log." Branch: `ADFTTFU` (nothing pushed yet; `dev` is protected, so use a PR).
+**To continue, tell Claude:** "Continue TODO_FINAL_POLISH.md from the progress log." Branches: Phases 1–4 are pushed as `phase-1-4-polish`; Phase 5 is on `phase-5-visual` (made from it). `dev` is protected, so use a PR.
 
 **Rules from the owner (keep following them):** no "AI template" look; keep replies short; ask before long multi-step jobs; Windows + PowerShell/Git Bash, files use CRLF (use the Edit tool, no Python installed).
-**Before every commit run:** `npx tsc --noEmit`, `npm run lint`, `npm test` (126 tests), `npm run build`. Firestore changes: also `npm run test:workflow` (needs Java 21; 15 tests).
+**Before every commit run:** `npx tsc --noEmit`, `npm run lint`, `npm test` (129 tests), `npm run build`. Firestore changes: also `npm run test:workflow` (needs Java 21; 15 tests).
 
 | Phase | State | Commit |
 |---|---|---|
@@ -19,16 +19,25 @@
 | 2 Mobile & responsiveness | ✅ Done | `71cb11a` |
 | 3 Convenience & workflow | ✅ Done | `bb1881c` |
 | 4 Resilience, speed, refactor | ✅ Core done and verified (emulator tests 15/15). Leftovers below. | `c87f91a`, `349159b` |
-| 5 Typography & visual system | ⏸ **STOPPED HERE: waiting for the owner to approve the design direction.** Nothing built. | — |
-| 6 Motion & wow-factor | ⏳ Not started | — |
+| 5 Typography & visual system | ✅ Done. Direction approved by Sean 2026-12-06. Emulator tests 15/15. | (Phase 5 commit) |
+| 6 Motion & wow-factor | ⏸ **NEXT.** Not started. | — |
 
-### ▶ NEXT STEP: Phase 5 design direction (needs approval before building)
-Claude proposed "campus noticeboard, not SaaS". Ask the owner to confirm or change it, then build:
-- **Type:** Bricolage Grotesque (display) + Inter (body/UI, already used) + JetBrains Mono tabular numerals for every ₱ amount, countdown and handover code. Real type scale (see the Phase 5 section below), 11px minimum, replace the arbitrary `text-[Npx]` sizes.
-- **Colour:** keep maroon/gold tokens, fix the measured WCAG contrast failures, one warm off-white "paper" tone, gold as accent only (rewards, calls to action).
-- **Surfaces:** flat paper cards, thin border, hard offset shadow (pinned-note feel); quest cards like a ticket stub with a perforated divider; ₱ sign smaller and raised in mono.
-- **Avoid (reads as AI template):** purple/blue gradients, glassmorphism, glow, floating blobs, sparkle emoji, identical big-soft-shadow rounded cards, gradient text.
-- **Scope:** fonts, tokens, contrast, font-size cleanup, restyle shared `Card`, `Button`, badge. No page layout redesign in Phase 5. Motion belongs to Phase 6 and must respect reduced-motion.
+### ▶ NEXT STEP: Phase 6 (motion & wow-factor)
+Build the Phase 6 section below, in its order. Keep to the Phase 5 look: "campus noticeboard, not SaaS".
+- Start with reduced motion: wrap the app in `<MotionConfig reducedMotion="user">` (not done yet), then `LazyMotion`.
+- Motion should feel physical (paper lifting, stamping, tearing), not glowy. Animate transform/opacity only.
+
+### Phase 5 — what was built (so Phase 6 can reuse it)
+- **Fonts** (`layout.tsx`): Bricolage Grotesque = `font-display`, Inter = `font-sans`, JetBrains Mono = `font-mono`. The `font-outfit`/`font-inter` aliases are gone.
+- **Type scale** (`globals.css` `@theme`): `text-2xs` (11px minimum), `text-ui` (13), `text-md` (15), fluid `text-h3`/`text-h2`/`text-h1`/`text-display`. No `text-[Npx]` left.
+- **Colours:** added `surface-2`, `line`, `maroon-wash`, `success(-bg)`, `danger(-bg)`; renamed `gold-light` → `gold-deep`. 16 arbitrary hex classes left (decorative gold gradients, a few tints).
+- **Shadows/radii:** `shadow-xs/sm/md/lg/brand`, plus `shadow-pin` / `shadow-pin-sm` (hard offset, the noticeboard look); `rounded-control`, `rounded-card`. One arbitrary shadow left on purpose: the 9999px spotlight in `GuideTour`.
+- **Atoms:** `Button`, `Card`, `Badge` and the `.btn-primary/.btn-outline/.card-surface/.badge-gold` classes restyled (printed tag, pinned paper); new `Money` atom (mono digits, small raised ₱) used for rewards, totals and stats; countdowns and the handover code are mono too.
+- **Quest cards** (dashboard + marketplace): ticket stubs (`.ticket`, `.perforation` tear line); they lift on hover instead of turning maroon.
+- **Live quest:** `QuestStatusStepper` (logic in `src/lib/quests/stepper.ts`, tested) and `KeyValueGrid` molecules.
+- **Contrast:** every item in the Phase 5 table fixed; disabled buttons are flat grey with readable text.
+- Also carried over: marketplace search label, Escape closes Edit Profile, hidden ID file inputs out of the Tab order.
+- **Needs a look on a real device** (not checked in a browser by the AI): the tear-line notches assume the dark maroon page behind the cards.
 
 ### Phase 4 leftovers (optional, lower value, regression risk)
 - Use the `Button`/`Field`/`Input`/`PasswordInput` atoms in forms (they exist but are barely used).
@@ -43,7 +52,7 @@ Claude proposed "campus noticeboard, not SaaS". Ask the owner to confirm or chan
 - Vercel → Storage → Create → Blob → connect to the project, then redeploy.
 - GitHub repo → Settings → Secrets: add `APP_URL` and `CRON_SECRET` for the 15-minute job.
 - Remove `NEXT_PUBLIC_ALLOW_TEST_GMAIL` in Vercel when Gmail testing ends.
-- Push `ADFTTFU` and open a PR to `dev` when ready.
+- Push `phase-5-visual` and open a PR to `dev` when ready (after `phase-1-4-polish` is merged, or base the PR on it).
 
 ---
 
@@ -360,7 +369,7 @@ Claude proposed "campus noticeboard, not SaaS". Ask the owner to confirm or chan
 
 ## Phase 5 — Typography, Contrast & Visual System Upgrade
 
-- [ ] **[High] Establish a type scale + font pairing**
+- [x] **[High] Establish a type scale + font pairing**
   - **Target:** `src/app/layout.tsx` (fonts), `src/app/globals.css` (`@theme`)
   - **Current:** Inter + Outfit; 17 arbitrary sizes (`text-[12px]`×29, `[15px]`×27, `[13px]`×20, `[9px]`, `[11.5px]` …), `text-xs` ×238, duplicate aliases (`font-outfit`/`font-display`, `font-inter`/`font-sans`), no mono, only 10 `clamp()`s.
   - **Recommended pairing (all `next/font/google`):** **Bricolage Grotesque** (display — expressive, collegiate, pairs with maroon/gold) · **Inter** (body/UI — keep) · **JetBrains Mono** (₱ amounts, countdowns, codes, IDs).
@@ -381,7 +390,7 @@ Claude proposed "campus noticeboard, not SaaS". Ask the owner to confirm or chan
   - Use `font-mono tabular-nums` for every `₱` value; 11 px minimum (`NotificationBell.tsx` `text-[9px]`, `StudentIdCheck.tsx` `text-[10px]`).
   - **Done when:** `grep -c "text-\[[0-9]"` → 0; headings use `text-h1…h3`; one alias per font.
 
-- [ ] **[High] Fix measured WCAG contrast failures**
+- [x] **[High] Fix measured WCAG contrast failures**
 
   | Pair | Ratio | Location | Fix |
   |---|---|---|---|
@@ -396,7 +405,7 @@ Claude proposed "campus noticeboard, not SaaS". Ask the owner to confirm or chan
   - Also rename `--color-gold-light: #8a6a1f` (it's *darker* than gold) → `--color-gold-deep`, and replace the 8 raw `text-[#8a6a1f]`.
   - **Done when:** axe / Lighthouse report 0 contrast issues on `/dashboard`, `/post-quest`, `/notifications`.
 
-- [ ] **[Medium] Tokenise colours, shadows, radii**
+- [x] **[Medium] Tokenise colours, shadows, radii**
   - **Target:** `globals.css` + call sites (222 arbitrary hex classes; 92 arbitrary `shadow-[…]`; stray `rounded-[10px]`, `[32px]`, `[40px]`; off-palette slate/stone/gray/emerald in admin, wallet, LiveQuest)
   - **Fix:**
     ```css
@@ -411,7 +420,7 @@ Claude proposed "campus noticeboard, not SaaS". Ask the owner to confirm or chan
     Replace `[#4a4340]`→`muted`, `[#7a1f32]`→`maroon`, etc.
   - **Done when:** < 20 arbitrary hex values remain; every shadow uses a token.
 
-- [ ] **[Medium] Live quest screen looks unstyled**
+- [x] **[Medium] Live quest screen looks unstyled**
   - **Target:** `src/components/quest/LiveQuest.tsx` (~L70-100: plain-text status chain, `text-gray-600`, bare `<dl>`)
   - **Fix:** `QuestStatusStepper` molecule (5 nodes, animated fill), `KeyValueGrid` molecule, mono countdown chip.
   - **Done when:** The active-quest page matches the dashboard's visual quality — this is the core demo screen.

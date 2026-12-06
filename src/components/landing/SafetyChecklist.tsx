@@ -58,7 +58,7 @@ export const SafetyChecklist = () => {
       {/* Header reveal — static text */}
       <ScrollReveal className="w-full">
         <header className="relative flex w-full flex-col items-center gap-2 text-center">
-          <h2 id="safety-checklist-title" className="font-bold text-2xl sm:text-3xl tracking-tight text-white md:text-[32px]">
+          <h2 id="safety-checklist-title" className="font-bold text-2xl sm:text-3xl tracking-tight text-white md:text-h2">
             Campus Safety First
           </h2>
           <p className="font-normal text-sm sm:text-base text-parchment/85">Multiple layers of verification and transparency</p>
@@ -106,17 +106,17 @@ export const SafetyChecklist = () => {
                   whileTap={{ scale: 0.98 }}
                   className={`group relative flex min-h-[68px] w-full items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-[box-shadow,border-color,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                     isActive
-                      ? "border-gold bg-white shadow-[0_12px_28px_rgba(0,0,0,0.3)]"
-                      : "border-white/15 bg-white hover:border-gold hover:bg-white hover:shadow-[0_8px_16px_rgba(0,0,0,0.15)]"
+                      ? "border-gold bg-white shadow-md"
+                      : "border-white/15 bg-white hover:border-gold hover:bg-white hover:shadow-md"
                   }`}
                   onClick={() => setSelectedIndex(selectedIndex === index ? null : index)}
                   aria-expanded={isActive}
                   aria-pressed={selectedIndex === index}
                 >
-                  <span aria-hidden="true" className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#e8d9a8] bg-[#fdf9eb]">
-                    <span className="text-xs font-bold text-[#8a6a1f]">&#10003;</span>
+                  <span aria-hidden="true" className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-parchment bg-cream">
+                    <span className="text-xs font-bold text-gold-deep">&#10003;</span>
                   </span>
-                  <span className={`font-medium text-sm sm:text-[15px] leading-snug transition-opacity duration-200 ${isActive ? "opacity-0" : "text-dark"}`}>
+                  <span className={`font-medium text-sm sm:text-md leading-snug transition-opacity duration-200 ${isActive ? "opacity-0" : "text-dark"}`}>
                     {safetyCheck.title}
                   </span>
 
@@ -127,7 +127,7 @@ export const SafetyChecklist = () => {
                     className={`pointer-events-none absolute inset-0 flex items-center gap-3 bg-maroon-dark px-4 py-3 text-white ${isActive ? "" : "invisible"}`}
                   >
                     <span aria-hidden="true" className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold text-xs font-bold text-dark">&#10003;</span>
-                    <span className="font-inter text-xs sm:text-[13px] leading-relaxed text-white/95">{safetyCheck.description}</span>
+                    <span className="font-sans text-xs sm:text-ui leading-relaxed text-white/95">{safetyCheck.description}</span>
                   </motion.span>
                 </motion.button>
               </motion.li>

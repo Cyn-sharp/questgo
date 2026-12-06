@@ -17,12 +17,16 @@ import { SafetyActions } from "./SafetyActions";
 import dynamic from "next/dynamic";
 // Map and QR code are heavy and only needed on active quests: load them on demand.
 const RunnerMap = dynamic(() => import("./RunnerMap").then((m) => m.RunnerMap), { ssr: false, loading: () => <div className="h-64 animate-pulse rounded-xl bg-stone-100" /> });
-const HandoverQr = dynamic(() => import("./HandoverQr").then((m) => m.HandoverQr), { ssr: false, loading: () => <div className="h-40 animate-pulse rounded-xl bg-amber-50" /> });
+const HandoverQr = dynamic(() => import("./HandoverQr").then((m) => m.HandoverQr), { ssr: false, loading: () => <div className="skeleton skeleton-gold h-40 rounded-control" /> });
 import { QuestDetailSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
 import { useIdStatus } from "@/hooks/useIdStatus";
 import { ErrorCard } from "@/components/ui/ErrorCard";
 import { idLockedMessage } from "@/lib/auth/id-check";
+import { Money } from "@/components/ui/Money";
+import { QuestStatusStepper } from "@/components/quest/QuestStatusStepper";
+import { KeyValueGrid } from "@/components/quest/KeyValueGrid";
+import { questStep } from "@/lib/quests/stepper";
 
 export function LiveQuest({ id, participantsOnly = false }: { id: string; participantsOnly?: boolean }) {
   const { user, quest, loading: dataLoading, error } = useQuest(id);
@@ -89,29 +93,29 @@ export function LiveQuest({ id, participantsOnly = false }: { id: string; partic
     <Link href="/requests" onClick={(event) => { if (window.history.length > 1) { event.preventDefault(); router.back(); } }} className="inline-flex min-h-11 items-center text-white underline">Back</Link>
     <Card className="mt-5 p-6 sm:p-8 space-y-5">
       <div className="flex flex-wrap justify-between gap-3"><span className="badge-gold">{quest.category}</span><span className="font-semibold capitalize">{status.replaceAll("_", " ")}</span></div>
-      <h1 className="text-3xl font-bold text-maroon">{quest.title}</h1>
-      <section aria-label="Your next step" className="rounded-xl bg-amber-50 p-4 space-y-2">
-        <p className="text-sm font-semibold">{requester ? "You are the requester" : runner ? "You are the runner" : "Become this quest's runner"}</p>
-        <p>{questNextStep({ ...quest, status }, requester)}</p>
-        <p className="text-xs text-gray-600">Posted → Accepted → In progress → Ready for handover → Completed</p>
+      <h1 className="font-display text-h2 font-bold text-maroon">{quest.title}</h1>
+      <QuestStatusStepper state={questStep({ ...quest, status }, expired)} />
+      <section aria-label="Your next step" className="rounded-control border border-gold/40 bg-parchment/50 p-4 space-y-1.5">
+        <p className="text-2xs font-bold uppercase tracking-[0.1em] text-gold-ink">{requester ? "You are the requester" : runner ? "You are the runner" : "Become this quest's runner"}</p>
+        <p className="font-medium text-dark">{questNextStep({ ...quest, status }, requester)}</p>
       </section>
       <p className="whitespace-pre-wrap break-words">{quest.description}</p>
-      {quest.requirements && <section aria-label="Task requirements" className="rounded-xl border p-4"><h2 className="font-bold mb-3">Task requirements</h2><dl className="grid sm:grid-cols-2 gap-3">{(CATEGORY_FIELDS[quest.category] || []).map((field) => <div key={field.key}><dt className="font-semibold">{field.label}</dt><dd className="break-words">{quest.requirements?.[field.key]}</dd></div>)}</dl></section>}
+      {quest.requirements && <section aria-label="Task requirements" className="rounded-control border border-line p-4"><h2 className="font-display text-h3 font-bold mb-3">Task requirements</h2><dl className="grid sm:grid-cols-2 gap-3">{(CATEGORY_FIELDS[quest.category] || []).map((field) => <div key={field.key}><dt className="font-semibold">{field.label}</dt><dd className="break-words">{quest.requirements?.[field.key]}</dd></div>)}</dl></section>}
       <PrintingFile quest={quest} canOpen={requester || runner} />
-      <p className="text-2xl font-bold">₱{quest.reward.toLocaleString()} <span className="text-sm font-normal">Runner reward — separate from purchase cost</span></p>
+      <p className="text-2xl font-bold"><Money amount={quest.reward} /> <span className="text-sm font-normal">Runner reward — separate from purchase cost</span></p>
       <QuestRecovery quest={quest} uid={user.uid} now={now} />
-      <dl className="grid sm:grid-cols-2 gap-4">
-        <div><dt className="font-semibold">Requester</dt><dd>{quest.requesterName || "Requester"}{requester && " (you)"}</dd></div>
-        <div><dt className="font-semibold">Runner</dt><dd>{quest.runnerName || "Waiting for a runner"}{runner && " (you)"}</dd></div>
-        <div><dt className="font-semibold">Pickup location</dt><dd>{quest.location}</dd></div>
-        <div><dt className="font-semibold">Meet-up point</dt><dd>{quest.meetUpPoint}</dd></div>
-        <div><dt className="font-semibold">Preferred time</dt><dd>{quest.preferredTime || "Not set — agree it in Messenger"}</dd></div>
-        {quest.status === "available" && <div><dt className="font-semibold">Time to accept</dt><dd>{expired ? "Expired" : `${Math.floor(remaining / 60000)}:${String(Math.floor(remaining / 1000) % 60).padStart(2, "0")}`}</dd></div>}
-      </dl>
+      <KeyValueGrid items={[
+        { label: "Requester", value: <>{quest.requesterName || "Requester"}{requester && " (you)"}</> },
+        { label: "Runner", value: <>{quest.runnerName || "Waiting for a runner"}{runner && " (you)"}</> },
+        { label: "Pickup location", value: quest.location },
+        { label: "Meet-up point", value: quest.meetUpPoint },
+        { label: "Preferred time", value: quest.preferredTime || "Not set — agree it in Messenger" },
+        ...(quest.status === "available" ? [{ label: "Time to accept", mono: true, value: expired ? "Expired" : `${Math.floor(remaining / 60000)}:${String(Math.floor(remaining / 1000) % 60).padStart(2, "0")}` }] : []),
+      ]} />
       {["available", "accepted", "in_progress"].includes(status) && <RunnerMap quest={quest} uid={user.uid} now={now} />}
-      {quest.completionRequestedAt && quest.status === "in_progress" ? <p className="rounded-xl bg-amber-50 p-4">The runner has marked the work ready. At meet-up, the requester shows the handover QR code and the runner scans it after payment to complete the quest.</p> : null}
+      {quest.completionRequestedAt && quest.status === "in_progress" ? <p className="rounded-control border border-gold/40 bg-parchment/50 p-4">The runner has marked the work ready. At meet-up, the requester shows the handover QR code and the runner scans it after payment to complete the quest.</p> : null}
       {requester && quest.status === "available" && !expired && <p>Waiting for a runner. You can post again after this quest is cancelled, expires, or is completed.</p>}
-      {quest.cancellationRequestedBy && (requester || runner) && ["accepted", "in_progress"].includes(status) && <section aria-label="Cancellation request" className="rounded-xl bg-amber-50 p-4 space-y-3">
+      {quest.cancellationRequestedBy && (requester || runner) && ["accepted", "in_progress"].includes(status) && <section aria-label="Cancellation request" className="rounded-control border border-gold/40 bg-parchment/50 p-4 space-y-3">
         <p>{quest.cancellationRequestedBy === user.uid ? "You asked to cancel. Waiting for the other person to respond." : "The other person has asked to cancel this quest."} Discuss any costs or work already done in chat before agreeing. Quest progress is paused until this request is resolved.</p>
         {quest.cancellationRequestedBy === user.uid
           ? <Button variant="outline" disabled={pending} onClick={() => act("withdraw-cancellation")}>Withdraw Request</Button>
@@ -127,7 +131,7 @@ export function LiveQuest({ id, participantsOnly = false }: { id: string; partic
           disabled={pending}
         />
       )}
-      {acceptLocked && idStatus.status !== "loading" && <p role="status" className="rounded-xl bg-amber-50 p-4 text-sm">{idLockedMessage(idStatus.status, "accept")} <Link className="font-semibold text-maroon underline" href="/profile/verification">Open Verification</Link></p>}
+      {acceptLocked && idStatus.status !== "loading" && <p role="status" className="rounded-control border border-gold/40 bg-parchment/50 p-4 text-sm">{idLockedMessage(idStatus.status, "accept")} <Link className="font-semibold text-maroon underline" href="/profile/verification">Open Verification</Link></p>}
       {actionError && <p role="alert" className="text-red-700">{actionError}</p>}
       <div className="flex flex-wrap gap-3">
         {primary && <span className="hidden md:contents"><Button disabled={pending} onClick={() => act(primary.action)}>{primary.label}</Button></span>}

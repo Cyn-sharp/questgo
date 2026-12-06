@@ -192,7 +192,7 @@ export function GuideTour() {
               style={{ top: arrow.top, left: arrow.left, width: ARROW_SIZE.width, height: ARROW_SIZE.height }}
               className={`pointer-events-none fixed transition-all duration-500 ease-out motion-reduce:transition-none ${arrow.points === "up" ? "rotate-180" : ""}`}
             >
-              <svg viewBox="0 0 34 38" className="h-full w-full animate-bounce drop-shadow-[0_2px_3px_rgba(0,0,0,0.45)] motion-reduce:animate-none">
+              <svg viewBox="0 0 34 38" className="h-full w-full animate-bounce drop-shadow-xs motion-reduce:animate-none">
                 <path d="M11 2h12v17h9L17 36 2 19h9z" fill="#c9a227" stroke="#5f1727" strokeWidth="2.5" strokeLinejoin="round" />
               </svg>
             </div>
@@ -212,7 +212,7 @@ export function GuideTour() {
                 alt=""
                 width={kit.width}
                 height={kit.height}
-                className={`h-full w-full drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)] motion-safe:transition-opacity motion-safe:duration-300 motion-safe:starting:opacity-0 ${kit.flip ? "-scale-x-100" : ""}`}
+                className={`h-full w-full drop-shadow-sm motion-safe:transition-opacity motion-safe:duration-300 motion-safe:starting:opacity-0 ${kit.flip ? "-scale-x-100" : ""}`}
               />
             </div>
           )}
@@ -228,7 +228,7 @@ export function GuideTour() {
               style={{ left: bubble.tailX - 7 }}
               className={`absolute h-3.5 w-3.5 rotate-45 bg-cream ${bubble.grows === "up" ? "-bottom-1.5" : "-top-1.5"}`}
             />
-            <p className="text-xs font-bold uppercase tracking-wider text-gold-light">
+            <p className="text-xs font-bold uppercase tracking-wider text-gold-deep">
               Step {step + 1} of {TOUR_STEPS.length}
             </p>
             <h2 id="guide-tour-title" className="font-display text-lg font-bold text-maroon">

@@ -40,6 +40,7 @@ import {
   formatMeetupLocation,
   parseMeetupLocation,
 } from "@/lib/campus/locations";
+import { Money } from "@/components/ui/Money";
 
 const CATEGORIES = ["Printing", "Pickup", "Delivery", "Shopping", "Other"] as const;
 
@@ -274,7 +275,7 @@ export default function PostQuestPage() {
   if (!user) {
     return (
       <div className="min-h-dvh bg-transparent flex items-center justify-center p-6">
-        <div className="rounded-2xl bg-white border border-white/40 p-8 max-w-md text-center shadow-[0_24px_70px_rgba(0,0,0,0.35)]">
+        <div className="rounded-2xl bg-white border border-white/40 p-8 max-w-md text-center shadow-lg">
           <AlertCircle className="w-12 h-12 text-maroon mx-auto mb-4" />
           <h2 className="text-xl font-bold text-dark mb-2">Access Restricted</h2>
           <p className="text-sm text-muted mb-6">
@@ -282,7 +283,7 @@ export default function PostQuestPage() {
           </p>
           <Link
             href="/login"
-            className="inline-flex justify-center w-full items-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-[15px] transition-all active:scale-[0.98]"
+            className="inline-flex justify-center w-full items-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-md transition-all active:scale-[0.98]"
           >
             Log In Now
           </Link>
@@ -317,7 +318,7 @@ export default function PostQuestPage() {
 
   return (
     <div className="bg-transparent min-h-full">
-      <dialog ref={dialog} onCancel={(event) => { if (submitting) event.preventDefault(); else setReview(false); }} aria-labelledby="review-title" className="m-auto w-[calc(100%-2rem)] max-w-xl max-h-[88dvh] overflow-y-auto overscroll-contain rounded-2xl bg-white p-0 text-dark shadow-[0_24px_80px_rgba(0,0,0,0.4)] backdrop:bg-black/60">
+      <dialog ref={dialog} onCancel={(event) => { if (submitting) event.preventDefault(); else setReview(false); }} aria-labelledby="review-title" className="m-auto w-[calc(100%-2rem)] max-w-xl max-h-[88dvh] overflow-y-auto overscroll-contain rounded-2xl bg-white p-0 text-dark shadow-lg backdrop:bg-black/60">
         <ReviewQuestDialogBody
           title={form.title}
           category={form.category}
@@ -349,7 +350,7 @@ export default function PostQuestPage() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className={`rounded-2xl bg-white border border-white/40 p-5 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.3)] ${
+              className={`rounded-2xl bg-white border border-white/40 p-5 sm:p-8 shadow-lg ${
                 shake ? "animate-form-shake" : ""
               }`}
             >
@@ -375,7 +376,7 @@ export default function PostQuestPage() {
                   <div>
                     <FieldLabel htmlFor="title">Quest Title <span aria-hidden="true" className="text-maroon">*</span></FieldLabel>
                     <div className="relative">
-                      <Type className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/45" />
+                      <Type className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/80" />
                       <input
                         id="title"
                         type="text"
@@ -396,7 +397,7 @@ export default function PostQuestPage() {
                   <div>
                     <FieldLabel htmlFor="category">Category <span aria-hidden="true" className="text-maroon">*</span></FieldLabel>
                     <div className="relative">
-                      <Tag className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/45 pointer-events-none" />
+                      <Tag className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/80 pointer-events-none" />
                       <select
                         id="category"
                         value={form.category}
@@ -409,7 +410,7 @@ export default function PostQuestPage() {
                           </option>
                         ))}
                       </select>
-                      <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/55 pointer-events-none" />
+                      <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/80 pointer-events-none" />
                     </div>
                   </div>
 
@@ -418,7 +419,7 @@ export default function PostQuestPage() {
                     <FieldLabel htmlFor="description">Description & Instruction <span aria-hidden="true" className="text-maroon">*</span></FieldLabel>
                     <p id="description-hint" className="-mt-0.5 mb-1.5 text-xs text-muted">At least 20 characters, enough for a runner to know what to do. Category details are asked below.</p>
                     <div className="relative">
-                      <FileText className="absolute left-3.5 top-3.5 w-4 h-4 text-muted/45" />
+                      <FileText className="absolute left-3.5 top-3.5 w-4 h-4 text-muted/80" />
                       <textarea
                         id="description"
                         maxLength={3000}
@@ -513,7 +514,7 @@ export default function PostQuestPage() {
                   <div>
                     <FieldLabel htmlFor="pickup">Pickup / Task Location <span aria-hidden="true" className="text-maroon">*</span></FieldLabel>
                     <div className="relative">
-                      <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/45 pointer-events-none" />
+                      <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/80 pointer-events-none" />
                       <select
                         id="pickup"
                         value={form.pickupLocation}
@@ -524,14 +525,14 @@ export default function PostQuestPage() {
                           <option key={loc} value={loc}>{loc}</option>
                         ))}
                       </select>
-                      <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/55 pointer-events-none" />
+                      <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/80 pointer-events-none" />
                     </div>
                   </div>
 
                   <div>
                     <FieldLabel htmlFor="meetup">Meet-up Location <span aria-hidden="true" className="text-maroon">*</span></FieldLabel>
                     <div className="relative">
-                      <Navigation className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/45 pointer-events-none" />
+                      <Navigation className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/80 pointer-events-none" />
                       <select
                         id="meetup"
                         value={meetupSpot.label}
@@ -551,7 +552,7 @@ export default function PostQuestPage() {
                           </optgroup>
                         ))}
                       </select>
-                      <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/55 pointer-events-none" />
+                      <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/80 pointer-events-none" />
                     </div>
                   </div>
 
@@ -571,7 +572,7 @@ export default function PostQuestPage() {
                             <option key={floor} value={floor}>{floor}</option>
                           ))}
                         </select>
-                        <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/55 pointer-events-none" />
+                        <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted/80 pointer-events-none" />
                       </div>
                     </div>
                   )}
@@ -589,9 +590,9 @@ export default function PostQuestPage() {
                 </label>
                 <p id="time-hint" className="mb-3 text-xs text-muted">Skip this and you and the runner can agree a time in Messenger after they accept.</p>
                 {form.setTime && <fieldset className="grid grid-cols-3 gap-2"><legend className="sr-only">Preferred meet-up time</legend>
-                  <div className="relative"><select aria-label="Hour" value={form.meetupHour} onChange={(e) => update("meetupHour", e.target.value)} className={`${inputClass} cursor-pointer appearance-none pr-8`}>{HOURS.map((h) => <option key={h} value={h}>{h}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/55" /></div>
-                  <div className="relative"><select aria-label="Minute" value={form.meetupMinute} onChange={(e) => update("meetupMinute", e.target.value)} className={`${inputClass} cursor-pointer appearance-none pr-8`}>{MINUTES.map((m) => <option key={m} value={m}>{m}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/55" /></div>
-                  <div className="relative"><select aria-label="AM or PM" value={form.meetupPeriod} onChange={(e) => update("meetupPeriod", e.target.value as "AM" | "PM")} className={`${inputClass} cursor-pointer appearance-none pr-8 font-bold`}><option value="AM">AM</option><option value="PM">PM</option></select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/55" /></div>
+                  <div className="relative"><select aria-label="Hour" value={form.meetupHour} onChange={(e) => update("meetupHour", e.target.value)} className={`${inputClass} cursor-pointer appearance-none pr-8`}>{HOURS.map((h) => <option key={h} value={h}>{h}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/80" /></div>
+                  <div className="relative"><select aria-label="Minute" value={form.meetupMinute} onChange={(e) => update("meetupMinute", e.target.value)} className={`${inputClass} cursor-pointer appearance-none pr-8`}>{MINUTES.map((m) => <option key={m} value={m}>{m}</option>)}</select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/80" /></div>
+                  <div className="relative"><select aria-label="AM or PM" value={form.meetupPeriod} onChange={(e) => update("meetupPeriod", e.target.value as "AM" | "PM")} className={`${inputClass} cursor-pointer appearance-none pr-8 font-bold`}><option value="AM">AM</option><option value="PM">PM</option></select><ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted/80" /></div>
                 </fieldset>}
               </section>
 </Reveal>
@@ -603,7 +604,7 @@ export default function PostQuestPage() {
                 <div>
                   <FieldLabel>Payment Method</FieldLabel>
                   <div className="w-full rounded-xl border border-field bg-cream px-4 py-3 text-sm text-muted flex items-center gap-2 cursor-not-allowed">
-                    <Banknote className="w-4 h-4 text-muted/55 shrink-0" />
+                    <Banknote className="w-4 h-4 text-muted/80 shrink-0" />
                     <span className="font-medium">Cash on Delivery (COD) — Locked</span>
                   </div>
                 </div>
@@ -615,12 +616,12 @@ export default function PostQuestPage() {
                 <button
                   type="submit"
                   disabled={submitting || shown < 7}
-                  className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-[15px] shadow-[0_8px_18px_rgba(122,31,50,0.28)] transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-[#e6e1d9] disabled:text-muted disabled:opacity-100 disabled:shadow-none"
+                  className="w-full inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-md shadow-brand transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:opacity-100 disabled:shadow-none"
                 >
                   {submitting ? "Posting..." : "Review Quest"}
                 </button>
                 {success && (
-                  <div className="mt-3 rounded-xl bg-[#eefbf3] border border-green-200 px-4 py-3 text-sm text-green-800 font-medium text-center">
+                  <div className="mt-3 rounded-xl bg-success-bg border border-green-200 px-4 py-3 text-sm text-green-800 font-medium text-center">
                     Quest posted successfully!
                   </div>
                 )}
@@ -630,7 +631,7 @@ export default function PostQuestPage() {
 
           {/* RIGHT: SIDEBAR */}
           <ScrollReveal delayMs={100} variant="scale" className="lg:col-span-4">
-            <aside aria-label="Quest summary" className="rounded-2xl bg-white border border-white/40 p-5 sm:p-6 shadow-[0_20px_60px_rgba(0,0,0,0.3)] lg:sticky lg:top-6">
+            <aside aria-label="Quest summary" className="rounded-2xl bg-white border border-white/40 p-5 sm:p-6 shadow-lg lg:sticky lg:top-6">
               <h2 className="font-display text-lg font-bold text-dark">Your quest</h2>
               <p className={`mt-2 line-clamp-2 text-sm ${form.title.trim() ? "font-semibold text-dark" : "text-muted"}`}>
                 {form.title.trim() || "Your title will appear here."}
@@ -643,7 +644,7 @@ export default function PostQuestPage() {
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted">Reward</dt>
-                  <dd className="font-display text-base font-bold text-maroon">₱{form.reward || "0"}</dd>
+                  <dd className="text-base font-bold text-maroon"><Money amount={form.reward || "0"} /></dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted">Meet-up</dt>
@@ -671,7 +672,7 @@ export default function PostQuestPage() {
                 type="submit"
                 disabled={submitting || shown < 7}
                 onClick={handleSubmit}
-                className="mt-6 hidden lg:inline-flex w-full items-center justify-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-[15px] shadow-[0_8px_18px_rgba(122,31,50,0.28)] transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-[#e6e1d9] disabled:text-muted disabled:opacity-100 disabled:shadow-none"
+                className="mt-6 hidden lg:inline-flex w-full items-center justify-center px-6 py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-md shadow-brand transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:opacity-100 disabled:shadow-none"
               >
                 {submitting ? "Posting..." : "Review Quest"}
               </button>
@@ -681,7 +682,7 @@ export default function PostQuestPage() {
               </p>
 
               {success && (
-                <div className="mt-4 rounded-xl bg-[#eefbf3] border border-green-200 px-4 py-3 text-sm text-green-800 font-medium text-center hidden lg:block">
+                <div className="mt-4 rounded-xl bg-success-bg border border-green-200 px-4 py-3 text-sm text-green-800 font-medium text-center hidden lg:block">
                   Quest posted successfully!
                 </div>
               )}

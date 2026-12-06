@@ -31,7 +31,7 @@ function QuestCardSkeleton({ index, withDescription }: { index: number; withDesc
   return (
     <div
       style={waveDelay(index)}
-      className="flex h-full flex-col rounded-2xl border border-white/15 bg-white/95 p-5 shadow-[0_8px_24px_rgba(0,0,0,0.15)] backdrop-blur-md sm:p-6"
+      className="flex h-full flex-col rounded-2xl border border-white/15 bg-white/95 p-5 shadow-md backdrop-blur-md sm:p-6"
     >
       <div className="mb-3 flex items-center justify-between sm:mb-4">
         <Skeleton className="h-6 w-20 rounded-md" />
@@ -77,7 +77,7 @@ export function QuestDetailSkeleton() {
   return (
     <SkeletonRegion label="Loading quest details" className="page-container max-w-4xl py-8">
       <Skeleton tone="dark" className="h-4 w-36" />
-      <div className="mt-5 space-y-5 rounded-2xl border border-border bg-white p-6 shadow-[0_2px_8px_rgb(0,0,0,0.05)] sm:p-8">
+      <div className="mt-5 space-y-5 rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap justify-between gap-3">
           <Skeleton tone="gold" className="h-6 w-24 rounded-full" />
           <Skeleton className="h-5 w-24" />
@@ -173,12 +173,12 @@ export function MessengerSkeleton() {
 export function ProfileSkeleton() {
   return (
     <SkeletonRegion label="Loading your profile" className="page-container py-6 sm:py-10 lg:py-12">
-      <section className="relative mb-4 rounded-2xl border border-white/40 bg-white/95 shadow-[0_20px_60px_rgba(0,0,0,0.3)] backdrop-blur-md sm:mb-5">
+      <section className="relative mb-4 rounded-2xl border border-white/40 bg-white/95 shadow-lg backdrop-blur-md sm:mb-5">
         <div className="h-16 rounded-t-2xl bg-gradient-to-br from-maroon via-maroon-dark to-maroon-deep sm:h-20" />
         <div className="relative rounded-b-2xl bg-white px-5 pb-5 pt-10 sm:px-6 sm:pb-6 sm:pt-12">
           <div className="relative -mt-14 flex flex-col gap-4 sm:-mt-16 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
-              <Skeleton className="h-20 w-20 shrink-0 rounded-full border-4 border-white shadow-[0_8px_20px_rgba(0,0,0,0.2)] sm:h-24 sm:w-24" />
+              <Skeleton className="h-20 w-20 shrink-0 rounded-full border-4 border-white shadow-md sm:h-24 sm:w-24" />
               <div className="space-y-2 sm:pb-1">
                 <Skeleton className="h-6 w-44 sm:h-7 sm:w-56" />
                 <Skeleton className="h-4 w-52" />
@@ -194,7 +194,7 @@ export function ProfileSkeleton() {
           <div
             key={i}
             style={waveDelay(i)}
-            className="rounded-2xl border border-white/40 bg-white/95 p-3 shadow-[0_8px_24px_rgba(0,0,0,0.12)] backdrop-blur-md sm:p-5"
+            className="rounded-2xl border border-white/40 bg-white/95 p-3 shadow-md backdrop-blur-md sm:p-5"
           >
             <Skeleton className="mb-2 h-8 w-8 rounded-lg sm:mb-3 sm:h-10 sm:w-10" />
             <Skeleton tone={i === 2 ? "gold" : "light"} className="h-6 w-12 sm:h-8 sm:w-16" />
@@ -203,7 +203,7 @@ export function ProfileSkeleton() {
         ))}
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-white/40 bg-white/95 shadow-[0_12px_32px_rgba(0,0,0,0.15)] backdrop-blur-md">
+      <section className="overflow-hidden rounded-2xl border border-white/40 bg-white/95 shadow-lg backdrop-blur-md">
         <ul className="divide-y divide-border">
           {Array.from({ length: 7 }, (_, i) => (
             <li key={i} style={waveDelay(i, 90)} className="flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4">
@@ -231,7 +231,7 @@ export function MyQuestsSkeleton({ count = 4 }: { count?: number }) {
         <div
           key={i}
           style={waveDelay(i)}
-          className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:p-6"
+          className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-5 shadow-md sm:p-6"
         >
           <div className="flex items-start justify-between gap-3">
             <Skeleton className="h-6 w-28 rounded-full" />
@@ -277,7 +277,7 @@ export function PostQuestSkeleton() {
     <SkeletonRegion label="Checking your account" className="page-container py-6 sm:py-10 lg:py-12">
       <PageHeaderSkeleton />
       <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-8">
-        <div className="space-y-8 rounded-2xl border border-white/40 bg-white/95 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.3)] backdrop-blur-md sm:p-8 lg:col-span-8">
+        <div className="space-y-8 rounded-2xl border border-white/40 bg-white/95 p-5 shadow-lg backdrop-blur-md sm:p-8 lg:col-span-8">
           <div className="space-y-4">
             <Skeleton tone="maroon" className="h-3 w-36" />
             <FieldSkeleton />
@@ -297,9 +297,9 @@ export function PostQuestSkeleton() {
           </div>
           <Skeleton tone="maroon" className="h-12 w-full rounded-xl" />
         </div>
-        <div className="space-y-4 rounded-2xl border border-white/40 bg-white/95 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.3)] backdrop-blur-md sm:p-6 lg:col-span-4">
+        <div className="space-y-4 rounded-2xl border border-white/40 bg-white/95 p-5 shadow-lg backdrop-blur-md sm:p-6 lg:col-span-4">
           <Skeleton className="h-5 w-44" />
-          <div className="space-y-2 rounded-xl border border-[#f0e0a8] bg-[#fbf6e4] p-4">
+          <div className="space-y-2 rounded-xl border border-[#f0e0a8] bg-cream p-4">
             <Skeleton tone="gold" className="h-3 w-40" />
             <SkeletonText lines={2} />
           </div>

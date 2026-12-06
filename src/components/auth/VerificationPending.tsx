@@ -81,7 +81,7 @@ export function VerificationPending({ email }: VerificationPendingProps) {
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-transparent p-4 sm:p-6">
-      <section className="w-full max-w-[400px] rounded-2xl border border-white/40 bg-white p-6 text-center shadow-[0_24px_70px_rgba(0,0,0,0.35)] sm:p-8">
+      <section className="w-full max-w-[400px] rounded-2xl border border-white/40 bg-white p-6 text-center shadow-lg sm:p-8">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-cream text-maroon">
           <svg viewBox="0 0 32 32" className="h-8 w-8" fill="none" aria-hidden="true">
             <rect x="4" y="8" width="24" height="17" rx="2" stroke="currentColor" strokeWidth="1.8" />
@@ -94,47 +94,47 @@ export function VerificationPending({ email }: VerificationPendingProps) {
             />
           </svg>
         </div>
-        <h1 className="mt-5 font-outfit text-xl font-extrabold text-maroon sm:text-[22px]">
+        <h1 className="mt-5 font-display text-xl font-extrabold text-maroon sm:text-h3">
           Verify Your Email
         </h1>
-        <p className="mt-2 font-inter text-[12px] leading-[16px] text-muted sm:text-[13px]">
+        <p className="mt-2 font-sans text-xs leading-[16px] text-muted sm:text-ui">
           QuestGo is ready for your account. Verify your email to continue.
         </p>
-        <p className="mt-4 truncate rounded-lg bg-cream px-3 py-2.5 font-inter text-[13px] font-semibold text-dark">
+        <p className="mt-4 truncate rounded-lg bg-cream px-3 py-2.5 font-sans text-ui font-semibold text-dark">
           {email}
         </p>
-        <span className="mt-3 inline-flex rounded-full bg-[#fff8df] px-2.5 py-1 font-inter text-xs font-bold uppercase tracking-[0.08em] text-[#aa7b00]">
+        <span className="mt-3 inline-flex rounded-full bg-cream px-2.5 py-1 font-sans text-xs font-bold uppercase tracking-[0.08em] text-gold-ink">
           {isVerified ? "Verified" : "Verification pending"}
         </span>
-        <p className="mt-5 font-inter text-[12px] leading-[16px] text-muted sm:text-[13px]">
+        <p className="mt-5 font-sans text-xs leading-[16px] text-muted sm:text-ui">
           Please check your email and click the verification link to activate your QuestGo account.
         </p>
         <button
           type="button"
           onClick={resend}
           disabled={isSending || isVerified}
-          className="mt-5 h-11 w-full rounded-lg bg-maroon font-inter text-[12px] font-semibold text-white shadow-[0_8px_18px_#7a1f3226] transition-all hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
+          className="mt-5 h-11 w-full rounded-lg bg-maroon font-sans text-xs font-semibold text-white shadow-brand transition-all hover:opacity-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100"
         >
           {isSending ? "SENDING..." : "RESEND VERIFICATION EMAIL"}
         </button>
         <button
           type="button"
           onClick={continueToLogin}
-          className="mt-2 h-11 w-full rounded-lg border border-maroon font-inter text-[12px] font-semibold text-maroon transition-colors hover:bg-cream active:scale-[0.98]"
+          className="mt-2 h-11 w-full rounded-lg border border-maroon font-sans text-xs font-semibold text-maroon transition-colors hover:bg-cream active:scale-[0.98]"
         >
           {isVerified ? "CONTINUE TO LOGIN" : "CHANGE EMAIL"}
         </button>
         {message ? (
-          <p role="status" className="mt-3 font-inter text-[12px] leading-4 text-maroon">
+          <p role="status" className="mt-3 font-sans text-xs leading-4 text-maroon">
             {message}
           </p>
         ) : null}
-        <p className="mt-6 border-t border-[#eee9df] pt-4 font-inter text-xs text-muted">
+        <p className="mt-6 border-t border-line pt-4 font-sans text-xs text-muted">
           Need assistance? Contact your Wildcat Support team.
         </p>
         <Link
           href="/login"
-          className="mt-2 inline-block font-inter text-[12px] font-semibold text-maroon hover:underline"
+          className="mt-2 inline-block font-sans text-xs font-semibold text-maroon hover:underline"
         >
           Back to Login
         </Link>

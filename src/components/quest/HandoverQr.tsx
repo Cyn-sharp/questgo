@@ -204,7 +204,7 @@ function RunnerScanner({ questId, disabled }: { questId: string; disabled: boole
             value={shortCode}
             onChange={(e) => setShortCode(e.target.value.replace(/\D/g, ""))}
             placeholder="123456"
-            className="mt-1 block w-36 rounded-lg border bg-white px-3 py-2 font-mono text-sm"
+            className="mt-1 block w-36 rounded-lg border bg-white px-3 py-2 font-mono text-base tracking-[0.3em] tabular-nums"
           />
         </label>
         <Button

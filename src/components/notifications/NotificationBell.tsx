@@ -70,7 +70,7 @@ function BellMenu({ uid }: { uid: string }) {
         className={`relative flex h-10 w-10 items-center justify-center rounded-full ring-1 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${open ? "bg-gold/15 text-gold ring-gold/40" : "text-white/85 ring-white/10 hover:bg-white/[0.06] hover:text-gold"}`}
       >
         <Bell className={`h-[18px] w-[18px] ${unread ? "origin-top animate-[bell-ring_1.2s_ease-in-out_1]" : ""}`} />
-        <UnreadBadge count={unread} className="absolute -right-1 -top-1 ring-[#161414]" />
+        <UnreadBadge count={unread} className="absolute -right-1 -top-1 ring-dark" />
       </motion.button>
 
       <AnimatePresence>
@@ -82,7 +82,7 @@ function BellMenu({ uid }: { uid: string }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-            className="fixed inset-x-4 top-[4.75rem] z-50 flex max-h-[calc(100dvh-6rem)] flex-col origin-top overflow-hidden rounded-2xl border border-white/15 bg-[#161414] text-white shadow-[0_24px_60px_rgba(0,0,0,0.72),0_0_0_1px_rgba(201,162,39,0.1)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.75rem)] sm:w-[23rem] sm:max-h-[min(32rem,calc(100dvh-6rem))] sm:origin-top-right"
+            className="fixed inset-x-4 top-[4.75rem] z-50 flex max-h-[calc(100dvh-6rem)] flex-col origin-top overflow-hidden rounded-2xl border border-white/15 bg-dark text-white shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+0.75rem)] sm:w-[23rem] sm:max-h-[min(32rem,calc(100dvh-6rem))] sm:origin-top-right"
           >
             {/* Gold hairline, like the bottom bar's specular edge */}
             <div aria-hidden className="pointer-events-none absolute left-[10%] right-[10%] top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
@@ -90,16 +90,16 @@ function BellMenu({ uid }: { uid: string }) {
 
             <header className="relative flex shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3.5">
               <div>
-                <h2 className="font-display text-[15px] font-bold tracking-wide">Notifications</h2>
-                <p className="text-[11px] text-white/50">Quest updates from the last 3 days</p>
+                <h2 className="font-display text-md font-bold tracking-wide">Notifications</h2>
+                <p className="text-2xs text-white/50">Quest updates from the last 3 days</p>
               </div>
               {cleared && !alerts.length && (
-                <button type="button" onClick={() => { restore(cleared); setCleared(null); }} className="min-h-11 rounded-lg px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-gold/90 transition hover:bg-white/[0.06] hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                <button type="button" onClick={() => { restore(cleared); setCleared(null); }} className="min-h-11 rounded-lg px-3 text-2xs font-semibold uppercase tracking-[0.08em] text-gold/90 transition hover:bg-white/[0.06] hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                   Undo clear
                 </button>
               )}
               {alerts.length > 0 && (
-                <button type="button" onClick={() => setCleared(clear())} className="min-h-11 rounded-lg px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-gold/90 transition hover:bg-white/[0.06] hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                <button type="button" onClick={() => setCleared(clear())} className="min-h-11 rounded-lg px-3 text-2xs font-semibold uppercase tracking-[0.08em] text-gold/90 transition hover:bg-white/[0.06] hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                   Clear all
                 </button>
               )}
@@ -141,10 +141,10 @@ function AlertRow({ item, index, isNew, now, onOpen }: { item: AlertRecord; inde
         {isNew && <span aria-hidden className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-gold" />}
         <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${kind.tile}`}><Icon aria-hidden="true" className={`h-4 w-4 ${kind.color}`} /></div>
         <div className="min-w-0 flex-1">
-          <p className={`break-words text-[13px] leading-snug ${isNew ? "font-semibold text-white" : "text-white/70"}`}>{item.text}</p>
-          <p className="mt-1 text-[11px] text-white/40">{timeAgo(item.at, now)}</p>
+          <p className={`break-words text-ui leading-snug ${isNew ? "font-semibold text-white" : "text-white/70"}`}>{item.text}</p>
+          <p className="mt-1 text-2xs text-white/40">{timeAgo(item.at, now)}</p>
         </div>
-        {isNew && <span className="mt-1 shrink-0 rounded-full bg-gold/15 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.1em] text-gold">New</span>}
+        {isNew && <span className="mt-1 shrink-0 rounded-full bg-gold/15 px-1.5 py-0.5 text-2xs font-extrabold uppercase tracking-[0.1em] text-gold">New</span>}
       </Link>
     </motion.li>
   );

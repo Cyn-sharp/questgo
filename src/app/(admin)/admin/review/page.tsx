@@ -19,7 +19,7 @@ const ROLES: Record<string, string> = { requester: "Requester", runner: "Runner"
 
 function RoleTag({ role }: { role?: string }) {
   if (!role || !ROLES[role]) return null;
-  return <span className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-semibold ${role === "runner" ? "bg-amber-50 text-amber-900" : role === "requester" ? "bg-sky-50 text-sky-900" : "bg-slate-100 text-slate-700"}`}>{ROLES[role]}</span>;
+  return <span className={`ml-2 rounded-full px-2 py-0.5 text-2xs font-semibold ${role === "runner" ? "bg-amber-50 text-amber-900" : role === "requester" ? "bg-sky-50 text-sky-900" : "bg-slate-100 text-slate-700"}`}>{ROLES[role]}</span>;
 }
 
 // The facts an admin needs before deciding: who is involved, the money, and why the quest stopped.

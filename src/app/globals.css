@@ -12,7 +12,7 @@
   --color-maroon-dark: #5f1727;
   --color-maroon-deep: #380913;
   --color-gold: #c9a227;
-  --color-gold-light: #8a6a1f;
+  --color-gold-deep: #8a6a1f;
   /* Gold for TEXT: bright on maroon/dark surfaces (5.7:1 on maroon), ink on white/cream (6.3:1).
      --color-gold stays for fills, borders and decoration only. */
   --color-gold-bright: #e3bf45;
@@ -24,16 +24,53 @@
   --color-subtle: #d8d3cc;
   --color-border: #e5e0d8;
   --color-white: #ffffff;
+  /* Paper and status tones. --color-cream is the one warm "paper" off-white. */
+  --color-surface-2: #f4f2ef;
+  --color-line: #e8e7e3;
+  --color-maroon-wash: #fdf0f2;
+  --color-success: #1f7a4c;
+  --color-success-bg: #eefbf3;
+  --color-danger: #b42318;
+  --color-danger-bg: #fdecec;
 
-  /* Font pairing: Outfit for display (headings, brand), Inter for body and UI. */
+  /* One name per font: display for headings, sans for body/UI, mono for numbers. */
   --font-sans: var(--font-inter-face), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-outfit-face), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-inter: var(--font-inter-face), ui-sans-serif, system-ui, sans-serif;
-  --font-outfit: var(--font-outfit-face), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage-face), "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-face), ui-monospace, "Cascadia Mono", monospace;
 
-  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
-  --shadow-glow: 0 10px 24px rgba(122, 31, 50, 0.35);
-  --shadow-red-glow: 0 18px 45px rgba(95, 23, 39, 0.45);
+  /* Type scale. 11px is the smallest text anywhere. Headings are fluid. */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-ui: 0.8125rem;
+  --text-ui--line-height: 1.25rem;
+  --text-md: 0.9375rem;
+  --text-md--line-height: 1.5rem;
+  --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-h3--line-height: 1.3;
+  --text-h2: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h1: clamp(2rem, 1.2rem + 3.5vw, 4rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.035em;
+  --text-display: clamp(2.5rem, 1.5rem + 5vw, 5.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.04em;
+
+  /* Shadows. "pin" is the noticeboard card: a hard offset, no blur. */
+  --shadow-xs: 0 1px 2px rgb(22 20 20 / 0.06);
+  --shadow-sm: 0 2px 8px rgb(22 20 20 / 0.06);
+  --shadow-md: 0 8px 24px rgb(22 20 20 / 0.12);
+  --shadow-lg: 0 20px 60px rgb(0 0 0 / 0.3);
+  --shadow-brand: 0 8px 18px rgb(122 31 50 / 0.22);
+  --shadow-pin: 4px 4px 0 rgb(56 9 19 / 0.55);
+  --shadow-pin-sm: 2px 2px 0 rgb(56 9 19 / 0.45);
+  --shadow-card: var(--shadow-sm);
+  --shadow-glow: var(--shadow-brand);
+  --shadow-red-glow: var(--shadow-lg);
+
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
 }
 
 /* =========================================================
@@ -124,45 +161,131 @@
    ========================================================= */
 
 @layer components {
+  /* Noticeboard buttons: printed tags. Hover lifts them off the board with a
+     hard offset shadow; pressing pushes them back flat. No glow. */
+  .btn-primary,
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-control px-5 py-3.5
+      font-semibold text-md min-h-[48px];
+    border: 1.5px solid var(--color-maroon-deep);
+    transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5
-      font-semibold text-[15px] text-white transition-all duration-200 min-h-[48px] active:scale-95;
+    color: var(--color-white);
     background-color: var(--color-maroon);
   }
 
-  @media (hover: hover) {
-    .btn-primary:hover {
-      background-color: var(--color-maroon-dark);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-glow);
-    }
-  }
-
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5
-      font-semibold text-[15px] transition-all duration-200 bg-white min-h-[48px] active:scale-95;
     color: var(--color-maroon);
-    border: 1.5px solid var(--color-maroon);
+    background-color: var(--color-white);
+    border-color: var(--color-maroon);
   }
 
   @media (hover: hover) {
+    .btn-primary:hover,
+    .btn-outline:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-pin-sm);
+    }
+
     .btn-outline:hover {
       background-color: var(--color-cream);
-      transform: translateY(-2px);
     }
   }
 
+  .btn-primary:active,
+  .btn-outline:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+
+  /* Disabled: a flat grey tag with readable text, not faded maroon. */
+  .btn-primary:disabled,
+  .btn-outline:disabled,
+  .btn-primary[aria-disabled="true"],
+  .btn-outline[aria-disabled="true"] {
+    color: var(--color-muted);
+    background-color: var(--color-subtle);
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+  }
+
+  /* A paper note pinned to the board. */
   .card-surface {
-    @apply rounded-2xl border bg-white;
-    border-color: var(--color-border);
-    box-shadow: var(--shadow-card);
+    @apply rounded-card border bg-white;
+    border-color: rgb(22 20 20 / 0.15);
+    box-shadow: var(--shadow-pin);
   }
 
   .badge-gold {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1
-      text-xs font-semibold tracking-wide;
-    color: var(--color-maroon);
+    @apply inline-flex items-center gap-1 rounded-md border px-2 py-0.5
+      text-2xs font-bold uppercase tracking-[0.08em];
+    color: var(--color-gold-ink);
     background-color: var(--color-parchment);
+    border-color: rgb(201 162 39 / 0.4);
+  }
+
+  /* Quest cards are ticket stubs: paper, ink border, pinned shadow. Hover
+     lifts the ticket off the board instead of repainting it. */
+  .ticket {
+    --ticket-pad: 1.25rem;
+    position: relative;
+    padding: var(--ticket-pad);
+    border-radius: var(--radius-card);
+    border: 1px solid rgb(22 20 20 / 0.15);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-pin);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  @media (min-width: 640px) {
+    .ticket {
+      --ticket-pad: 1.5rem;
+    }
+  }
+
+  @media (hover: hover) {
+    .ticket:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 rgb(56 9 19 / 0.6);
+    }
+  }
+
+  /* The tear line: a dashed rule with a punched notch at each edge. */
+  .perforation {
+    position: relative;
+    border-top: 2px dashed rgb(22 20 20 / 0.18);
+  }
+
+  .perforation::before,
+  .perforation::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background-color: var(--color-maroon-dark);
+    box-shadow: inset 0 0 0 1px rgb(22 20 20 / 0.15);
+  }
+
+  .perforation::before {
+    left: calc(-1 * var(--ticket-pad, 1.25rem) - 9px);
+  }
+
+  .perforation::after {
+    right: calc(-1 * var(--ticket-pad, 1.25rem) - 9px);
+  }
+
+  /* The ₱ in a <Money> amount: smaller and raised, like a price tag. */
+  .peso-sign {
+    font-size: 0.62em;
+    font-weight: 600;
+    vertical-align: 0.42em;
+    margin-right: 0.06em;
   }
 
   .page-container {

@@ -19,6 +19,7 @@ import type { Quest as FirestoreQuest } from "@/types/quest";
 import { QuestGridSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { Money } from "@/components/ui/Money";
 
 /* ─────────────────────────────────────────────────────────
    SCROLL REVEAL UTILITY
@@ -96,10 +97,7 @@ function QuestCard({ quest }: { quest: Quest }) {
   return (
     <article
       className="
-        group shine-wrap card-interactive h-full rounded-2xl border border-white/15
-        bg-white p-5 sm:p-6 shadow-[0_8px_24px_rgba(0,0,0,0.15)] flex flex-col
-        hover:shadow-[0_18px_44px_rgba(0,0,0,0.35)]
-        hover:bg-maroon-dark hover:border-gold/50
+        group ticket h-full flex flex-col
       "
     >
       <div className="relative z-[1] flex flex-col h-full">
@@ -107,9 +105,8 @@ function QuestCard({ quest }: { quest: Quest }) {
         <div className="flex justify-between items-center mb-3 sm:mb-4">
           <span
             className="
-              bg-[#fdf0f2] text-maroon text-xs sm:text-xs font-bold px-2.5 py-1 rounded-md
-              tracking-wide uppercase transition-colors duration-500
-              group-hover:bg-white/15 group-hover:text-gold-bright
+              bg-maroon-wash text-maroon text-xs sm:text-xs font-bold px-2.5 py-1 rounded-md
+              tracking-wide uppercase
             "
           >
             {quest.category}
@@ -117,56 +114,56 @@ function QuestCard({ quest }: { quest: Quest }) {
           <div
             className="
               flex items-center text-maroon text-xs sm:text-sm font-semibold gap-1.5
-              transition-colors duration-500 group-hover:text-gold-bright
+             
             "
           >
             <Clock className="w-3.5 h-3.5" />
-            {quest.timeLeft}
+            <span className="font-mono tabular-nums">{quest.timeLeft}</span>
           </div>
         </div>
 
         {/* Title & Description */}
-        <h3 className="text-base sm:text-lg font-bold text-dark mb-1.5 transition-colors duration-500 group-hover:text-white">
+        <h3 className="text-base sm:text-lg font-bold text-dark mb-1.5">
           {quest.title}
         </h3>
-        <p className="text-xs sm:text-sm text-muted leading-relaxed mb-4 line-clamp-2 transition-colors duration-500 group-hover:text-white/75">
+        <p className="text-xs sm:text-sm text-muted leading-relaxed mb-4 line-clamp-2">
           {quest.description}
         </p>
 
         {/* Price */}
         <div className="flex items-end gap-2 mb-4 sm:mb-5">
-          <span className="text-2xl sm:text-3xl font-extrabold text-gold-ink group-hover:text-gold-bright">₱{quest.price}</span>
-          <span className="text-xs sm:text-xs text-muted mb-1 font-medium transition-colors duration-500 group-hover:text-white/70">
+          <span className="text-2xl sm:text-3xl font-extrabold text-gold-ink"><Money amount={quest.price} /></span>
+          <span className="text-xs sm:text-xs text-muted mb-1 font-medium">
             Runner earnings
           </span>
         </div>
 
-        <p className="mb-4 text-sm text-maroon group-hover:text-white">{quest.fundingLabel}<br />{quest.upfront === null ? "Upfront cost not recorded" : quest.upfront === 0 ? "₱0 upfront — earn without advancing money" : "Advance up to " + money(quest.upfront)}</p>
+        <p className="mb-4 text-sm text-maroon">{quest.fundingLabel}<br />{quest.upfront === null ? "Upfront cost not recorded" : quest.upfront === 0 ? "₱0 upfront — earn without advancing money" : "Advance up to " + money(quest.upfront)}</p>
         {/* Location & Details */}
-        <div className="flex flex-col gap-2 text-xs sm:text-xs text-muted mb-4 sm:mb-5 flex-grow transition-colors duration-500 group-hover:text-white/80">
+        <div className="flex flex-col gap-2 text-xs sm:text-xs text-muted mb-4 sm:mb-5 flex-grow">
           <div className="flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 shrink-0 text-subtle group-hover:text-gold-bright transition-colors duration-500" />
+            <MapPin className="w-3.5 h-3.5 shrink-0 text-muted/80" />
             <span className="truncate">{quest.location}</span>
           </div>
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-1.5">
-              <Navigation className="w-3.5 h-3.5 shrink-0 text-subtle group-hover:text-gold-bright transition-colors duration-500" />
+              <Navigation className="w-3.5 h-3.5 shrink-0 text-muted/80" />
               {quest.distance}
             </div>
             <div className="flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 shrink-0 text-subtle group-hover:text-gold-bright transition-colors duration-500" />
+              <Calendar className="w-3.5 h-3.5 shrink-0 text-muted/80" />
               {quest.time}
             </div>
           </div>
-          <div className="flex items-center justify-end gap-1 text-dark font-bold text-xs sm:text-sm pt-1 transition-colors duration-500 group-hover:text-white">
-            <Star className="w-3.5 h-3.5 text-gold-star fill-gold-star group-hover:text-gold-bright group-hover:fill-gold-bright" />
+          <div className="flex items-center justify-end gap-1 text-dark font-bold text-xs sm:text-sm pt-1">
+            <Star className="w-3.5 h-3.5 text-gold-star fill-gold-star" />
             {quest.rating}
           </div>
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-2 mt-auto pt-3 sm:pt-4 border-t border-border transition-colors duration-500 group-hover:border-white/20">
-          <span className="badge-gold gap-1 text-xs sm:text-xs transition-colors duration-500 group-hover:bg-white/15 group-hover:text-gold-bright">
+        <div className="flex items-center justify-between gap-2 mt-auto pt-3 sm:pt-4 perforation">
+          <span className="badge-gold gap-1 text-xs sm:text-xs">
             <CheckCircle2 className="w-3 h-3" />
             CIT-U VERIFIED
           </span>
@@ -175,7 +172,6 @@ function QuestCard({ quest }: { quest: Quest }) {
             className="
               inline-flex min-h-11 items-center bg-maroon text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 rounded-lg
               transition-all duration-300 active:scale-95
-              group-hover:bg-white group-hover:text-maroon
             "
           >
             View Quest
@@ -230,12 +226,13 @@ export function QuestsMarketplace() {
 
         {/* Search & Category Filter Card */}
         <ScrollReveal delayMs={80}>
-          <div className="rounded-2xl bg-white border border-white/40 p-4 sm:p-5 mb-6 sm:mb-8 shadow-[0_12px_32px_rgba(0,0,0,0.15)]">
+          <div className="rounded-2xl bg-white border border-white/40 p-4 sm:p-5 mb-6 sm:mb-8 shadow-lg">
             {/* Search Input */}
             <div className="relative mb-4">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted/60" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted/80" />
               <input
-                type="text"
+                type="search"
+                aria-label="Search quests"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search quests, categories, or tasks..."
@@ -262,7 +259,7 @@ export function QuestsMarketplace() {
                       px-4 min-h-11 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 active:scale-95
                       ${
                         isActive
-                          ? "bg-maroon text-white shadow-[0_8px_18px_rgba(122,31,50,0.25)]"
+                          ? "bg-maroon text-white shadow-brand"
                           : "bg-white text-muted border border-border hover:border-maroon hover:text-maroon"
                       }
                     `}
@@ -279,7 +276,7 @@ export function QuestsMarketplace() {
         {isLoading ? (
           <QuestGridSkeleton count={6} withDescription />
         ) : hasError ? (
-          <div className="rounded-2xl bg-white border border-white/40 p-10 text-center shadow-[0_12px_32px_rgba(0,0,0,0.15)]">
+          <div className="rounded-2xl bg-white border border-white/40 p-10 text-center shadow-lg">
             <p className="text-base sm:text-lg font-bold text-dark mb-2">
               Unable to load quests right now.
             </p>
@@ -287,7 +284,7 @@ export function QuestsMarketplace() {
             <button
               type="button"
               onClick={() => void loadQuests()}
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold active:scale-95 transition-all shadow-[0_4px_12px_rgba(122,31,50,0.2)]"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold active:scale-95 transition-all shadow-brand"
             >
               Try again
             </button>
@@ -307,7 +304,7 @@ export function QuestsMarketplace() {
           </div>
         ) : (
           <ScrollReveal>
-            <div className="rounded-2xl bg-white border border-white/40 p-10 text-center shadow-[0_12px_32px_rgba(0,0,0,0.15)]">
+            <div className="rounded-2xl bg-white border border-white/40 p-10 text-center shadow-lg">
               <p className="text-base sm:text-lg font-bold text-dark mb-2">
                 No quests available right now.
               </p>
@@ -321,7 +318,7 @@ export function QuestsMarketplace() {
                   setZeroUpfront(false);
                   setActiveCategory("All");
                 }}
-                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold active:scale-95 transition-all shadow-[0_4px_12px_rgba(122,31,50,0.2)]"
+                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-bold active:scale-95 transition-all shadow-brand"
               >
                 Clear filters
               </button>
