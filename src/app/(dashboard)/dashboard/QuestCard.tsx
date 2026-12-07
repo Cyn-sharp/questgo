@@ -85,7 +85,7 @@ export default function QuestCard({
             </div>
           </div>
           <div className="flex items-center justify-end gap-1 text-dark font-bold text-xs sm:text-sm pt-1">
-            <Star className="w-3.5 h-3.5 text-gold-star fill-gold-star" />
+            <span className="sr-only">Requester rating</span><Star aria-hidden className="w-3.5 h-3.5 text-gold-star fill-gold-star" />
             {rating}
           </div>
         </div>

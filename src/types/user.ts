@@ -9,4 +9,8 @@ export type User = {
   course?: string;
   averageRating?: number | null;
   ratingCount?: number;
+  runnerAverageRating?: number | null;
+  runnerRatingCount?: number;
+  requesterAverageRating?: number | null;
+  requesterRatingCount?: number;
 };

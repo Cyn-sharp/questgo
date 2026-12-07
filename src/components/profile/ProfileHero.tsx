@@ -5,8 +5,11 @@ import { Button } from "@/components/ui/Button";
 
 // Organism: the student's card at the top of Profile, a pinned paper ID card
 // with a maroon band, the avatar hanging over it, and the edit button.
-export function ProfileHero({ name, course, rating, ratingCount, photo, verified, onEdit }: {
-  name: string; course: string; rating?: number; ratingCount?: number; photo?: string | null; verified: boolean; onEdit: () => void;
+type RoleScore = { average?: number | null; count?: number };
+
+export function ProfileHero({ name, course, rating, ratingCount, asRunner, asRequester, photo, verified, onEdit }: {
+  name: string; course: string; rating?: number; ratingCount?: number; asRunner?: RoleScore; asRequester?: RoleScore;
+  photo?: string | null; verified: boolean; onEdit: () => void;
 }) {
   const rated = rating !== undefined && ratingCount !== 0;
   return (
@@ -47,6 +50,10 @@ export function ProfileHero({ name, course, rating, ratingCount, photo, verified
                 <span aria-hidden className="text-subtle">•</span>
                 <span className="text-muted">{course}</span>
               </p>
+              <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs">
+                <RoleLine label="As runner" score={asRunner} />
+                <RoleLine label="As requester" score={asRequester} />
+              </dl>
             </div>
           </div>
 
@@ -57,5 +64,17 @@ export function ProfileHero({ name, course, rating, ratingCount, photo, verified
         </div>
       </div>
     </section>
+  );
+}
+
+function RoleLine({ label, score }: { label: string; score?: RoleScore }) {
+  const rated = Boolean(score?.average && score.count);
+  return (
+    <div className="flex items-baseline gap-1.5">
+      <dt className="text-muted">{label}</dt>
+      <dd className="font-bold text-dark">
+        {rated ? <><span className="font-mono">{score!.average!.toFixed(1)}</span><span className="ml-0.5 font-normal text-muted">({score!.count})</span></> : <span className="font-normal text-subtle">not rated yet</span>}
+      </dd>
+    </div>
   );
 }

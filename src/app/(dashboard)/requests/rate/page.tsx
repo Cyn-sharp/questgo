@@ -2,9 +2,7 @@
 
 import { useEffect, useState, FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { doc, getDoc } from "firebase/firestore";
 import { Star, Info, CheckCircle2 } from "lucide-react";
-import { db } from "@/lib/auth/firebase";
 import { useAuth } from "@/hooks/useAuth";
 import { getQuestById } from "@/lib/db/quests";
 import { submitQuestRating } from "@/lib/db/ratings";
@@ -71,12 +69,11 @@ export default function RateQuestPage() {
           return;
         }
 
-        const userRef = await getDoc(doc(db, "users", targetUserId));
-        const userData = userRef.data() as { fullName?: string } | undefined;
 
         setQuest(nextQuest);
         setRevieweeId(targetUserId);
-        setRevieweeName(userData?.fullName ?? "QuestGo User");
+        // Profiles are private to their owner, so the name comes from the quest itself.
+        setRevieweeName((isRequester ? nextQuest.runnerName : nextQuest.requesterName) || (isRequester ? "your runner" : "the requester"));
       } catch (error) {
         console.error("Failed to load rating context:", error);
         setPageError("Unable to load this rating request right now.");

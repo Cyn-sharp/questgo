@@ -29,6 +29,9 @@ type Feature = { type: "Feature"; properties: Record<string, string | number>; g
 type Place = { id: string; label: string; name: string; lng: number; lat: number };
 type Destination = { id: string; label: string };
 
+// Marching dashes for the route line (a stepped dash pattern, as in the MapLibre examples).
+const DASHES = [[0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0], [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5]];
+
 const FLOORS_M: Record<string, number> = { gle: 34, nge: 17, acad: 17, allied: 17, sal: 17, rtl: 17, lrac: 13 };
 
 function buildStyle(data: Fc): StyleSpecification {
@@ -36,7 +39,10 @@ function buildStyle(data: Fc): StyleSpecification {
   const widths = (major: number, minor: number) => ["interpolate", ["exponential", 1.6], ["zoom"], 14, ["case", ["==", ["get", "c"], "major"], major, minor], 19, ["case", ["==", ["get", "c"], "major"], major * 6, minor * 6]];
   return {
     version: 8,
-    sources: { campus: { type: "geojson", data: data as never }, runner: { type: "geojson", data: EMPTY as never } },
+    // Soft warm light so walls read as shaded paper, not grey slabs.
+    light: { anchor: "viewport", color: "#ffffff", intensity: 0.18, position: [1.2, 210, 35] },
+    sky: { "sky-color": "#f3ead6", "horizon-color": "#efe2c4", "fog-color": "#f1ead8", "sky-horizon-blend": 0.7, "horizon-fog-blend": 0.6, "fog-ground-blend": 0.85, "atmosphere-blend": 0 } as never,
+    sources: { campus: { type: "geojson", data: data as never }, runner: { type: "geojson", data: EMPTY as never, lineMetrics: true } },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": "#f1ead8" } },
       { id: "park", type: "fill", source: "campus", filter: k("park") as never, paint: { "fill-color": "#dfe8cf" } },
@@ -48,17 +54,19 @@ function buildStyle(data: Fc): StyleSpecification {
       { id: "road-casing", type: "line", source: "campus", filter: ["all", k("road"), ["!=", ["get", "c"], "path"]] as never, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#cdc4b0", "line-width": widths(3.4, 1.9) as never } },
       { id: "road", type: "line", source: "campus", filter: ["all", k("road"), ["!=", ["get", "c"], "path"]] as never, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["case", ["==", ["get", "c"], "major"], "#fff4d6", "#fffdf6"] as never, "line-width": widths(2.6, 1.3) as never } },
       { id: "place-area", type: "fill", source: "campus", filter: ["all", k("place-area"), ["!=", ["get", "kind"], "building"]] as never, paint: { "fill-color": ["match", ["get", "kind"], "open", "#d4e2c4", "gate", "#7a1f32", "#ffffff"] as never, "fill-outline-color": "#9b9286" } },
-      { id: "building", type: "fill-extrusion", source: "campus", filter: ["all", k("building"), ["!", ["has", "campus"]]] as never, paint: { "fill-extrusion-color": "#e6dfcf", "fill-extrusion-height": 5, "fill-extrusion-opacity": 0.95 } },
-      { id: "building-campus", type: "fill-extrusion", source: "campus", filter: ["all", k("building"), ["has", "campus"]] as never, paint: { "fill-extrusion-color": "#fffdf6", "fill-extrusion-height": ["match", ["get", "id"], ...Object.entries(FLOORS_M).flat(), 9] as never, "fill-extrusion-opacity": 1 } },
-      { id: "place-building", type: "fill-extrusion", source: "campus", filter: ["all", k("place-area"), ["==", ["get", "kind"], "building"]] as never, paint: { "fill-extrusion-color": "#fffdf6", "fill-extrusion-height": ["match", ["get", "id"], "rtl", 17, "rtl-smart", 0.5, 12] as never } },
+      { id: "building", type: "fill-extrusion", source: "campus", filter: ["all", k("building"), ["!", ["has", "campus"]]] as never, paint: { "fill-extrusion-color": "#e8e0cd", "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 15.4, 0, 16.4, 5] as never, "fill-extrusion-opacity": ["interpolate", ["linear"], ["zoom"], 14.5, 0.55, 16, 0.95] as never } },
+      { id: "building-campus", type: "fill-extrusion", source: "campus", filter: ["all", k("building"), ["has", "campus"]] as never, paint: { "fill-extrusion-color": "#fffaf0", "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 14.6, 0, 15.6, ["match", ["get", "id"], ...Object.entries(FLOORS_M).flat(), 9]] as never, "fill-extrusion-opacity": 1 } },
+      { id: "place-building", type: "fill-extrusion", source: "campus", filter: ["all", k("place-area"), ["==", ["get", "kind"], "building"]] as never, paint: { "fill-extrusion-color": "#fffaf0", "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 14.6, 0, 15.6, ["match", ["get", "id"], "rtl", 17, "rtl-smart", 0.5, 12]] as never } },
       { id: "building-hl", type: "fill-extrusion", source: "campus", filter: ["in", ["get", "id"], ["literal", []]] as never, paint: { "fill-extrusion-color": "#e0b33a", "fill-extrusion-height": ["+", ["match", ["get", "id"], ...Object.entries(FLOORS_M).flat(), 9], 1] as never } },
       { id: "area-hl", type: "line", source: "campus", filter: ["in", ["get", "id"], ["literal", []]] as never, paint: { "line-color": "#e0b33a", "line-width": 4 } },
       { id: "campus-line", type: "line", source: "campus", filter: k("campus") as never, paint: { "line-color": "#7a1f32", "line-width": 1.8, "line-dasharray": [3, 2] } },
       { id: "poi", type: "circle", source: "campus", minzoom: 16.5, filter: k("poi") as never, paint: { "circle-radius": 3, "circle-color": "#7a1f32", "circle-stroke-color": "#fffdf6", "circle-stroke-width": 1.2 } },
       { id: "accuracy", type: "fill", source: "runner", filter: ["==", ["get", "t"], "accuracy"] as never, paint: { "fill-color": "#7a1f32", "fill-opacity": 0.1 } },
       { id: "accuracy-line", type: "line", source: "runner", filter: ["==", ["get", "t"], "accuracy"] as never, paint: { "line-color": "#7a1f32", "line-opacity": 0.35, "line-width": 1 } },
-      { id: "trail", type: "line", source: "runner", filter: ["==", ["get", "t"], "trail"] as never, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#7a1f32", "line-width": 4, "line-opacity": 0.55 } },
-      { id: "route", type: "line", source: "runner", filter: ["==", ["get", "t"], "route"] as never, layout: { "line-cap": "round" }, paint: { "line-color": "#1b1416", "line-width": 2.5, "line-dasharray": [1.2, 2] } },
+      // The trail fades out behind the runner.
+      { id: "trail", type: "line", source: "runner", filter: ["==", ["get", "t"], "trail"] as never, layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-width": ["interpolate", ["linear"], ["zoom"], 15, 3, 19, 7] as never, "line-gradient": ["interpolate", ["linear"], ["line-progress"], 0, "rgba(122,31,50,0)", 1, "rgba(122,31,50,0.75)"] as never } },
+      { id: "route-casing", type: "line", source: "runner", filter: ["==", ["get", "t"], "route"] as never, layout: { "line-cap": "round" }, paint: { "line-color": "#fffaf0", "line-width": ["interpolate", ["linear"], ["zoom"], 15, 5, 19, 10] as never, "line-opacity": 0.9 } },
+      { id: "route", type: "line", source: "runner", filter: ["==", ["get", "t"], "route"] as never, layout: { "line-cap": "butt" }, paint: { "line-color": "#7a1f32", "line-width": ["interpolate", ["linear"], ["zoom"], 15, 2.5, 19, 5] as never, "line-dasharray": DASHES[0] as never } },
     ],
   };
 }
@@ -104,7 +112,7 @@ export function LiveMap({ marker, highlight = [], destination, onUnsupported }: 
   const state = useRef<{
     map?: MapLibreMap; places: Map<string, Place>; runner?: Marker; runnerEl?: HTMLElement; dest?: Marker;
     at?: [number, number]; heading?: number; trail: [number, number][]; raf?: number; follow: boolean; reduce: boolean;
-    destAt?: [number, number]; destLabel?: string;
+    destAt?: [number, number]; destLabel?: string; dash?: number;
   }>({ places: new Map(), trail: [], follow: true, reduce: false });
   const [ready, setReady] = useState(false);
   const [following, setFollowing] = useState(true);
@@ -180,7 +188,19 @@ export function LiveMap({ marker, highlight = [], destination, onUnsupported }: 
         for (const type of ["dragstart", "zoomstart", "rotatestart", "pitchstart"] as const) m.on(type, release);
         m.on("rotate", () => { const cone = s.runnerEl?.querySelector<SVGElement>(".cone"); if (cone && s.heading !== undefined) cone.style.transform = `rotate(${s.heading - m.getBearing()}deg)`; });
 
-        m.on("load", () => { if (!cancelled) setReady(true); });
+        m.on("load", () => {
+          if (cancelled) return;
+          setReady(true);
+          if (s.reduce) return;
+          // A gentle tilt on arrival, so the campus rises up off the page.
+          m.easeTo({ pitch: 32, duration: 1600, easing: ease });
+          let step = 0;
+          s.dash = window.setInterval(() => {
+            if (!m.getLayer("route")) return;
+            step = (step + 1) % DASHES.length;
+            m.setPaintProperty("route", "line-dasharray", DASHES[step]);
+          }, 70);
+        });
         m.on("error", (event) => { if (!s.map?.loaded() && /WebGL|context/i.test(String(event.error?.message))) onUnsupportedRef.current(); });
       })
       .catch(() => { if (!cancelled) onUnsupportedRef.current(); });
@@ -188,6 +208,7 @@ export function LiveMap({ marker, highlight = [], destination, onUnsupported }: 
     return () => {
       cancelled = true;
       if (s.raf) cancelAnimationFrame(s.raf);
+      if (s.dash) clearInterval(s.dash);
       markers.forEach((m) => m.remove());
       s.runner?.remove(); s.dest?.remove();
       map?.remove();

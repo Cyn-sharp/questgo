@@ -1,15 +1,16 @@
 # UI/UX redesign: progress log
 
-Handoff notes so a fresh session can pick up the work. Last updated 2026-12-06.
+Handoff notes so a fresh session can pick up the work. Last updated 2026-12-07.
 
 Related docs: [UIUX_PROPOSAL.md](UIUX_PROPOSAL.md) (original audit and plan), [SWEEP_REPORT.md](SWEEP_REPORT.md) (backend findings).
 
 ## Status at a glance
 
-- Branch: `DEPLOYMENT-FINALIZATION`. **Nothing is committed yet.** All work below is in the working tree.
+- Branch: `DEPLOYMENT-FINALIZATION`, committed and pushed by the user through Phase 11 (last commit "initial campus map", 2026-12-07). Not merged into `main`.
 - Every phase passed `npx tsc --noEmit`, `npm run lint`, `npm test` (137 pass) and `npm run build`.
-- Visually checked in headless Edge: landing page (desktop and phone), login, terms, and (Phase 6) the signed-in screens at 1280 and 390 wide.
-- **Not visually checked:** admin screens (test account has no admin role), quest detail / live chat (no active quest). No real-device test yet.
+- Visually checked in headless Edge: landing page (desktop and phone), login, terms, the signed-in screens at 1280 and 390 wide (Phase 6), the new post form (desktop), and the live map with a fake runner (Phase 11).
+- The user has opened the app on their phone through an ngrok tunnel (2026-12-07). **Not yet checked:** admin screens, quest detail / live chat with a real active quest, the role banner, the live map with real GPS from a second account.
+- Phone testing recipe: a forwarder rewrites Host/Origin to `localhost:3000` (so `next dev` needs no restart or `allowedDevOrigins`), then `ngrok http 3080`. GPS needs https, so a plain LAN `http://` address will not do.
 - Scope rule from the user: **UI/UX only.** Do not touch backend items (Firestore rules, cron) unless asked.
 
 ## Decisions made by the user
@@ -106,12 +107,17 @@ A quest card opens into its quest page. Uses React's `<ViewTransition>` (works i
 
 ## Not done yet (suggested order)
 
-1. **Dark mode follow-ups:** check quest detail/chat/modals in dark once a quest is active; maybe a quick toggle in the navbar or profile menu.
-3. **Logo refinement**: the pin still reads a bit like a magnifying glass at small sizes.
-4. **Haptics and opt-in sound** on handover in the real app (the hero pin already vibrates).
-5. **Visual check of admin and quest-detail/chat screens** (need an admin account and an active quest).
-6. **Measured performance pass**: Lighthouse and frame rate on a mid-range phone.
-7. Decide on `/demo`: delete it or bring it back.
+1. **Campus labels:** the user is marking up `docs/campus-labels/label-sheet.png` (numbers keyed in `label-sheet-key.json`). Apply the names to `PINNED` / `BUILDINGS`, place Main and SHS canteens, rebuild `public/map/campus.json`.
+2. **Real-device test of the live map** with two accounts: GPS sharing on accept, Start Quest gate, cone direction, "near ___" text, role banner.
+3. **Phase 10 remainder:** stage screens (one big action per stage) with a runner checklist for the 9 real steps; landing explainer "Post, someone accepts, meet and hand over"; flow diagram for the presentation.
+4. **Group decisions (product, not UI):** merge Start and Commit for no-purchase quests; default funding for Printing/Shopping. Raise these with the group.
+5. **Phone layout check** of the new post form, including the Printing and Shopping variants.
+6. **Dark mode follow-ups:** quest detail, chat, modals and the live map in Maroon Night (the map is always paper-coloured); quick theme toggle in the navbar or profile menu.
+7. **Logo refinement:** the pin still reads a bit like a magnifying glass at small sizes.
+8. **Visual check of admin screens** (needs an admin account).
+9. **Measured performance pass:** Lighthouse and frame rate on a mid-range phone. The quest page now also loads MapLibre (~1 MB) and `campus.json` (~1.2 MB, compressible); both load only there.
+10. **Haptics and opt-in sound** on handover (the hero pin already vibrates).
+11. Decide on `/demo`: delete it, or bring it back as a guided walkthrough for the professors.
 
 Backend items stay out of scope unless the user asks (see SWEEP_REPORT.md: Gmail read rule M1, cron secrets M2).
 

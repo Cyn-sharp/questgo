@@ -10,6 +10,7 @@ import {
 } from "@/lib/db/quests";
 import { useAvailableQuests, useQuestClock } from "@/hooks/useQuests";
 import type { Quest as FirestoreQuest } from "@/types/quest";
+import { formatRating } from "@/lib/quests/ratings";
 import { QuestGridSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
 
@@ -45,7 +46,7 @@ function toDisplayQuest(q: FirestoreQuest): DisplayQuest | null {
     location: q.location,
     distance: "On campus",
     time: q.preferredTime || "Not specified",
-    rating: "New",
+    rating: formatRating(q.requesterRating, q.requesterRatingCount),
   };
 }
 

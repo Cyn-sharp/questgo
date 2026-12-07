@@ -18,6 +18,7 @@ import { getQuestExpirationMillis } from "@/lib/db/quests";
 import { useAvailableQuests, useQuestClock } from "@/hooks/useQuests";
 import { PageHeader } from "@/components/ui/PageHeader";
 import type { Quest as FirestoreQuest } from "@/types/quest";
+import { formatRating } from "@/lib/quests/ratings";
 import { QuestGridSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -89,7 +90,7 @@ function toDisplayQuest(quest: FirestoreQuest): Quest | null {
     location: quest.location,
     distance: "On campus",
     time: formatPreferredTime(quest.preferredTime),
-    rating: "New",
+    rating: formatRating(quest.requesterRating, quest.requesterRatingCount),
     upfront: fundingSummary(quest).upfront,
     fundingLabel: fundingSummary(quest).label,
   };
@@ -154,7 +155,7 @@ function QuestCard({ quest }: { quest: Quest }) {
             </div>
           </div>
           <div className="flex items-center justify-end gap-1 text-dark font-bold text-xs sm:text-sm pt-1">
-            <Star className="w-3.5 h-3.5 text-gold-star fill-gold-star" />
+            <span className="sr-only">Requester rating</span><Star aria-hidden className="w-3.5 h-3.5 text-gold-star fill-gold-star" />
             {quest.rating}
           </div>
         </div>

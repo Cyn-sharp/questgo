@@ -160,3 +160,18 @@ test("actor cache expires entries, can forget one, and stays bounded", () => {
   cache.set(actor("a")); cache.set(actor("b")); cache.set(actor("c"));
   assert.equal(cache.get("a"), undefined); assert.ok(cache.get("c"));
 });
+
+test("ratings are kept per role as well as overall", async () => {
+  const { nextAggregate, roleRating, formatRating } = await import("../src/lib/quests/ratings.ts");
+  const first = nextAggregate(undefined, 5, "runner");
+  assert.equal(first.runnerAverageRating, 5);
+  assert.equal(first.runnerRatingCount, 1);
+  assert.equal(first.requesterRatingCount, undefined);
+  const second = nextAggregate(first, 3, "requester");
+  assert.equal(second.averageRating, 4);
+  assert.equal(second.requesterAverageRating, 3);
+  assert.deepEqual(roleRating({ ...first, ...second }, "runner"), { average: 5, count: 1 });
+  assert.deepEqual(roleRating({}, "requester"), { average: null, count: 0 });
+  assert.equal(formatRating(4.75, 12), "4.8 (12)");
+  assert.equal(formatRating(null, 0), "New");
+});

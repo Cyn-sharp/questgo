@@ -31,6 +31,11 @@ export interface Quest {
   questRunnerId?: string;
   requesterName?: string;
   runnerName?: string;
+  /** Copied from the profile when the quest was posted / accepted. */
+  requesterRating?: number | null;
+  requesterRatingCount?: number;
+  runnerRating?: number | null;
+  runnerRatingCount?: number;
   completionRequestedAt?: unknown;
   cancellationRequestedBy?: string;
   cancellationRequestedAt?: unknown;

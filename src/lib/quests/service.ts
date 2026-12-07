@@ -2,7 +2,7 @@ import { randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { abandonedChanges, recoveryChanges, suspensionChanges } from "./recovery";
 import { ABANDON_AFTER_MS } from "./recovery";
 import { attachmentExpired } from "./files";
-import { nextAggregate, validateRating } from "./ratings";
+import { nextAggregate, roleRating, validateRating } from "./ratings";
 import type { safetyService } from "./safety-service";
 import { FieldValue, Timestamp, type Firestore } from "firebase-admin/firestore";
 import { canMessage, isActiveQuest, QuestError, QUEST_WINDOW_MS, transitionQuest, validateQuest, type WorkflowQuest } from "./policy";
@@ -41,13 +41,14 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
       await db.runTransaction(async (tx) => {
         // Every create for this requester reads/writes the same document.
         // The query also covers quests created before locks were introduced.
-        await tx.get(lockRef);
+        const [, profile] = await Promise.all([tx.get(lockRef), tx.get(db.doc(`users/${uid}`))]);
+        const requesterRating = roleRating(profile.data(), "requester");
         const existing = await tx.get(db.collection("quests").where("requesterId", "==", uid).where("status", "in", ACTIVE_STATUSES).limit(10));
         const now = Timestamp.now();
         if (existing.docs.some((record) => isActiveQuest(record.data() as WorkflowQuest, now.toMillis()))) {
           throw new QuestError("You already have an active quest. Open My Quests to manage it before posting another.", 409);
         }
-        tx.create(questRef, { ...data, ...(attachment ? { attachment } : {}), requesterId: uid, requesterName: name, status: "available",
+        tx.create(questRef, { ...data, ...(attachment ? { attachment } : {}), requesterId: uid, requesterName: name, requesterRating: requesterRating.average, requesterRatingCount: requesterRating.count, status: "available",
           createdAt: now, expiresAt: Timestamp.fromMillis(now.toMillis() + QUEST_WINDOW_MS) });
         tx.set(lockRef, { questId: questRef.id, updatedAt: now });
         tx.create(questRef.collection("private").doc("handover"), {
@@ -74,11 +75,14 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
         // Every accept by this runner reads and writes the same lock document, so two
         // accepts racing each other are serialised and the active-quest cap holds.
         const runnerLock = db.collection("runnerLocks").doc(uid);
+        let runnerRating = roleRating(undefined, "runner");
         if (action === "accept") {
-          const [, running] = await Promise.all([
+          const [, running, profile] = await Promise.all([
             tx.get(runnerLock),
             tx.get(db.collection("quests").where("questRunnerId", "==", uid).where("status", "in", ["accepted", "in_progress"]).limit(MAX_ACTIVE_RUNS)),
+            tx.get(db.doc(`users/${uid}`)),
           ]);
+          runnerRating = roleRating(profile.data(), "runner");
           if (running.size >= MAX_ACTIVE_RUNS) {
             throw new QuestError(`You already have ${MAX_ACTIVE_RUNS} quests underway. Finish one before accepting another.`, 409);
           }
@@ -139,7 +143,7 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
         if (action === "request-cancellation") Object.assign(changes, { cancellationRequestedBy: uid, cancellationRequestedAt: FieldValue.serverTimestamp() });
         if (["decline-cancellation", "withdraw-cancellation"].includes(action)) Object.assign(changes, { cancellationRequestedBy: FieldValue.delete(), cancellationRequestedAt: FieldValue.delete() });
         if (action === "approve-cancellation") Object.assign(changes, { cancelledAt: FieldValue.serverTimestamp(), cancellationApprovedBy: uid });
-        if (action === "accept") Object.assign(changes, { questRunnerId: uid, runnerName: name, acceptedAt: FieldValue.serverTimestamp() });
+        if (action === "accept") Object.assign(changes, { questRunnerId: uid, runnerName: name, runnerRating: runnerRating.average, runnerRatingCount: runnerRating.count, acceptedAt: FieldValue.serverTimestamp() });
         if (action === "start") changes.startedAt = FieldValue.serverTimestamp();
         if (action === "request-completion") changes.completionRequestedAt = FieldValue.serverTimestamp();
         if (action === "complete" || action === "complete-by-qr") {
@@ -253,7 +257,7 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
         const [existing, user] = await Promise.all([tx.get(ratingRef), tx.get(userRef)]);
         if (existing.exists) throw new QuestError("You already rated this quest.", 409);
         tx.create(ratingRef, { questId: id, reviewerId: uid, revieweeId, rating, comment, createdAt: FieldValue.serverTimestamp() });
-        tx.set(userRef, { ...nextAggregate(user.data(), rating), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+        tx.set(userRef, { ...nextAggregate(user.data(), rating, revieweeId === quest.questRunnerId ? "runner" : "requester"), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
       });
     },
     async repost(uid: string, id: string) {

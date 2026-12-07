@@ -62,6 +62,10 @@ export default function ProfilePage() {
           course: saved.course,
           averageRating: saved.averageRating,
           ratingCount: saved.ratingCount,
+          runnerAverageRating: saved.runnerAverageRating,
+          runnerRatingCount: saved.runnerRatingCount,
+          requesterAverageRating: saved.requesterAverageRating,
+          requesterRatingCount: saved.requesterRatingCount,
         });
         setStats(questStats);
       } catch (error) {
@@ -113,6 +117,8 @@ export default function ProfilePage() {
             course={profile.course || "CIT-U Student"}
             rating={profile.averageRating ?? undefined}
             ratingCount={profile.ratingCount ?? undefined}
+            asRunner={{ average: profile.runnerAverageRating, count: profile.runnerRatingCount }}
+            asRequester={{ average: profile.requesterAverageRating, count: profile.requesterRatingCount }}
             photo={profile.profilePhotoUrl || user.photoURL}
             verified={idApproved}
             onEdit={() => setEditOpen(true)}
