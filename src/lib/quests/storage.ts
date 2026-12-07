@@ -5,14 +5,16 @@ import { QuestError } from "./policy";
 
 // Where printing files live. Picked once from the environment:
 //  1. Storage emulator running (tests)          → Firebase Storage
-//  2. BLOB_READ_WRITE_TOKEN set (production)    → Vercel Blob, private files
+//  2. Vercel Blob connected (production)        → Vercel Blob, private files. Newer stores sign in
+//     with BLOB_STORE_ID + the deployment's OIDC token; older ones with BLOB_READ_WRITE_TOKEN.
+//     @vercel/blob picks whichever is present.
 //  3. FIREBASE_STORAGE_BUCKET set (Blaze plan)  → Firebase Storage
 //  4. none of the above                         → uploads switched off with a friendly message
 type Backend = "firebase" | "blob" | null;
 
 function backend(): Backend {
   if (process.env.FIREBASE_STORAGE_EMULATOR_HOST && process.env.FIREBASE_STORAGE_BUCKET) return "firebase";
-  if (process.env.BLOB_READ_WRITE_TOKEN) return "blob";
+  if (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID) return "blob";
   if (process.env.FIREBASE_STORAGE_BUCKET) return "firebase";
   return null;
 }

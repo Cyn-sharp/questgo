@@ -17,7 +17,7 @@ const W = 1920, H = 1080;
 const C = { paper2: "#efe7d6", card: "#fffdf8", ink: "#1b1416", muted: "#4a4340", maroon: "#7a1f32", gold: "#e0b33a", goldInk: "#7a5a12", vellum: "#f6ecc8", green: "#1f7a4c", line: "#d9cfbb" };
 const D = { bg: "#0b0809", surface: "#151012", surface2: "#1e171a", line: "#2f2528", text: "#f7f1e4", muted: "#b3a99a", dim: "#756a64", gold: "#e0b33a", maroon: "#7a1f32", wine: "#2a1117", green: "#3cc98a", red: "#ef5a5f" };
 const F = { display: "Fraunces", body: "Instrument Sans", mono: "IBM Plex Mono" };
-const REPO = "https://github.com/Cyn-sharp/questgo";
+const SITE = "https://questgo.vercel.app";
 const DATE = "December 10, 2026";
 const COURSE = "CPEPE361 · SD_H1";
 let TXT = D.text; // default text colour; quest cards switch it to ink
@@ -297,7 +297,7 @@ function terminal(shown, zoomed = false, badge = false) {
 async function main() {
   mkdirSync(OUT, { recursive: true });
   for (const f of readdirSync(OUT)) rmSync(join(OUT, f));
-  const qr = await QRCode.toString(REPO, { type: "svg", margin: 0, color: { dark: C.ink, light: "#0000" } });
+  const qr = await QRCode.toString(SITE, { type: "svg", margin: 0, color: { dark: C.ink, light: "#0000" } });
   const qrInner = qr.replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
   const qrSize = Number(/viewBox="0 0 (\d+)/.exec(qr)[1]);
   const fr = {};
@@ -412,15 +412,106 @@ async function main() {
   const q = 440, hw = q + 120, hh = q + 250, hx = (W - hw) / 2;
   const handover = (dy, ring = 0) => g("handover", `<rect x="${hx + 12}" y="${260 + dy + 14}" width="${hw}" height="${hh}" fill="#000" opacity=".6"/>` + rect(hx, 260 + dy, hw, hh, C.card, `stroke="${C.ink}" stroke-width="4"`) + pin(W / 2, 264 + dy) +
     `<g transform="translate(${hx + 60} ${320 + dy}) scale(${q / qrSize})">${qrInner}</g>` +
-    text(W / 2, 320 + dy + q + 80, "SCAN FOR THE SOURCE CODE", { size: 24, font: "mono", fill: C.maroon, anchor: "middle", ls: 3 }) +
-    text(W / 2, 320 + dy + q + 128, REPO.replace("https://", ""), { size: 30, weight: 700, anchor: "middle", fill: C.ink })) +
+    text(W / 2, 320 + dy + q + 80, "SCAN TO TRY QUESTGO LIVE", { size: 24, font: "mono", fill: C.maroon, anchor: "middle", ls: 3 }) +
+    text(W / 2, 320 + dy + q + 128, SITE.replace("https://", ""), { size: 30, weight: 700, anchor: "middle", fill: C.ink })) +
     g("pulse", rect(hx - 20 - ring, 240 + dy - ring, hw + 40 + ring * 2, hh + 40 + ring * 2, "none", `rx="${16 + ring / 3}" stroke="${D.gold}" stroke-width="4"`), "", dy ? 0 : ring ? 0 : 0.8);
   const allDone = { cyndrick: "done", ace: "done", mark: "done", sean: "done" };
   fr["11-pre"] = svg(board({ ...allDone, ace: "stamping" }, "Quest complete", "ALL FOUR QUESTS DONE", "", { chrome: "05 · CLOSE" }) + handover(1000));
   fr["11-complete"] = svg(board(allDone, "Quest complete", "ALL FOUR QUESTS DONE", "", { chrome: "05 · CLOSE" }) + handover(1000));
   const away2 = { offset: { cyndrick: [0, 1100], ace: [0, 1150], mark: [0, 1200], sean: [0, 1250] }, chrome: "05 · CLOSE" };
-  fr["12-handover"] = svg(board(allDone, "Thank you", "QUESTIONS? THE CODE IS ONE SCAN AWAY", "", away2) + handover(0, 0));
-  fr["12b-pulse"] = svg(board(allDone, "Thank you", "QUESTIONS? THE CODE IS ONE SCAN AWAY", "", away2) + handover(0, 70));
+  fr["12-handover"] = svg(board(allDone, "Thank you", "QUESTIONS? TRY IT, ONE SCAN AWAY", "", away2) + handover(0, 0));
+  fr["12b-pulse"] = svg(board(allDone, "Thank you", "QUESTIONS? TRY IT, ONE SCAN AWAY", "", away2) + handover(0, 70));
+
+  /* ───────────── Encore: the Christmas twist ─────────────
+     After "Thank you": a karaoke buildup (one click per lyric, the lights come on bulb by bulb),
+     then the drop. The presenter starts the song on the laptop at X0 and clicks the drop on the beat. */
+  const RED = "#e23b46", PINE = "#1f8f5a", SNOW = "#fffaf0";
+  const BULB_C = [RED, D.gold, PINE, "#7fb4ff"];
+  const NB = 14;
+  const lights = (on, twinkle = 0) => g("lights",
+    `<path d="M-20 34 ${Array.from({ length: NB + 1 }, (_, i) => `Q ${i * 130 + 50} ${i % 2 ? 92 : 70} ${i * 130 + 115} 40`).join(" ")}" fill="none" stroke="#3a3234" stroke-width="4"/>` +
+    Array.from({ length: NB }, (_, i) => {
+      const x = i * 130 + 115, y = 76, c = BULB_C[i % 4], lit = i < on;
+      const bright = lit ? ((i + twinkle) % 3 === 0 ? 0.55 : 1) : 0;
+      return g(`bulb-${i}`,
+        `<circle cx="${x}" cy="${y + 12}" r="60" fill="${c}" opacity="${0.14 * bright}"/>` +
+        `<circle cx="${x}" cy="${y + 12}" r="30" fill="${c}" opacity="${0.28 * bright}"/>` +
+        rect(x - 8, y - 14, 16, 12, "#4a4244", `rx="3"`) +
+        `<ellipse cx="${x}" cy="${y + 12}" rx="13" ry="19" fill="${lit ? c : "#2a2224"}"/>` +
+        (lit ? `<ellipse cx="${x - 4}" cy="${y + 4}" rx="4" ry="6" fill="#fff" opacity=".55"/>` : ""));
+    }).join(""));
+  // Snow tiles every 540px so the loop X→Y→X is seamless.
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const flakes = Array.from({ length: 70 }, () => [rnd() * W, rnd() * 540, 2 + rnd() * 5, 0.35 + rnd() * 0.6]);
+  const snow = (dy, op = 1) => g("snow", [-540, 0, 540].map((o) => flakes.map(([x, y, r, a]) => `<circle cx="${x.toFixed(0)}" cy="${(y + o).toFixed(0)}" r="${r.toFixed(1)}" fill="${SNOW}" opacity="${a.toFixed(2)}"/>`).join("")).join(""), `translate(0 ${dy})`, op);
+  const hat = `<g id="santa-hat" transform="rotate(-8 160 100)"><path d="M66 102 C80 30 150 -30 230 -24 C270 -20 296 6 300 34 C276 18 252 34 254 102 Z" fill="${RED}"/><path d="M120 40 C160 6 210 -10 244 -6" stroke="#fff" stroke-opacity=".18" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="50" y="84" width="220" height="42" rx="21" fill="${SNOW}"/><circle cx="300" cy="36" r="24" fill="${SNOW}"/></g>`;
+  const elf = (id, x, y, s, { cheer = false, op } = {}) => {
+    let inner = figureInner(id) + hat;
+    if (cheer) inner = inner.replace('<g id="arm-l">', '<g id="arm-l" transform="rotate(150 104 288)">').replace('<g id="arm-r">', '<g id="arm-r" transform="rotate(-150 216 288)">');
+    return g(`fig-${id}`, inner, `translate(${x} ${y}) scale(${s})`, op);
+  };
+  const CREW = ["cyndrick", "ace", "mark", "sean"];
+  const crew = (mode) => CREW.map((id, i) => {
+    if (mode === "hidden") return elf(id, 150 + i * 250, 1180, 0.78);
+    if (mode === "peek") return elf(id, 150 + i * 250, 905 + (i % 2) * 18, 0.78);
+    return elf(id, 120 + i * 270, 600 - (i % 2) * 26, 0.92, { cheer: true });
+  }).join("");
+  const LYRICS = [
+    "We don't want a lot for Christmas.",
+    "There is just one thing we need.",
+    "We don't care about the bugs\nunderneath the deployment tree.",
+    "We just want it for our own…",
+    "More than you could ever know.",
+    "Make our wish come true…",
+    "All we want for Christmas is…",
+  ];
+  const lyricStack = (k) => LYRICS.map((l, i) => {
+    const n = l.split("\n").length, d = i - k;
+    const y = d === 0 ? 560 - (n - 1) * 56 : d < 0 ? 330 - (n - 1) * 40 : 760;
+    const op = d === 0 ? 1 : d === -1 ? 0.22 : 0;
+    const dy = d < -1 ? -200 : 0;
+    return g(`lyric-${i}`, text(W / 2, y + dy, l, { size: d === 0 ? 92 : 56, font: "display", weight: 700, anchor: "middle", lh: 1.2, fill: i === 6 && d === 0 ? D.gold : D.text }), "", op);
+  }).join("");
+  const encoreStage = (on, glowOp) => g("bg", rect(0, 0, W, H, D.bg)) +
+    g("glow", `<ellipse cx="${W / 2}" cy="620" rx="1100" ry="760" fill="url(#gm)"/>`, "", glowOp) +
+    g("glow-gold", `<ellipse cx="${W / 2}" cy="180" rx="900" ry="360" fill="url(#gg)"/>`, "", Math.min(1, on / NB));
+  const cue = (s) => g("cue", text(W / 2, H - 60, s, { size: 18, font: "mono", fill: D.dim, anchor: "middle", ls: 4 }));
+
+  fr["X0-wait"] = svg(encoreStage(0, 0) + lights(0) + crew("hidden") +
+    g("wait", text(W / 2, 520, "Wait.", { size: 150, font: "display", weight: 800, anchor: "middle" }) +
+      text(W / 2, 610, "ONE MORE THING", { size: 24, font: "mono", fill: D.gold, anchor: "middle", ls: 6 })) + cue("♪ CUE THE MUSIC"));
+  LYRICS.forEach((_, k) => {
+    const on = Math.round(((k + 1) / LYRICS.length) * NB);
+    fr[`X${k + 1}-lyric`] = svg(encoreStage(on, 0.2 + k * 0.1) + lights(on) + (k >= 5 ? snow(0, k === 5 ? 0.35 : 0.6) : "") +
+      crew(k === 6 ? "peek" : "hidden") + g("wait", text(W / 2, 520, "", { size: 10 }), "", 0) + lyricStack(k));
+  });
+  const questCard = g("xmas-card",
+    `<g transform="rotate(4 1500 470)">` +
+    `<rect x="1268" y="214" width="480" height="520" fill="#000" opacity=".5"/>` +
+    rect(1256, 200, 480, 520, C.card, `stroke="${C.ink}" stroke-width="4"`) +
+    Array.from({ length: 12 }, (_, i) => `<path d="M${1256 + i * 40} 200 l20 0 l-20 34 l-20 0 Z" fill="${RED}"/>`).join("") +
+    rect(1256, 200, 480, 34, "none", `stroke="${C.ink}" stroke-width="4"`) +
+    rect(1292, 266, 300, 40, D.gold) + text(1306, 294, "HOLIDAY SIDE QUEST", { size: 20, font: "mono", weight: 500, fill: C.ink, ls: 3 }) +
+    text(1292, 370, "Survive the\nfinal defense", { size: 50, font: "display", weight: 700, fill: C.ink, lh: 1.08 }) +
+    text(1292, 480, "REWARD", { size: 18, font: "mono", fill: C.muted, ls: 4 }) +
+    text(1292, 522, "Christmas break", { size: 34, weight: 700, fill: C.ink }) +
+    `<path d="M1292 572 H1700" stroke="${C.line}" stroke-width="3" stroke-dasharray="10 8"/>` +
+    text(1292, 610, "Accepted by all four of us", { size: 24, weight: 600, fill: C.ink }) +
+    `<g transform="rotate(-8 1594 676)">` + rect(1462, 640, 264, 72, "none", `rx="8" stroke="${C.green}" stroke-width="6"`) + text(1594, 688, "COMPLETED", { size: 30, font: "display", weight: 900, fill: C.green, anchor: "middle", ls: 4 }) + `</g>` +
+    `</g>`);
+  const nowPlaying = (p) => g("now-playing",
+    panel(1256, 830, 480, 112, D.surface, 24) +
+    `<rect x="1280" y="852" width="68" height="68" rx="12" fill="${RED}"/><text x="1314" y="898" font-size="34" text-anchor="middle" fill="#fff">♪</text>` +
+    text(1370, 874, "NOW PLAYING", { size: 15, font: "mono", fill: D.gold, ls: 4 }) +
+    text(1370, 906, "All I Want for Christmas Is You", { size: 24, weight: 700 }) +
+    rect(1370, 922, 340, 6, D.line, `rx="3"`) + rect(1370, 922, 340 * p, 6, D.gold, `rx="3"`));
+  const drop = (snowY, tw, p) => svg(encoreStage(NB, 1) + lights(NB, tw) + snow(snowY, 0.9) +
+    g("lyric-6", text(140, 250, "All we want for Christmas is", { size: 56, font: "display", weight: 700, fill: D.muted }), "", 1) +
+    g("punchline", text(140, 410, "a passing grade.", { size: 124, font: "display", weight: 800, fill: D.gold })) +
+    crew("cheer") + questCard + nowPlaying(p) +
+    g("merry", text(140, H - 56, "MERRY CHRISTMAS FROM TEAM QUESTGO · CYNDRICK · ACE · MARK · SEAN", { size: 18, font: "mono", fill: D.dim, ls: 4 })));
+  fr["X8-drop"] = drop(0, 0, 0.32);
+  fr["X9-snow"] = drop(540, 1, 0.38);
 
   for (const [name, content] of Object.entries(fr)) writeFileSync(join(OUT, `${name}.svg`), content);
   writeFileSync(join(OUT, "order.json"), JSON.stringify(Object.keys(fr)));
