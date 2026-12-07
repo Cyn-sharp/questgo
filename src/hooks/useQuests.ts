@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { collection, doc, onSnapshot, query, where, orderBy, limit } from "firebase/firestore";
+import { collection, doc, onSnapshot, query, where, orderBy, limit, Timestamp } from "firebase/firestore";
 import { db } from "@/lib/auth/firebase";
 import { useAuth } from "@/hooks/useAuth";
 import type { Quest } from "@/types/quest";
@@ -18,7 +18,7 @@ export function useQuest(id: string) {
   }, [user, id, key]);
   return { user, quest: state?.key === key ? state.quest : null,
     loading: authLoading || Boolean(user && id && state?.key !== key),
-    error: !id ? "Select a quest from My Requests or the marketplace." : state?.key === key ? state.error : "" };
+    error: !id ? "Select a quest from My Quests or Find Quests." : state?.key === key ? state.error : "" };
 }
 
 export function useMyQuests() {
@@ -86,13 +86,15 @@ export function useAvailableQuests() {
   const [state, setState] = useState<{ uid: string; records: Quest[]; error: boolean }>();
   useEffect(() => {
     if (!user) return;
-    return onSnapshot(query(collection(db, "quests"), where("status", "==", "available")), (snapshot) => {
+    // Only open, unexpired quests, soonest-expiring first, capped so a busy campus cannot flood the phone.
+    return onSnapshot(query(collection(db, "quests"), where("status", "==", "available"), where("expiresAt", ">", Timestamp.now()), orderBy("expiresAt"), limit(50)), (snapshot) => {
       setState({ uid: user.uid, records: snapshot.docs.map((record) => ({ ...record.data(), id: record.id }) as Quest), error: false });
     }, () => setState({ uid: user.uid, records: [], error: true }));
   }, [user, attempt]);
   const current = state?.uid === user?.uid ? state : undefined;
   const hidden = new Set(blocked.map((entry) => entry.id));
-  return { records: (current?.records ?? []).filter((quest) => !hidden.has(quest.requesterId)), isLoading: authLoading || Boolean(user && !current),
+  // Your own quest is not an offer to you: it lives under My Quests, not on the board of quests to take.
+  return { records: (current?.records ?? []).filter((quest) => !hidden.has(quest.requesterId) && quest.requesterId !== user?.uid), isLoading: authLoading || Boolean(user && !current),
     hasError: current?.error ?? false, retry: () => setAttempt((value) => value + 1) };
 }
 

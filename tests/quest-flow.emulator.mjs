@@ -698,3 +698,53 @@ test("notification settings are private to their owner and accept only valid fie
   await assert.rejects(deleteDoc(doc(mine, ...path)), "no deletes");
   assert.equal((await db.doc(path.join("/")).get()).data().messages, true);
 });
+
+// Phase 1 hardening: quest privacy, runner cap, and handover backup-code lockout.
+async function signedInUser(uid) {
+  await createApprovedUser({ uid, email: `${uid}@cit.edu`, displayName: uid, emailVerified: true, password: "Emulator-only-123!" });
+  const response = await fetch("http://127.0.0.1:9095/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=emulator-key", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: `${uid}@cit.edu`, password: "Emulator-only-123!", returnSecureToken: true }),
+  });
+  tokens[uid] = (await response.json()).idToken;
+}
+
+async function seedAvailable(requesterId) {
+  const ref = db.collection("quests").doc();
+  const now = Timestamp.now();
+  await ref.set({ ...input, workflowVersion: 2, requesterId, requesterName: requesterId, status: "available", createdAt: now, expiresAt: Timestamp.fromMillis(now.toMillis() + 30 * 60 * 1000) });
+  await ref.collection("private").doc("handover").set({ token: "qr-token-" + ref.id, shortCode: "123456", createdAt: now });
+  return ref;
+}
+
+test("non-participants can read open quests only, and a runner can hold at most two active quests", { timeout: 60000 }, async () => {
+  for (const uid of ["p1req1", "p1req2", "p1req3", "p1hoarder", "p1outsider"]) await signedInUser(uid);
+  const quests = await Promise.all(["p1req1", "p1req2", "p1req3"].map(seedAvailable));
+  const outsiderDb = client("p1outsider");
+  assert.equal((await getDoc(doc(outsiderDb, "quests", quests[0].id))).data().status, "available");
+
+  assert.equal((await request("p1hoarder", `/${quests[0].id}`, { action: "accept" })).status, 200);
+  assert.equal((await request("p1hoarder", `/${quests[1].id}`, { action: "accept" })).status, 200);
+  const third = await request("p1hoarder", `/${quests[2].id}`, { action: "accept" });
+  assert.equal(third.status, 409);
+  assert.match(third.body.message, /2 quests underway/);
+
+  // Once accepted, the quest (and its dispute fields) is private to the two participants.
+  await assert.rejects(getDoc(doc(outsiderDb, "quests", quests[0].id)), { code: "permission-denied" });
+  assert.equal((await getDoc(doc(client("p1hoarder"), "quests", quests[0].id))).data().questRunnerId, "p1hoarder");
+  assert.equal((await getDoc(doc(client("p1req1"), "quests", quests[0].id))).data().status, "accepted");
+});
+
+test("the 6-digit backup code locks after five wrong tries, but the QR token still completes", { timeout: 60000 }, async () => {
+  for (const uid of ["p1req4", "p1runner4"]) await signedInUser(uid);
+  const ref = await seedAvailable("p1req4");
+  await ref.update({ status: "in_progress", questRunnerId: "p1runner4", runnerName: "p1runner4", acceptedAt: Timestamp.now(), committedAt: Timestamp.now(), completionRequestedAt: Timestamp.now() });
+  const complete = (body) => request("p1runner4", `/${ref.id}`, { action: "complete-by-qr", paymentConfirmed: true, ...body });
+
+  for (let i = 0; i < 5; i++) assert.equal((await complete({ shortCode: String(900000 + i) })).status, 403);
+  assert.equal((await ref.collection("private").doc("handover").get()).data().failedAttempts, 5);
+  assert.equal((await complete({ shortCode: "123456" })).status, 423, "the right code is refused once locked");
+  assert.equal((await ref.get()).data().status, "in_progress");
+
+  assert.equal((await complete({ token: "qr-token-" + ref.id })).status, 200);
+  assert.equal((await ref.get()).data().status, "completed");
+});

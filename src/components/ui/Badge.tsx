@@ -1,21 +1,11 @@
-import { cn } from "@/lib/utils/cn";
-import { HTMLAttributes } from "react";
+import { LabelTape } from "@/components/ui/LabelTape";
+import type { ComponentProps } from "react";
 
-type Props = HTMLAttributes<HTMLSpanElement> & {
+type Props = Omit<ComponentProps<typeof LabelTape>, "tone"> & {
   tone?: "gold" | "maroon" | "muted";
 };
 
-export function Badge({ className, tone = "gold", ...props }: Props) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide",
-        tone === "gold" && "bg-parchment text-maroon",
-        tone === "maroon" && "bg-[#fff0f0] text-maroon",
-        tone === "muted" && "bg-[#f3f1ec] text-muted",
-        className
-      )}
-      {...props}
-    />
-  );
+// Atom: a small label, stuck on like a strip of label-maker tape.
+export function Badge({ tone = "gold", ...props }: Props) {
+  return <LabelTape tone={tone} {...props} />;
 }

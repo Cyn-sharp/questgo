@@ -1,51 +1,49 @@
 "use client";
 
+import Link from "next/link";
 import { useMouseParallax } from "@/hooks/useMouseParallax";
+import { ThrowPin } from "./ThrowPin";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export const FinalCta = () => {
-  const { ref, x, y, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
+  const { ref, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>(1.5);
+  // The same element is the parallax root and the board the pin toy sticks into.
 
   return (
     <section
       ref={ref}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      className="flex flex-col items-center gap-6 px-6 md:px-16 py-20 md:py-24 bg-transparent border-b border-solid border-white/10 text-center"
+      className="grid-maroon relative overflow-hidden bg-maroon px-4 py-24 text-paper sm:px-6 md:px-12 md:py-36"
       aria-labelledby="final-cta-heading"
     >
+      <ThrowPin boardRef={ref} />
+
       <ScrollReveal>
-        {/* Heading + paragraph — static, no parallax */}
-        <div className="flex flex-col items-center gap-4">
-          <h2
-            id="final-cta-heading"
-            className="font-extrabold text-3xl md:text-5xl tracking-tight text-white max-w-2xl [text-shadow:0_4px_20px_rgba(0,0,0,0.3)]"
-          >
-            Ready to Start Your First <span className="text-gold-bright">Quest?</span>
+        <div className="relative mx-auto max-w-[1400px]">
+          <h2 id="final-cta-heading" className="hd" style={{ fontSize: "clamp(3.4rem, 11vw, 10rem)" }}>
+            Pin your<br />
+            <span className="lt text-gold" style={{ fontSize: "1.04em" }}>first</span> quest.
           </h2>
-
-          <p className="font-normal text-base md:text-lg text-parchment/85 max-w-lg">
-            Join the CIT-U student community today and turn everyday tasks into
-            opportunities.
+          <p className="mt-8 max-w-md text-md leading-relaxed text-paper/90 sm:text-lg">
+            Join the CIT-U student community and turn everyday tasks into opportunities.
           </p>
-
-          {/* Buttons only — still drift with the mouse */}
           <div
-            className="flex flex-wrap items-center justify-center gap-4 mt-4 transition-transform duration-200 ease-out"
-            style={{ transform: `translate3d(${x * 8}px, ${y * 8}px, 0)` }}
+            className="mt-10 flex flex-wrap items-center gap-4"
+            style={{ transform: "translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 8px), 0)", transition: "transform 0.2s ease-out" }}
           >
-            <a
+            <Link
               href="/register"
-              className="inline-flex items-center justify-center px-6 py-3 bg-gold hover:bg-[#b08b1e] rounded-xl font-bold text-[15px] text-dark shadow-[0_4px_20px_rgba(201,162,39,0.3)] hover:shadow-[0_6px_24px_rgba(201,162,39,0.55)] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="inline-flex min-h-12 items-center rounded-control border-[1.5px] border-edge bg-gold px-7 py-3.5 text-md font-bold text-ink shadow-[3px_3px_0_#2a0a13] transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-[5px_5px_0_#2a0a13] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
             >
-              Create an Account
-            </a>
-            <a
+              Create an account
+            </Link>
+            <Link
               href="/login"
-              className="inline-flex items-center justify-center px-6 py-3 bg-transparent hover:bg-white/10 rounded-xl border-2 border-solid border-white/20 transition font-semibold text-[15px] text-white hover:border-gold hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="inline-flex min-h-12 items-center rounded-control border-[1.5px] border-paper px-7 py-3.5 text-md font-bold text-paper transition-colors duration-150 hover:bg-cream hover:text-maroon-ink"
             >
-              Log In
-            </a>
+              Log in
+            </Link>
           </div>
         </div>
       </ScrollReveal>

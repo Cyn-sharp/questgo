@@ -32,6 +32,7 @@ export default function RunnerTermsPage() {
       <LegalSection title="3. How you run a quest">
         <ul className="list-disc pl-5 space-y-1">
           <li>Meet at public, agreed campus locations and follow campus rules at all times.</li>
+          <li>Share your live location with the requester while you run a quest. It starts when you accept and stops when the quest ends. You cannot switch it off during a quest, so only accept if you are comfortable with this.</li>
           <li>Handle the requester&apos;s items and money with care, and record any expense and receipt accurately.</li>
           <li>Do not accept a quest involving anything illegal, unsafe, prohibited by the school or beyond what you can do.</li>
           <li>Be respectful in chat and during handover.</li>

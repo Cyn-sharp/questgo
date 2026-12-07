@@ -7,6 +7,8 @@ type Props = {
   className?: string;
   delayMs?: number;
   variant?: "fade-up" | "scale";
+  /** Share of the element that must be on screen before it appears. */
+  threshold?: number;
 };
 
 export function ScrollReveal({
@@ -14,6 +16,7 @@ export function ScrollReveal({
   className = "",
   delayMs = 0,
   variant = "fade-up",
+  threshold = 0.12,
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -28,12 +31,12 @@ export function ScrollReveal({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
+      { threshold, rootMargin: "0px 0px -6% 0px" }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [threshold]);
 
   return (
     <div

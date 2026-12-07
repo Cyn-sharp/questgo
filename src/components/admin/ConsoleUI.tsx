@@ -5,7 +5,7 @@ export function AdminPageHeading({ eyebrow, title, description, action }: { eyeb
 }
 
 export function AdminPanel({ children, className = "", id }: { children: ReactNode; className?: string; id?: string }) {
-  return <section id={id} className={`border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05),0_6px_18px_rgba(15,23,42,0.03)] ${className}`}>{children}</section>;
+  return <section id={id} className={`border border-slate-200 bg-card shadow-md ${className}`}>{children}</section>;
 }
 
 export function AdminStatusChip({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "warning" | "danger" | "success" }) {
@@ -18,17 +18,17 @@ export function AdminLoadingRows({ label = "Loading queue", rows = 4, columns = 
 }
 
 export function AdminEmptyState({ children }: { children: ReactNode }) {
-  return <p role="status" className="border border-slate-300 bg-white p-6 text-sm text-slate-700">{children}</p>;
+  return <p role="status" className="border border-slate-300 bg-card p-6 text-sm text-slate-700">{children}</p>;
 }
 
 export function AdminErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
-  return <div role="alert" className="border border-red-300 bg-white p-4 text-sm text-red-900"><p className="text-red-900">{message}</p><button type="button" onClick={onRetry} className="mt-3 inline-flex min-h-11 items-center border border-red-800 px-3 font-semibold text-red-900 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon">Retry</button></div>;
+  return <div role="alert" className="border border-red-300 bg-card p-4 text-sm text-red-900"><p className="text-red-900">{message}</p><button type="button" onClick={onRetry} className="mt-3 inline-flex min-h-11 items-center border border-red-800 px-3 font-semibold text-red-900 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon">Retry</button></div>;
 }
 
 export function AdminTableFrame({ caption, children }: { caption: string; children: ReactNode }) {
   return <div className="hidden overflow-x-auto lg:block"><table className="w-full border-collapse text-left text-sm"><caption className="sr-only">{caption}</caption>{children}</table></div>;
 }
 
-export const adminTh = "sticky top-0 border-b border-slate-200 bg-white/95 px-3 py-3 text-xs font-semibold uppercase tracking-wide text-slate-600 backdrop-blur";
+export const adminTh = "sticky top-0 border-b border-slate-200 bg-card px-3 py-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-slate-600";
 export const adminTd = "border-b border-slate-100 px-3 py-3 align-top text-slate-800";
-export const adminInput = "min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-maroon motion-reduce:transition-none";
+export const adminInput = "min-h-11 w-full rounded-lg border border-slate-300 bg-card px-3 text-sm text-slate-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-maroon motion-reduce:transition-none";

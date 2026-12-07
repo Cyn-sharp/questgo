@@ -16,7 +16,7 @@ export function CampusMap({ marker, highlight = [] }: { marker?: MapMarker | nul
   const offMap = Boolean(position && pinned && (pinned[0] !== position[0] || pinned[1] !== position[1]));
 
   return (
-    <svg viewBox={`0 0 ${VIEWBOX.width} ${VIEWBOX.height}`} role="img" aria-label={marker ? `Campus map showing ${marker.label}` : "Campus map"} className="h-auto w-full rounded-xl bg-[#f3efe6]">
+    <svg viewBox={`0 0 ${VIEWBOX.width} ${VIEWBOX.height}`} role="img" aria-label={marker ? `Campus map showing ${marker.label}` : "Campus map"} className="h-auto w-full rounded-xl bg-surface-2">
       <defs>
         <pattern id="grass" width="6" height="6" patternUnits="userSpaceOnUse">
           <rect width="6" height="6" fill="#e3ead6" />

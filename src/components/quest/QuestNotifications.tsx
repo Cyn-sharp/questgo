@@ -2,9 +2,10 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { AnimatePresence, m } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
 import { MessageCircle, ArrowRight, X } from "lucide-react";
-import { collection, doc, onSnapshot, query, serverTimestamp, setDoc, updateDoc, where, type Timestamp } from "firebase/firestore";
+import { collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, Timestamp, updateDoc, where } from "firebase/firestore";
 import { db } from "@/lib/auth/firebase";
 import { useAuth } from "@/hooks/useAuth";
 import { useBlockedUsers, useNotificationQuests } from "@/hooks/useQuests";
@@ -66,6 +67,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
   const [inbox, setInbox] = useState<Inbox[]>([]);
   const [legacySeen] = useState(() => legacyReadMarkers(uid));
   const [panel, setPanel] = useState(false);
+  const pathname = usePathname() ?? "";
   const [notices, setNotices] = useState<Notice[]>([]);
   const [error, setError] = useState("");
   const [inboxLoaded, setInboxLoaded] = useState(false);
@@ -130,7 +132,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
   useEffect(() => {
     if (!prefs.newQuests) return;
     let seen: Set<string> | null = null;
-    return onSnapshot(query(collection(db, "quests"), where("status", "==", "available")), (snapshot) => {
+    return onSnapshot(query(collection(db, "quests"), where("status", "==", "available"), where("expiresAt", ">", Timestamp.now()), orderBy("expiresAt"), limit(50)), (snapshot) => {
       if (seen) for (const change of snapshot.docChanges()) {
         if (change.type !== "added" || seen.has(change.doc.id)) continue;
         const quest = { ...change.doc.data(), id: change.doc.id } as Quest & { expiresAt?: Timestamp };
@@ -214,25 +216,26 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
       }}
     >
       {children}
-      <div className="fixed right-4 bottom-28 md:bottom-6 z-[60]">
+      {/* Hidden on Messenger (it would cover Send). On phones it only shows when there is something new, so it does not crowd the page. */}
+      {!pathname.startsWith("/messenger") && <div className={`fixed right-4 bottom-[calc(7rem+env(safe-area-inset-bottom))] md:bottom-6 z-[60] ${unread.size || panel ? "" : "hidden md:block"}`}>
         {panel && (
-          <section aria-label="Messages" className="mb-3 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-border bg-white p-4 text-dark shadow-2xl">
+          <section aria-label="Messages" className="mb-3 w-[min(23rem,calc(100vw-2rem))] rounded-2xl border border-border bg-card p-4 text-dark shadow-2xl">
             <div className="flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-2">
                 <h2 className="font-display text-base font-bold text-dark">Messages</h2>
                 {unread.size > 0 && (
-                  <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
+                  <span className="rounded-full bg-danger px-2 py-0.5 text-xs font-bold text-white">
                     {unread.size} new
                   </span>
                 )}
               </div>
-              <button type="button" aria-label="Close messages" onClick={() => setPanel(false)} className="rounded-lg p-1.5 text-muted hover:bg-stone-100 hover:text-dark">
+              <button type="button" aria-label="Close messages" onClick={() => setPanel(false)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-dark">
                 <X size={18} />
               </button>
             </div>
 
-            {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700">{error}</p>}
-            {questError && <p role="alert" className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">Some quest updates could not connect. Ongoing chats still appear below.</p>}
+            {error && <p role="alert" className="mt-3 rounded-lg bg-danger-bg px-3 py-2 text-xs font-medium text-danger">{error}</p>}
+            {questError && <p role="alert" className="mt-3 rounded-lg bg-parchment/60 px-3 py-2 text-xs font-medium text-dark">Some quest updates could not connect. Ongoing chats still appear below.</p>}
 
             {stillLoading ? (
               <InboxSkeleton />
@@ -253,13 +256,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
                           key={quest.id}
                           href={`/messenger?id=${encodeURIComponent(quest.id)}`}
                           onClick={() => setPanel(false)}
-                          className={`my-1 flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-sm transition ${
-                            group.muted
-                              ? "border-stone-200 bg-stone-50 text-muted hover:bg-stone-100"
-                              : hasUnread
-                                ? "border-maroon/30 bg-amber-50 text-dark hover:bg-amber-100"
-                                : "border-border bg-cream/70 text-dark hover:bg-amber-50"
-                          }`}
+                          className={`my-1 flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-sm transition ${ group.muted ? "border-line bg-surface-2 text-muted hover:bg-surface-2" : hasUnread ? "border-maroon/30 bg-parchment/60 text-dark hover:bg-parchment/60" : "border-border bg-cream/70 text-dark hover:bg-parchment/60" }`}
                         >
                           <span className="min-w-0">
                             <span className="block truncate font-semibold">{quest.title}</span>
@@ -268,7 +265,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
                               {group.muted && " · Read-only"}
                             </span>
                           </span>
-                          {hasUnread && <span className="shrink-0 rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">New</span>}
+                          {hasUnread && <span className="shrink-0 rounded-full bg-danger px-2 py-0.5 text-xs font-bold text-white">New</span>}
                         </Link>
                       );
                     })}
@@ -277,7 +274,7 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
               </div>
             )}
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs font-semibold text-maroon">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs font-semibold text-maroon-ink">
               <Link href="/messenger" onClick={() => setPanel(false)} className="inline-flex items-center gap-1 hover:underline">
                 Open Messenger <ArrowRight size={13} />
               </Link>
@@ -295,22 +292,32 @@ function NotificationsForUser({ uid, children }: { uid: string; children: ReactN
           aria-label={`Messages${unread.size ? `, ${unread.size} unread conversations` : ""}`}
           aria-expanded={panel}
           onClick={() => setPanel((open) => !open)}
-          className="relative ml-auto flex items-center gap-2 rounded-full border border-white/30 bg-maroon px-5 py-3 text-sm font-semibold text-white shadow-xl transition hover:bg-maroon-dark"
+          className="relative ml-auto flex items-center gap-2 rounded-full border border-white/30 bg-maroon px-5 py-3 text-sm font-semibold text-white shadow-pin transition hover:bg-maroon-dark"
         >
           <MessageCircle size={20} />
           <span>Messages</span>
-          {unread.size > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-white bg-red-500" />}
+          {unread.size > 0 && <span aria-hidden="true" className="absolute -right-1 -top-1 h-4 w-4 rounded-full border-2 border-white bg-danger" />}
         </button>
-      </div>
+      </div>}
       <div className="fixed top-4 left-4 right-4 z-[70] mx-auto max-w-md" role="status" aria-live="polite" aria-atomic="true">
-        {notice && (
-          <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-white p-4 text-dark shadow-xl">
-            <Link className="flex-1 text-sm font-semibold" href={notice.href}>{notice.text}</Link>
-            <button type="button" aria-label="Dismiss notification" onClick={() => setNotices((items) => items.filter((item) => item.id !== notice.id))}>
-              <X size={18} />
-            </button>
-          </div>
-        )}
+        <AnimatePresence mode="popLayout" initial={false}>
+          {notice && (
+            <m.div
+              key={notice.id}
+              initial={{ opacity: 0, y: -16, rotate: -1 }}
+              animate={{ opacity: 1, y: 0, rotate: 0 }}
+              exit={{ opacity: 0, y: -12, transition: { duration: 0.15 } }}
+              transition={{ type: "spring", stiffness: 420, damping: 30 }}
+              className="relative flex items-start gap-3 overflow-hidden rounded-control border border-edge/15 bg-card py-3 pl-5 pr-2 text-dark shadow-pin-sm"
+            >
+              <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-gold" />
+              <Link className="flex-1 py-1 text-sm font-semibold" href={notice.href}>{notice.text}</Link>
+              <button type="button" aria-label="Dismiss notification" className="-my-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-muted hover:bg-surface-2 hover:text-dark" onClick={() => setNotices((items) => items.filter((item) => item.id !== notice.id))}>
+                <X size={18} />
+              </button>
+            </m.div>
+          )}
+        </AnimatePresence>
       </div>
     </Context.Provider>
   );

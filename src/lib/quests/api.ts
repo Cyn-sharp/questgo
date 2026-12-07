@@ -8,13 +8,11 @@ import { safetyService } from "./safety-service";
 import { rateLimiter } from "./ratelimit";
 import { auditService } from "./audit";
 import { createActorCache } from "./actor-cache";
-import { questBucket } from "./storage";
+import { printFiles } from "./storage";
 
 export const audit = auditService(adminDb);
 export const safety = safetyService(adminDb, audit);
-export const quests = questService(adminDb, safety, {
-  remove: async (path) => { await questBucket().file(path).delete({ ignoreNotFound: true }); },
-});
+export const quests = questService(adminDb, safety, { remove: (path) => printFiles.remove(path) });
 export const limiter = rateLimiter(adminDb);
 
 const actors = createActorCache(30_000);

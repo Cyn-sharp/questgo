@@ -12,7 +12,7 @@ test("funding is explicit; no-capital errands and optional advances stay distinc
   assert.equal(validateFunding({ fundingMethod: "no_purchase" }, "Delivery").purchaseBudget, 0);
   for (const amount of [NaN, Infinity, 0, -1, 10001, 1.001]) assert.throws(() => validateFunding({ fundingMethod: "abono", purchaseBudget: amount }, "Pickup"));
   assert.throws(() => validateFunding({ fundingMethod: "abono", purchaseBudget: 100, requirements: { budget: "120" } }, "Shopping"));
-  assert.deepEqual(fundingSummary({ fundingMethod: "abono", purchaseBudget: 150, actualExpense: 135, reward: 40 }), { label: "Runner advances payment (abono)", upfront: 150, reimbursement: 135, totalDue: 175 });
+  assert.deepEqual(fundingSummary({ fundingMethod: "abono", purchaseBudget: 150, actualExpense: 135, reward: 40 }), { label: "Runner pays first, you repay at handover (abono)", upfront: 150, reimbursement: 135, totalDue: 175 });
   assert.equal(fundingSummary({ fundingMethod: "prepaid", purchaseBudget: 150, reward: 40 }).totalDue, 40);
   assert.equal(fundingSummary({ reward: 40 }).upfront, null);
 });

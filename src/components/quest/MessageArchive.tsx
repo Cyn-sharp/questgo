@@ -12,7 +12,7 @@ import { useMinimumLoading } from "@/hooks/useMinimumLoading";
 export function MessageArchive() {
   const { user } = useAuth();
   const [role, setRole] = useState<"requesterId" | "questRunnerId">("requesterId");
-  return <div className="page-container max-w-4xl py-8 text-white">
+  return <div className="page-container max-w-4xl py-8 text-dark">
     <Link href="/profile" className="underline">Back to Profile</Link>
     <h1 className="mt-4 text-3xl font-bold">Message Archive</h1>
     <p className="mt-2">Past completed and cancelled quests. Conversations stay saved and read-only.</p>
@@ -51,10 +51,10 @@ function ArchiveRecords({ uid, field }: { uid: string; field: string }) {
   if (firstLoad) return <ArchiveListSkeleton />;
   return <>
     <p className="mb-4 text-sm">Newest posted first · 10 transactions at a time</p>
-    <div className="space-y-3">{records.map((quest) => <article key={quest.id} className="rounded-xl bg-gray-100 p-5 text-gray-700">
+    <div className="space-y-3">{records.map((quest) => <article key={quest.id} className="rounded-xl bg-surface-2 p-5 text-muted">
       <div className="flex flex-wrap justify-between gap-2"><h2 className="font-bold">{quest.title}</h2><span className="text-sm capitalize">{quest.status} · Read-only</span></div>
       <p className="my-2 text-sm">{field === "requesterId" ? `Runner: ${quest.runnerName || "No runner assigned"}` : `Requester: ${quest.requesterName || "Requester"}`}</p>
-      {quest.questRunnerId ? <Link href={`/messenger?id=${encodeURIComponent(quest.id)}`} className="text-maroon underline">Read conversation</Link> : <p className="text-sm">Cancelled before a runner accepted. No conversation.</p>}
+      {quest.questRunnerId ? <Link href={`/messenger?id=${encodeURIComponent(quest.id)}`} className="text-maroon-ink underline">Read conversation</Link> : <p className="text-sm">Cancelled before a runner accepted. No conversation.</p>}
     </article>)}</div>
     {!loading && !error && !records.length && <p>No archived quests yet.</p>}
     {error && <p role="alert" className="mt-4">{error}</p>}

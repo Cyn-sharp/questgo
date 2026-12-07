@@ -157,7 +157,7 @@ export function GuideTour() {
           style={dock.style}
           aria-label={`Replay the QuestGo tour with ${GUIDE_NAME}`}
           title="Need help? Replay the tour. Drag me to move."
-          className={`fixed z-[55] h-14 w-14 overflow-hidden rounded-full border-[3px] border-gold bg-cream shadow-lg ${dock.placed ? "" : "bottom-28 left-4 md:bottom-6"} ${dock.dragging ? "shadow-2xl" : ""}`}
+          className={`fixed z-[55] h-11 w-11 overflow-hidden rounded-full border-2 border-gold bg-cream shadow-pin md:h-14 md:w-14 md:border-[3px] ${dock.placed ? "" : "bottom-[calc(7rem+env(safe-area-inset-bottom))] left-4 md:bottom-6"} ${dock.dragging ? "shadow-2xl" : ""}`}
         >
           <Image src={GUIDE_FACE} alt="" width={56} height={56} draggable={false} className="pointer-events-none h-full w-full object-cover" />
         </button>
@@ -178,7 +178,7 @@ export function GuideTour() {
               data-part="ring"
               aria-hidden="true"
               style={{ top: ring.top, left: ring.left, width: ring.width, height: ring.height, borderRadius: placement?.roundRing ? 9999 : 16 }}
-              className="pointer-events-none fixed shadow-[0_0_0_9999px_rgba(10,4,6,0.72)] ring-[3px] ring-gold transition-all duration-500 ease-out motion-reduce:transition-none"
+              className="pointer-events-none fixed shadow-[0_0_0_9999px_rgba(10,4,6,0.72)] ring-[3px] ring-gold transition-surface duration-500 ease-out motion-reduce:transition-none"
             />
           ) : (
             <div data-part="dim" aria-hidden="true" className="fixed inset-0 bg-[rgba(10,4,6,0.72)]" />
@@ -190,9 +190,9 @@ export function GuideTour() {
               data-part="arrow"
               aria-hidden="true"
               style={{ top: arrow.top, left: arrow.left, width: ARROW_SIZE.width, height: ARROW_SIZE.height }}
-              className={`pointer-events-none fixed transition-all duration-500 ease-out motion-reduce:transition-none ${arrow.points === "up" ? "rotate-180" : ""}`}
+              className={`pointer-events-none fixed transition-surface duration-500 ease-out motion-reduce:transition-none ${arrow.points === "up" ? "rotate-180" : ""}`}
             >
-              <svg viewBox="0 0 34 38" className="h-full w-full animate-bounce drop-shadow-[0_2px_3px_rgba(0,0,0,0.45)] motion-reduce:animate-none">
+              <svg viewBox="0 0 34 38" className="h-full w-full animate-bounce drop-shadow-xs motion-reduce:animate-none">
                 <path d="M11 2h12v17h9L17 36 2 19h9z" fill="#c9a227" stroke="#5f1727" strokeWidth="2.5" strokeLinejoin="round" />
               </svg>
             </div>
@@ -212,7 +212,7 @@ export function GuideTour() {
                 alt=""
                 width={kit.width}
                 height={kit.height}
-                className={`h-full w-full drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)] motion-safe:transition-opacity motion-safe:duration-300 motion-safe:starting:opacity-0 ${kit.flip ? "-scale-x-100" : ""}`}
+                className={`h-full w-full drop-shadow-sm motion-safe:transition-opacity motion-safe:duration-300 motion-safe:starting:opacity-0 ${kit.flip ? "-scale-x-100" : ""}`}
               />
             </div>
           )}
@@ -228,10 +228,10 @@ export function GuideTour() {
               style={{ left: bubble.tailX - 7 }}
               className={`absolute h-3.5 w-3.5 rotate-45 bg-cream ${bubble.grows === "up" ? "-bottom-1.5" : "-top-1.5"}`}
             />
-            <p className="text-xs font-bold uppercase tracking-wider text-gold-light">
+            <p className="text-xs font-bold uppercase tracking-wider text-gold-deep">
               Step {step + 1} of {TOUR_STEPS.length}
             </p>
-            <h2 id="guide-tour-title" className="font-display text-lg font-bold text-maroon">
+            <h2 id="guide-tour-title" className="font-display text-lg font-bold text-maroon-ink">
               {current.title}
             </h2>
             <p id="guide-tour-text" className="mt-1 text-sm text-muted">
@@ -241,12 +241,12 @@ export function GuideTour() {
               {TOUR_STEPS.map((item, index) => (
                 <span
                   key={item.id}
-                  className={`h-1.5 rounded-full transition-all ${index === step ? "w-5 bg-gold" : "w-1.5 bg-subtle"}`}
+                  className={`h-1.5 rounded-full transition-surface ${index === step ? "w-5 bg-gold" : "w-1.5 bg-subtle"}`}
                 />
               ))}
             </div>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={finish} className="px-1 py-1.5 text-sm font-semibold text-muted underline">
+              <button type="button" onClick={finish} className="min-h-11 px-2 text-sm font-semibold text-muted underline">
                 Skip
               </button>
               <span className="flex-1" />
@@ -254,7 +254,7 @@ export function GuideTour() {
                 type="button"
                 onClick={() => setStep((value) => clampStep(value - 1))}
                 disabled={step === 0}
-                className="rounded-lg border-2 border-maroon px-3 py-1.5 text-sm font-semibold text-maroon disabled:opacity-40"
+                className="min-h-11 rounded-lg border-2 border-maroon px-4 text-sm font-semibold text-maroon-ink disabled:opacity-40"
               >
                 Back
               </button>
@@ -262,7 +262,7 @@ export function GuideTour() {
                 ref={nextRef}
                 type="button"
                 onClick={() => (isLast ? finish() : setStep((value) => clampStep(value + 1)))}
-                className="rounded-lg border-2 border-maroon bg-maroon px-3 py-1.5 text-sm font-semibold text-white hover:bg-maroon-light"
+                className="min-h-11 rounded-lg border-2 border-maroon bg-maroon px-4 text-sm font-semibold text-white hover:bg-maroon-light"
               >
                 {isLast ? "Finish" : "Next"}
               </button>

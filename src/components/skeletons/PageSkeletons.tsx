@@ -1,4 +1,5 @@
 import { Skeleton, SkeletonRegion, SkeletonText, waveDelay } from "@/components/ui/Skeleton";
+import { QuestMorph } from "@/components/ui/QuestMorph";
 
 // Each skeleton below copies the layout of the real page, so nothing jumps when the data arrives.
 
@@ -31,7 +32,7 @@ function QuestCardSkeleton({ index, withDescription }: { index: number; withDesc
   return (
     <div
       style={waveDelay(index)}
-      className="flex h-full flex-col rounded-2xl border border-white/15 bg-white/95 p-5 shadow-[0_8px_24px_rgba(0,0,0,0.15)] backdrop-blur-md sm:p-6"
+      className="flex h-full flex-col rounded-2xl border-[1.5px] border-edge bg-card p-5 shadow-pin-sm sm:p-6"
     >
       <div className="mb-3 flex items-center justify-between sm:mb-4">
         <Skeleton className="h-6 w-20 rounded-md" />
@@ -73,17 +74,23 @@ export function QuestGridSkeleton({ count = 3, withDescription = false }: { coun
 /* ─────────────────────────────────────────────────────────
    QUEST DETAILS — /quests/viewquest and /quests/active
 ───────────────────────────────────────────────────────── */
-export function QuestDetailSkeleton() {
+function MorphShell({ id, children }: { id?: string; children: React.ReactElement }) {
+  return id ? <QuestMorph id={id}>{children}</QuestMorph> : children;
+}
+
+export function QuestDetailSkeleton({ morphId }: { morphId?: string } = {}) {
   return (
     <SkeletonRegion label="Loading quest details" className="page-container max-w-4xl py-8">
       <Skeleton tone="dark" className="h-4 w-36" />
-      <div className="mt-5 space-y-5 rounded-2xl border border-border bg-white p-6 shadow-[0_2px_8px_rgb(0,0,0,0.05)] sm:p-8">
+      {/* Same name as the card on the list the user came from, so it morphs open at once. */}
+      <MorphShell id={morphId}>
+      <div className="mt-5 space-y-5 rounded-card border border-edge/15 bg-card p-6 shadow-pin sm:p-8">
         <div className="flex flex-wrap justify-between gap-3">
           <Skeleton tone="gold" className="h-6 w-24 rounded-full" />
           <Skeleton className="h-5 w-24" />
         </div>
         <Skeleton className="h-8 w-3/4 sm:h-9" />
-        <div className="space-y-2 rounded-xl bg-amber-50 p-4">
+        <div className="space-y-2 rounded-xl bg-parchment/60 p-4">
           <Skeleton tone="gold" className="h-3.5 w-40" />
           <Skeleton className="h-4 w-full" />
           <Skeleton className="h-3 w-4/5" />
@@ -117,6 +124,7 @@ export function QuestDetailSkeleton() {
           <Skeleton className="h-12 w-36 rounded-xl" />
         </div>
       </div>
+      </MorphShell>
     </SkeletonRegion>
   );
 }
@@ -135,18 +143,18 @@ const BUBBLES = [
 export function MessengerSkeleton() {
   return (
     <SkeletonRegion label="Loading conversation" className="page-container max-w-4xl py-6">
-      <div className="overflow-hidden rounded-2xl bg-white shadow-xl">
+      <div className="overflow-hidden rounded-card border-[1.5px] border-edge bg-card shadow-pin">
         <div className="space-y-3 border-b p-5">
           <Skeleton tone="maroon" className="h-4 w-28" />
           <Skeleton className="h-6 w-48" />
           <Skeleton className="h-4 w-64 max-w-full" />
         </div>
-        <div className="h-[50vh] space-y-3 overflow-hidden p-5">
+        <div className="h-[50dvh] space-y-3 overflow-hidden p-5">
           {BUBBLES.map((bubble, i) => (
             <div key={i} style={waveDelay(i, 120)} className={bubble.mine ? "flex justify-end" : "flex justify-start"}>
               <div
                 style={{ width: bubble.width }}
-                className={`max-w-[85%] space-y-2 rounded-2xl px-4 py-3 ${bubble.mine ? "bg-cream" : "bg-gray-100"}`}
+                className={`max-w-[85%] space-y-2 rounded-2xl px-4 py-3 ${bubble.mine ? "bg-cream" : "bg-surface-2"}`}
               >
                 <Skeleton className="h-3 w-14" />
                 <SkeletonText lines={bubble.lines} lineClassName="h-3.5" />
@@ -173,12 +181,12 @@ export function MessengerSkeleton() {
 export function ProfileSkeleton() {
   return (
     <SkeletonRegion label="Loading your profile" className="page-container py-6 sm:py-10 lg:py-12">
-      <section className="relative mb-4 rounded-2xl border border-white/40 bg-white/95 shadow-[0_20px_60px_rgba(0,0,0,0.3)] backdrop-blur-md sm:mb-5">
-        <div className="h-16 rounded-t-2xl bg-gradient-to-br from-maroon via-maroon-dark to-maroon-deep sm:h-20" />
-        <div className="relative rounded-b-2xl bg-white px-5 pb-5 pt-10 sm:px-6 sm:pb-6 sm:pt-12">
+      <section className="relative mb-4 rounded-card border-[1.5px] border-edge bg-card shadow-pin sm:mb-5">
+        <div className="h-16 rounded-t-2xl bg-maroon sm:h-20" />
+        <div className="relative rounded-b-2xl bg-card px-5 pb-5 pt-10 sm:px-6 sm:pb-6 sm:pt-12">
           <div className="relative -mt-14 flex flex-col gap-4 sm:-mt-16 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
-              <Skeleton className="h-20 w-20 shrink-0 rounded-full border-4 border-white shadow-[0_8px_20px_rgba(0,0,0,0.2)] sm:h-24 sm:w-24" />
+              <Skeleton className="h-20 w-20 shrink-0 rounded-full border-4 border-white shadow-pin-sm sm:h-24 sm:w-24" />
               <div className="space-y-2 sm:pb-1">
                 <Skeleton className="h-6 w-44 sm:h-7 sm:w-56" />
                 <Skeleton className="h-4 w-52" />
@@ -194,7 +202,7 @@ export function ProfileSkeleton() {
           <div
             key={i}
             style={waveDelay(i)}
-            className="rounded-2xl border border-white/40 bg-white/95 p-3 shadow-[0_8px_24px_rgba(0,0,0,0.12)] backdrop-blur-md sm:p-5"
+            className="rounded-2xl border-[1.5px] border-edge bg-card p-3 shadow-pin-sm sm:p-5"
           >
             <Skeleton className="mb-2 h-8 w-8 rounded-lg sm:mb-3 sm:h-10 sm:w-10" />
             <Skeleton tone={i === 2 ? "gold" : "light"} className="h-6 w-12 sm:h-8 sm:w-16" />
@@ -203,7 +211,7 @@ export function ProfileSkeleton() {
         ))}
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-white/40 bg-white/95 shadow-[0_12px_32px_rgba(0,0,0,0.15)] backdrop-blur-md">
+      <section className="overflow-hidden rounded-card border-[1.5px] border-edge bg-card shadow-pin">
         <ul className="divide-y divide-border">
           {Array.from({ length: 7 }, (_, i) => (
             <li key={i} style={waveDelay(i, 90)} className="flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4">
@@ -231,7 +239,7 @@ export function MyQuestsSkeleton({ count = 4 }: { count?: number }) {
         <div
           key={i}
           style={waveDelay(i)}
-          className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:p-6"
+          className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 shadow-pin-sm sm:p-6"
         >
           <div className="flex items-start justify-between gap-3">
             <Skeleton className="h-6 w-28 rounded-full" />
@@ -256,12 +264,12 @@ export function ArchiveListSkeleton({ count = 3 }: { count?: number }) {
   return (
     <SkeletonRegion label="Loading archived quests" className="mt-3 space-y-3">
       {Array.from({ length: count }, (_, i) => (
-        <div key={i} style={waveDelay(i)} className="space-y-3 rounded-xl bg-gray-100 p-5">
+        <div key={i} style={waveDelay(i)} className="space-y-3 rounded-xl bg-surface-2 p-5">
           <div className="flex flex-wrap justify-between gap-2">
-            <Skeleton className="h-5 w-48 max-w-[60%] bg-gray-200" />
-            <Skeleton className="h-4 w-28 bg-gray-200" />
+            <Skeleton className="h-5 w-48 max-w-[60%] bg-line" />
+            <Skeleton className="h-4 w-28 bg-line" />
           </div>
-          <Skeleton className="h-3.5 w-40 bg-gray-200" />
+          <Skeleton className="h-3.5 w-40 bg-line" />
           <Skeleton tone="maroon" className="h-3.5 w-32" />
         </div>
       ))}
@@ -277,7 +285,7 @@ export function PostQuestSkeleton() {
     <SkeletonRegion label="Checking your account" className="page-container py-6 sm:py-10 lg:py-12">
       <PageHeaderSkeleton />
       <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-8">
-        <div className="space-y-8 rounded-2xl border border-white/40 bg-white/95 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.3)] backdrop-blur-md sm:p-8 lg:col-span-8">
+        <div className="space-y-8 rounded-card border-[1.5px] border-edge bg-card p-5 shadow-pin sm:p-8 lg:col-span-8">
           <div className="space-y-4">
             <Skeleton tone="maroon" className="h-3 w-36" />
             <FieldSkeleton />
@@ -297,13 +305,13 @@ export function PostQuestSkeleton() {
           </div>
           <Skeleton tone="maroon" className="h-12 w-full rounded-xl" />
         </div>
-        <div className="space-y-4 rounded-2xl border border-white/40 bg-white/95 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.3)] backdrop-blur-md sm:p-6 lg:col-span-4">
+        <div className="space-y-4 rounded-card border-[1.5px] border-edge bg-card p-5 shadow-pin sm:p-6 lg:col-span-4">
           <Skeleton className="h-5 w-44" />
-          <div className="space-y-2 rounded-xl border border-[#f0e0a8] bg-[#fbf6e4] p-4">
+          <div className="space-y-2 rounded-xl border border-gold/40 bg-cream p-4">
             <Skeleton tone="gold" className="h-3 w-40" />
             <SkeletonText lines={2} />
           </div>
-          <div className="space-y-2 rounded-xl border border-border bg-white p-4">
+          <div className="space-y-2 rounded-xl border border-border bg-card p-4">
             <Skeleton className="h-3 w-32" />
             <SkeletonText lines={2} />
           </div>
@@ -344,7 +352,7 @@ export function ActivityEventsSkeleton() {
 export function ActivitySkeleton() {
   return (
     <SkeletonRegion label="Loading quest activity" className="page-container py-8">
-      <div className="space-y-4 rounded-xl bg-white p-6">
+      <div className="space-y-4 rounded-xl bg-card p-6">
         <Skeleton tone="maroon" className="h-4 w-28" />
         <Skeleton className="h-7 w-48" />
         <Skeleton className="h-3.5 w-full max-w-lg" />
@@ -364,7 +372,7 @@ export function InboxSkeleton({ count = 3 }: { count?: number }) {
     <SkeletonRegion label="Loading messages" className="mt-3 space-y-2">
       <Skeleton className="h-3 w-28" />
       {Array.from({ length: count }, (_, i) => (
-        <div key={i} style={waveDelay(i, 110)} className="space-y-2 rounded-lg bg-amber-50 p-3">
+        <div key={i} style={waveDelay(i, 110)} className="space-y-2 rounded-lg bg-parchment/60 p-3">
           <Skeleton className="h-3.5 w-3/4" />
           <Skeleton className="h-3 w-1/3" />
         </div>

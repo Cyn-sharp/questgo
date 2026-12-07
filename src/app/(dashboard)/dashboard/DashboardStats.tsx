@@ -13,6 +13,7 @@ import {
   getQuestEarnings,
 } from "@/lib/db/quests";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
+import { Money } from "@/components/ui/Money";
 
 type StatConfig = {
   label: string;
@@ -30,8 +31,8 @@ const STAT_CONFIG: StatConfig[] = [
     label: "Available Quests",
     key: "available",
     icon: Search,
-    iconBg: "bg-[#fdf0f2]",
-    iconColor: "text-maroon",
+    iconBg: "bg-maroon-wash",
+    iconColor: "text-maroon-ink",
     href: "/quests",
     emptyHint: "None open right now",
   },
@@ -39,8 +40,8 @@ const STAT_CONFIG: StatConfig[] = [
     label: "My Active Requests",
     key: "active",
     icon: Clock,
-    iconBg: "bg-[#fff5eb]",
-    iconColor: "text-orange-600",
+    iconBg: "bg-cream",
+    iconColor: "text-gold-ink",
     href: "/requests",
     emptyHint: "Post a quest to start",
   },
@@ -48,8 +49,8 @@ const STAT_CONFIG: StatConfig[] = [
     label: "Completed Quests",
     key: "completed",
     icon: CheckSquare,
-    iconBg: "bg-[#eefbf3]",
-    iconColor: "text-green-600",
+    iconBg: "bg-success-bg",
+    iconColor: "text-success",
     href: "/requests/completed",
     emptyHint: "Finish one to see it here",
   },
@@ -105,6 +106,7 @@ export default function DashboardStats() {
   const formatValue = (key: StatConfig["key"], prefix?: string) => {
     if (isLoading) return "…";
     const value = stats[key];
+    if (prefix === "₱") return <Money amount={value} />;
     if (prefix) return `${prefix}${value.toLocaleString()}`;
     return String(value);
   };
@@ -119,23 +121,16 @@ export default function DashboardStats() {
               <ScrollReveal key={stat.label} delayMs={i * 80} variant="scale" className="h-full">
                 <Link
                   href={stat.href}
-                  className="
-                    group shine-wrap card-interactive block h-full rounded-2xl border border-white/15
-                    bg-white p-4 sm:p-5 shadow-[0_8px_24px_rgba(0,0,0,0.15)]
-                    hover:shadow-[0_18px_44px_rgba(0,0,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold
-                  "
+                  className="group note-card block h-full rounded-2xl border-[1.5px] border-edge bg-card p-4 sm:p-5 shadow-pin-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
-                  <div className="relative z-[1] flex items-center gap-3 sm:gap-4">
+                  <div className="relative z-[1] flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:gap-4">
                     <div
-                      className={`
-                        w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0
-                        transition-colors duration-500 ${stat.iconBg}
-                      `}
+                      className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-500 ${stat.iconBg}`}
                     >
                       <Icon className={`w-4 h-4 sm:w-5 sm:h-5 ${stat.iconColor}`} />
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs sm:text-sm text-[#2f2a28] font-semibold truncate">
+                    <div className="w-full min-w-0 sm:w-auto sm:flex-1">
+                      <p className="text-xs sm:text-sm text-dark font-semibold truncate">
                         {stat.label}
                       </p>
                       <p className="text-lg sm:text-2xl font-bold text-dark leading-tight mt-0.5">
@@ -146,7 +141,7 @@ export default function DashboardStats() {
                         )}
                       </p>
                       {!isLoading && stats[stat.key] === 0 && (
-                        <p className="text-xs sm:text-xs text-[#6b625e] truncate mt-0.5">{stat.emptyHint}</p>
+                        <p className="text-xs sm:text-xs text-muted truncate mt-0.5">{stat.emptyHint}</p>
                       )}
                     </div>
                   </div>

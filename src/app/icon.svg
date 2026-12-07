@@ -1,12 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- QuestGo tab icon: same logo, bigger and bolder so it stays clear at 16px -->
-  <rect width="1024" height="1024" rx="232" fill="#7A1F32"/>
-  <g fill="none" stroke="#C9A227" stroke-linecap="round" stroke-linejoin="round">
-    <!-- ring (the Q) -->
-    <circle cx="506" cy="508" r="319" stroke-width="138"/>
-    <!-- check -->
-    <path d="M 409 502 L 478 570 L 598 417" stroke-width="118"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+  <!-- QuestGo tab icon: flat pin on a maroon tile so it stays clear at 16px on light and dark tabs -->
+  <rect width="120" height="120" rx="26" fill="#7A1F32"/>
+  <g transform="translate(-3 -3) scale(1.06)">
+    <circle cx="50" cy="50" r="30" fill="none" stroke="#F7F1E4" stroke-width="15"/>
+    <polygon points="71,81 81,71 104,104" fill="#E0B33A" stroke="#E0B33A" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="50" cy="50" r="8" fill="#E0B33A"/>
   </g>
-  <!-- tail (pin tip), exactly 45 degrees -->
-  <path d="M 783 682 L 867 868 L 680 785 Z" fill="#C9A227" stroke="#C9A227" stroke-width="8" stroke-linejoin="round"/>
 </svg>

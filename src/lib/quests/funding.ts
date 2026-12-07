@@ -1,5 +1,5 @@
 export type FundingMethod = "no_purchase" | "prepaid" | "abono";
-export const FUNDING_LABELS = { no_purchase: "No purchase needed", prepaid: "Requester pays vendor directly", abono: "Runner advances payment (abono)" };
+export const FUNDING_LABELS = { no_purchase: "No purchase needed", prepaid: "Requester pays vendor directly", abono: "Runner pays first, you repay at handover (abono)" };
 export type FundingQuest = { fundingMethod?: FundingMethod; purchaseBudget?: number; actualExpense?: number; reward: number; expenseApproved?: boolean };
 export function money(value: number) { return new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(value); }
 export function fundingSummary(quest: FundingQuest) {

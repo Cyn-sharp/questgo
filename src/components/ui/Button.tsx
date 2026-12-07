@@ -2,9 +2,13 @@ import { cn } from "@/lib/utils/cn";
 import { ButtonHTMLAttributes } from "react";
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "outline" | "ghost";
+  variant?: "primary" | "accent" | "outline" | "ghost" | "danger";
   size?: "sm" | "md" | "lg";
 };
+
+// Atom: a printed-tag button. Rests on a hard ink shadow, lifts on hover and
+// sinks flat when pressed, like a real key. No glow, no gradient.
+const tag = "border-[1.5px] border-edge shadow-pin-sm hover:-translate-x-px hover:-translate-y-px hover:shadow-pin active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
 
 export function Button({
   className,
@@ -15,14 +19,17 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 disabled:opacity-60",
-        variant === "primary" &&
-          "bg-maroon text-white hover:bg-maroon-dark hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(122,31,50,0.35)]",
-        variant === "outline" &&
-          "bg-white text-maroon border-[1.5px] border-maroon hover:bg-cream hover:-translate-y-0.5",
-        variant === "ghost" && "bg-transparent text-maroon hover:bg-cream",
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-control font-semibold",
+        "transition-[transform,box-shadow,background-color,color] duration-150",
+        "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold focus-visible:ring-offset-2",
+        "disabled:cursor-not-allowed disabled:border-transparent disabled:bg-subtle disabled:text-muted disabled:shadow-none disabled:translate-x-0 disabled:translate-y-0",
+        variant === "primary" && `${tag} bg-maroon text-paper`,
+        variant === "accent" && `${tag} bg-gold text-ink`,
+        variant === "outline" && `${tag} bg-card text-dark hover:bg-cream`,
+        variant === "danger" && `${tag} bg-danger text-white`,
+        variant === "ghost" && "bg-transparent text-maroon-ink underline-offset-4 hover:bg-cream hover:underline",
         size === "sm" && "px-4 py-2 text-sm",
-        size === "md" && "px-6 py-3 text-[15px]",
+        size === "md" && "px-6 py-3 text-md",
         size === "lg" && "px-7 py-4 text-base",
         className
       )}

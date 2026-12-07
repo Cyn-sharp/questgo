@@ -19,10 +19,10 @@ export default async function VerificationPage() {
     : "";
 
   return (
-    <div className="page-container max-w-2xl py-8 text-white">
+    <div className="page-container max-w-2xl py-8 text-dark">
       <Link href="/profile" className="underline">Back to Profile</Link>
       <h1 className="mt-4 text-3xl font-bold">Verification</h1>
-      <p className="mt-2 text-white/80">
+      <p className="mt-2 text-muted">
         Anyone can look around QuestGo. To post or accept quests, an admin checks your CIT-U ID first.
       </p>
       <StudentIdCheck

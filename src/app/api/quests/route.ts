@@ -2,7 +2,7 @@ import { apiError, limiter, quests, readBody, requireApprovedId, verifiedActor }
 import { randomUUID } from "node:crypto";
 import { QuestError, validateQuest } from "@/lib/quests/policy";
 import { MAX_PRINT_FILE_BYTES, validatePrintFile } from "@/lib/quests/files";
-import { questBucket } from "@/lib/quests/storage";
+import { PRINTING_UNAVAILABLE, printFiles } from "@/lib/quests/storage";
 
 export async function POST(request: Request) {
   try {
@@ -14,6 +14,8 @@ export async function POST(request: Request) {
       const id = await quests.create(actor.uid, actor.name, await readBody(request));
       return Response.json({ id }, { status: 201 });
     }
+    // Say so before the user's file is read, not after a 3 MB upload.
+    if (!printFiles.enabled()) throw new QuestError(PRINTING_UNAVAILABLE, 503);
     const reader = request.body?.getReader();
     if (!reader) throw new QuestError("Missing request body.");
     const chunks: Uint8Array[] = [];
@@ -39,13 +41,11 @@ export async function POST(request: Request) {
     try { metadata = validatePrintFile(file.name, file.type, bytes); }
     catch (error) { throw new QuestError(error instanceof Error ? error.message : "Invalid printing file."); }
     const path = `questAttachments/${actor.uid}/${randomUUID()}`;
-    const object = questBucket().file(path);
-    try { await object.save(Buffer.from(bytes), { resumable: false, metadata: { contentType: metadata.contentType, cacheControl: "private, no-store" } }); }
-    catch { throw new QuestError("File upload failed. Check that Firebase Storage is enabled and try again.", 503); }
+    await printFiles.save(path, bytes, metadata.contentType);
     let id;
     try { id = await quests.create(actor.uid, actor.name, input, { ...metadata, path }); }
     catch (error) {
-      await object.delete({ ignoreNotFound: true }).catch(() => console.error("Failed to clean up an unused quest attachment", path));
+      await printFiles.remove(path).catch(() => console.error("Failed to clean up an unused quest attachment", path));
       throw error;
     }
     return Response.json({ id }, { status: 201 });

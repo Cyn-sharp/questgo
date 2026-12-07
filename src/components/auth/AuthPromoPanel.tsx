@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { PinMark } from "@/components/ui/BrandMark";
+import { AnimatePresence, m } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 type PromoContent = {
@@ -40,14 +40,11 @@ export function AuthPromoPanel() {
   const content = PANEL_CONTENT[pathname] ?? PANEL_CONTENT["/login"];
 
   return (
-    <motion.aside
+    <m.aside
       layout
-      animate={{ backgroundColor: content.backgroundColor }}
-      transition={{
-        layout: { duration: 0.6, ease: [0.4, 0, 0.2, 1] },
-        backgroundColor: { duration: 0.6, ease: "easeInOut" },
-      }}
+      transition={{ layout: { duration: 0.6, ease: [0.4, 0, 0.2, 1] } }}
       style={{
+        backgroundColor: content.backgroundColor,
         backgroundImage:
           "linear-gradient(110deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 44%), radial-gradient(circle at 20% 10%, rgba(201, 162, 39, 0.12) 0%, transparent 40%)",
       }}
@@ -55,17 +52,11 @@ export function AuthPromoPanel() {
       aria-label="QuestGo community highlights"
     >
       <header className="inline-flex items-center gap-3 sm:gap-4">
-        <div
-          className="relative h-[52px] w-[52px] shrink-0 overflow-hidden rounded-xl bg-maroon sm:h-[60px] sm:w-[60px]"
-          role="img"
-          aria-label="QuestGo logo"
-        >
-          <Image src="/logo.svg" alt="" fill sizes="60px" className="object-contain" />
-        </div>
+        <PinMark size={56} />
         <div className="inline-flex min-w-0 flex-col gap-0.5">
-          <span className="font-outfit text-xl font-extrabold text-white sm:text-2xl">QuestGo</span>
+          <span className="font-display text-xl font-extrabold text-white sm:text-2xl">QuestGo</span>
           <span
-            className="font-inter text-xs font-semibold tracking-[0.18px] sm:text-xs"
+            className="font-sans text-xs font-semibold tracking-[0.18px] sm:text-xs"
             style={{ color: content.accentColor }}
           >
             CIT-U WILDCAT GIGS
@@ -74,7 +65,7 @@ export function AuthPromoPanel() {
       </header>
 
       <AnimatePresence mode="wait">
-        <motion.section
+        <m.section
           key={pathname}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -82,33 +73,33 @@ export function AuthPromoPanel() {
           transition={{ duration: 0.35, ease: "easeInOut" }}
           className="flex max-w-2xl flex-col gap-3 sm:gap-4"
         >
-          <h2 className="font-outfit text-2xl font-extrabold leading-tight sm:text-3xl lg:text-4xl">
+          <h2 className="font-display text-2xl font-extrabold leading-tight sm:text-3xl lg:text-4xl">
             <span className="text-white">{content.heading} </span>
             <span style={{ color: content.accentColor }}>{content.accentWord}</span>
           </h2>
-          <p className="font-inter text-sm leading-relaxed text-cream/95 sm:text-base lg:text-lg">
+          <p className="font-sans text-sm leading-relaxed text-paper/95 sm:text-base lg:text-lg">
             {content.copy}
           </p>
-        </motion.section>
+        </m.section>
       </AnimatePresence>
 
       <footer className="inline-flex flex-wrap items-center gap-2 sm:gap-3">
-        <span className="inline-flex items-center gap-1 rounded-full border border-parchment bg-[#fdf9eb] px-2.5 py-1 font-inter text-xs font-semibold tracking-[0.06px] text-maroon">
+        <span className="inline-flex items-center gap-1 rounded-full border border-parchment bg-cream px-2.5 py-1 font-sans text-xs font-semibold tracking-[0.06px] text-maroon-ink">
           <span aria-hidden="true">&#10003;</span> CIT-U VERIFIED
         </span>
         <AnimatePresence mode="wait">
-          <motion.p
+          <m.p
             key={`${pathname}-caption`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="font-inter text-[12px] text-parchment sm:text-[13px]"
+            className="font-sans text-xs text-vellum sm:text-ui"
           >
             {content.badgeCaption}
-          </motion.p>
+          </m.p>
         </AnimatePresence>
       </footer>
-    </motion.aside>
+    </m.aside>
   );
 }

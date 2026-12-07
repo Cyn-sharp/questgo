@@ -1,5 +1,7 @@
 "use client";
 
+import { holdQuestMorph } from "@/lib/quest-morph";
+import { QuestMorph } from "@/components/ui/QuestMorph";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, ClipboardList, MapPin, ShieldCheck, User } from "lucide-react";
@@ -12,6 +14,7 @@ import { StatusBadge } from "./StatusBadge";
 import type { Quest } from "@/types/quest";
 import { MyQuestsSkeleton } from "@/components/skeletons/PageSkeletons";
 import { useMinimumLoading } from "@/hooks/useMinimumLoading";
+import { Money } from "@/components/ui/Money";
 
 type Section = "active" | "attention" | "history";
 
@@ -66,7 +69,7 @@ export function MyQuests() {
           label="Your role"
           value={role}
           onChange={setRole}
-          options={[{ value: "posted", label: "My Requests", count: posted.length }, { value: "running", label: "Running Quests", count: running.length }]}
+          options={[{ value: "posted", label: "I posted", count: posted.length }, { value: "running", label: "I'm running", count: running.length }]}
         />
         <SegmentedControl
           label="Quest status"
@@ -74,45 +77,45 @@ export function MyQuests() {
           onChange={setSection}
           options={[
             { value: "active", label: "Active", count: count("active") },
-            { value: "attention", label: "Needs Attention", count: count("attention") },
+            { value: "attention", label: "Waiting on you", count: count("attention") },
             { value: "history", label: "History", count: count("history") },
           ]}
         />
       </div>
 
       {loading && <MyQuestsSkeleton />}
-      {error && <p role="alert" className="rounded-2xl bg-white p-4 text-sm font-medium text-red-700">{error}</p>}
+      {error && <p role="alert" className="rounded-2xl bg-card p-4 text-sm font-medium text-danger">{error}</p>}
       {!loading && !error && !records.length && (
         <EmptyState
           icon={ClipboardList}
           {...EMPTY[section]}
           action={section === "active" && role === "posted" && canPost ? <Link href="/post-quest" className="btn-primary !py-2.5">Post a Quest</Link>
-            : section === "active" && role === "running" ? <Link href="/quests" className="btn-primary !py-2.5">Find a Quest</Link> : null}
+            : section === "active" && role === "running" ? <Link href="/quests" className="btn-primary !py-2.5">Find Quests</Link> : null}
         />
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
         {!loading && records.map((quest) => (
-          <article key={quest.id} className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-5 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:p-6">
+          <QuestMorph key={quest.id} id={quest.id}><article className="flex flex-col gap-4 rounded-card border-[1.5px] border-edge bg-card p-5 shadow-pin sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <StatusBadge status={expired(quest) ? "expired" : quest.status} />
-              <span className="font-display text-xl font-bold text-maroon tabular-nums">₱{quest.reward.toLocaleString()}</span>
+              <Money amount={quest.reward} className="text-xl font-bold text-maroon-ink" />
             </div>
             <h2 className="font-display text-lg font-semibold leading-snug text-dark">{quest.title}</h2>
             <dl className="grid gap-1.5 text-sm text-muted">
-              <div className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-maroon/70" aria-hidden /><dt className="sr-only">Meet-up</dt><dd className="truncate">{quest.meetUpPoint}</dd></div>
-              <div className="flex items-center gap-2"><User className="h-4 w-4 shrink-0 text-maroon/70" aria-hidden /><dt className="sr-only">{role === "posted" ? "Runner" : "Requester"}</dt>
+              <div className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-maroon-ink/70" aria-hidden /><dt className="sr-only">Meet-up</dt><dd className="truncate">{quest.meetUpPoint}</dd></div>
+              <div className="flex items-center gap-2"><User className="h-4 w-4 shrink-0 text-maroon-ink/70" aria-hidden /><dt className="sr-only">{role === "posted" ? "Runner" : "Requester"}</dt>
                 <dd className="truncate">{role === "posted" ? quest.runnerName || "Waiting for a runner" : `Requested by ${quest.requesterName || "a student"}`}</dd></div>
             </dl>
-            <Link href={`/quests/active?id=${encodeURIComponent(quest.id)}`} className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-maroon-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+            <Link href={`/quests/active?id=${encodeURIComponent(quest.id)}`} onClick={() => holdQuestMorph(quest.id)} className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-maroon px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-maroon-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
               Open quest <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
-          </article>
+          </article></QuestMorph>
         ))}
       </div>
 
       {isAdmin && (
-        <Link href="/admin" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-parchment/80 underline-offset-4 hover:text-white hover:underline">
+        <Link href="/admin" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-maroon-ink underline-offset-4 hover:underline">
           <ShieldCheck className="h-4 w-4" aria-hidden /> Administrator review queue
         </Link>
       )}

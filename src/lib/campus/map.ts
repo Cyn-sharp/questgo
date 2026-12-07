@@ -10,6 +10,8 @@
 // a marker looks off when standing at a known building. Shapes and names follow
 // the official CIT-U "Building Locator" poster.
 
+import { FOOTPRINTS } from "./footprints.generated.ts";
+
 export const ORIGIN = { lat: 10.2978, lng: 123.879 };
 const METERS_PER_DEG_LAT = 110574;
 const METERS_PER_DEG_LNG = 111320 * Math.cos((ORIGIN.lat * Math.PI) / 180);
@@ -53,12 +55,12 @@ export const BUILDINGS: Building[] = [
   { id: "sal", label: "SAL", name: "Don Simplicio A. Lizares Building", points: rect(66, 182, 11, 46), aliases: ["sal", "simplicio"] },
   { id: "link", label: "LINK", name: "Link Building", points: [[80, 234], [91, 234], [105, 292], [94, 292]], aliases: ["link"], labelAngle: 76 },
   { id: "pe", label: "P.E. AREA", name: "P.E. Area", points: rect(120, 172, 52, 50), aliases: ["p.e", "pe area", "p.e. area", "field", "court"], kind: "open" },
-  { id: "glec", label: "G-LECROOM", name: "G-Lecture Rooms", points: rect(112, 228, 28, 17), aliases: ["g-lecroom", "lecroom", "lecture room"] },
-  { id: "gsmart", label: "G-SMART", name: "G-Smart Classrooms", points: rect(141, 228, 28, 17), aliases: ["g-smart"] },
-  { id: "physlab", label: "G-PHYSLAB", name: "G-Physics Lab", points: rect(170, 228, 28, 17), aliases: ["physlab", "physics lab", "g-physlab"] },
+  // One building, north of LRAC, holding the G-Lecture Rooms, G-Smart Classrooms and G-Physics Lab.
+  { id: "gbldg", label: "G-BLDG", name: "G Building (G-Lecroom, G-Smart, G-Physlab)", points: rect(112, 244, 86, 17), aliases: ["g-lecroom", "lecroom", "lecture room", "g-smart", "physlab", "physics lab", "g-physlab", "g building", "g-bldg"] },
   { id: "lrac", label: "LRAC", name: "Learning Resource & Activity Center (Library)", points: rect(112, 250, 86, 30), aliases: ["lrac", "library", "auditorium"] },
-   { id: "rtl", label: "RTLE", name: "Don Rodolfo T. Lizares Building (OAS, FAO, Guidance)", points: rect(112, 288, 92, 52), courtyard: rect(128, 300, 60, 28), aliases: ["rtl", "rtle", "rodolfo", "oas", "fao", "eto", "guidance", "gdnc", "cashier"] },
-  { id: "rtl-smart", label: "RTL 101–108", name: "RTL 101–108 Smart Classrooms", points: rect(140, 308, 36, 12), aliases: ["rtl 101", "smart classroom"] },
+   // RTL is the ring south of LRAC (the library); OAS, FAO, ETO and Guidance face its south side.
+  { id: "rtl", label: "RTLE", name: "Don Rodolfo T. Lizares Building (OAS, FAO, Guidance)", points: rect(110, 329, 96, 52), courtyard: rect(124, 340, 68, 30), aliases: ["rtl", "rtle", "rodolfo", "oas", "fao", "eto", "guidance", "gdnc", "cashier"] },
+  { id: "rtl-smart", label: "RTL 101–108", name: "RTL 101–108 Smart Classrooms", points: rect(140, 344, 36, 10), aliases: ["rtl 101", "smart classroom"] },
   { id: "gle", label: "GLE", name: "Gregorio L. Escario Building", points: rect(220, 262, 20, 76), aliases: ["gle", "gregorio", "cit tower"] },
   { id: "acad", label: "ACAD", name: "Academic Building", points: [[214, 222], [286, 239], [286, 250], [214, 236]], aliases: ["acad", "academic"] },
   // NGE stands west of the main entrance road, in front of RTL; GLE's plaza is east of the road.
@@ -104,16 +106,16 @@ export function distanceFromCampus(lat: number, lng: number) {
   return Math.round(Math.min(...OUTLINE.map(([ox, oy]) => Math.hypot(ox - x, oy - y))));
 }
 
+// A building's real outlines (from OpenStreetMap, see scripts/build-campus-map.mjs), or our own sketch.
+const shapesOf = (building: Building) => FOOTPRINTS[building.id] ?? [building.points];
+
 export function nearestBuilding(lat: number, lng: number) {
   const [x, y] = toMapPoint(lat, lng);
   // Later entries are more specific (e.g. RTL 101–108 sits inside RTL), so check them first.
-  const inside = [...BUILDINGS].reverse().find((b) => insidePolygon([x, y], b.points));
+  const inside = [...BUILDINGS].reverse().find((b) => shapesOf(b).some((shape) => insidePolygon([x, y], shape)));
   if (inside) return { building: inside, meters: 0 };
   return BUILDINGS
-    .map((building) => {
-      const [cx, cy] = centroid(building.points);
-      return { building, meters: Math.round(Math.hypot(cx - x, cy - y)) };
-    })
+    .map((building) => ({ building, meters: Math.round(Math.min(...shapesOf(building).flat().map(([px, py]) => Math.hypot(px - x, py - y)))) }))
     .sort((a, b) => a.meters - b.meters)[0];
 }
 
@@ -123,4 +125,17 @@ export function matchBuildings(...texts: (string | undefined)[]) {
   return BUILDINGS.filter((building) =>
     building.aliases.some((alias) => new RegExp(`(^|[^a-z])${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`).test(text)),
   ).map((building) => building.id);
+}
+
+// Inverse of toMapPoint: map metres back to [lng, lat].
+export function toLngLat([x, y]: Point): [number, number] {
+  return [ORIGIN.lng + x / METERS_PER_DEG_LNG, ORIGIN.lat - y / METERS_PER_DEG_LAT];
+}
+
+// The corners of the CIT-U campus as [west, south, east, north].
+export function campusBounds(): [number, number, number, number] {
+  const xs = OUTLINE.map(([x]) => x), ys = OUTLINE.map(([, y]) => y);
+  const [west, north] = toLngLat([Math.min(...xs), Math.min(...ys)]);
+  const [east, south] = toLngLat([Math.max(...xs), Math.max(...ys)]);
+  return [west, south, east, north];
 }

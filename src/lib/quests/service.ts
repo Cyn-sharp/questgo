@@ -2,11 +2,18 @@ import { randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { abandonedChanges, recoveryChanges, suspensionChanges } from "./recovery";
 import { ABANDON_AFTER_MS } from "./recovery";
 import { attachmentExpired } from "./files";
-import { nextAggregate, validateRating } from "./ratings";
+import { nextAggregate, roleRating, validateRating } from "./ratings";
 import type { safetyService } from "./safety-service";
 import { FieldValue, Timestamp, type Firestore } from "firebase-admin/firestore";
 import { canMessage, isActiveQuest, QuestError, QUEST_WINDOW_MS, transitionQuest, validateQuest, type WorkflowQuest } from "./policy";
 import { canShareLocation, MIN_LOCATION_INTERVAL_MS, TRACKING_STATUSES, validateLocation } from "./tracking";
+
+// A runner may hold this many accepted / in-progress quests at once.
+export const MAX_ACTIVE_RUNS = 2;
+// Statuses that can still block a new post (expired "available" ones are filtered by isActiveQuest).
+const ACTIVE_STATUSES = ["available", "accepted", "in_progress"];
+// Wrong 6-digit backup codes allowed before only the QR token is accepted.
+export const MAX_HANDOVER_CODE_ATTEMPTS = 5;
 
 function matchesSecret(given: unknown, expected: unknown) {
   if (typeof given !== "string" || typeof expected !== "string") return false;
@@ -34,13 +41,14 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
       await db.runTransaction(async (tx) => {
         // Every create for this requester reads/writes the same document.
         // The query also covers quests created before locks were introduced.
-        await tx.get(lockRef);
-        const existing = await tx.get(db.collection("quests").where("requesterId", "==", uid));
+        const [, profile] = await Promise.all([tx.get(lockRef), tx.get(db.doc(`users/${uid}`))]);
+        const requesterRating = roleRating(profile.data(), "requester");
+        const existing = await tx.get(db.collection("quests").where("requesterId", "==", uid).where("status", "in", ACTIVE_STATUSES).limit(10));
         const now = Timestamp.now();
         if (existing.docs.some((record) => isActiveQuest(record.data() as WorkflowQuest, now.toMillis()))) {
-          throw new QuestError("You already have an active quest. Open My Requests to manage it before posting another.", 409);
+          throw new QuestError("You already have an active quest. Open My Quests to manage it before posting another.", 409);
         }
-        tx.create(questRef, { ...data, ...(attachment ? { attachment } : {}), requesterId: uid, requesterName: name, status: "available",
+        tx.create(questRef, { ...data, ...(attachment ? { attachment } : {}), requesterId: uid, requesterName: name, requesterRating: requesterRating.average, requesterRatingCount: requesterRating.count, status: "available",
           createdAt: now, expiresAt: Timestamp.fromMillis(now.toMillis() + QUEST_WINDOW_MS) });
         tx.set(lockRef, { questId: questRef.id, updatedAt: now });
         tx.create(questRef.collection("private").doc("handover"), {
@@ -54,11 +62,31 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
     },
     async act(uid: string, name: string, id: string, action: string, input: Record<string, unknown> = {}) {
       const ref = db.collection("quests").doc(id);
+      const handoverRef = ref.collection("private").doc("handover");
+      // A wrong handover code is recorded (not thrown) inside the transaction so the
+      // attempt counter is saved; the error is raised once the transaction commits.
+      let handoverError: QuestError | undefined;
       await db.runTransaction(async (tx) => {
+        handoverError = undefined;
         const snapshot = await tx.get(ref);
         if (!snapshot.exists) throw new QuestError("Quest not found.", 404);
-        const handoverSnap = action === "complete-by-qr" ? await tx.get(ref.collection("private").doc("handover")) : null;
+        const handoverSnap = action === "complete-by-qr" ? await tx.get(handoverRef) : null;
         const quest = snapshot.data() as WorkflowQuest;
+        // Every accept by this runner reads and writes the same lock document, so two
+        // accepts racing each other are serialised and the active-quest cap holds.
+        const runnerLock = db.collection("runnerLocks").doc(uid);
+        let runnerRating = roleRating(undefined, "runner");
+        if (action === "accept") {
+          const [, running, profile] = await Promise.all([
+            tx.get(runnerLock),
+            tx.get(db.collection("quests").where("questRunnerId", "==", uid).where("status", "in", ["accepted", "in_progress"]).limit(MAX_ACTIVE_RUNS)),
+            tx.get(db.doc(`users/${uid}`)),
+          ]);
+          runnerRating = roleRating(profile.data(), "runner");
+          if (running.size >= MAX_ACTIVE_RUNS) {
+            throw new QuestError(`You already have ${MAX_ACTIVE_RUNS} quests underway. Finish one before accepting another.`, 409);
+          }
+        }
         // Deliberately vague so a user cannot discover who has blocked them.
         if (action === "accept" && safety && await safety.eitherBlocked(tx, uid, quest.requesterId)) throw new QuestError("You can't accept this quest.", 403);
         if (quest.cancellationRequestedBy && ["record-expense", "record-receipt", "approve-expense", "commit"].includes(action)) throw new QuestError("Resolve cancellation before committing work.", 409);
@@ -84,8 +112,22 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
             throw new QuestError("Confirm that you received the agreed reward and any reimbursement.", 400);
           }
           const secret = handoverSnap?.data();
-          if (!secret || (!matchesSecret(input.token, secret.token) && !matchesSecret(input.shortCode, secret.shortCode))) {
-            throw new QuestError("Invalid handover QR code or backup code.", 403);
+          if (!secret) throw new QuestError("Invalid handover QR code or backup code.", 403);
+          const failures = Number(secret.failedAttempts) || 0;
+          const codeLocked = failures >= MAX_HANDOVER_CODE_ATTEMPTS;
+          const tokenOk = matchesSecret(input.token, secret.token);
+          const codeOk = !codeLocked && matchesSecret(input.shortCode, secret.shortCode);
+          if (!tokenOk && !codeOk) {
+            if (codeLocked) {
+              handoverError = new QuestError("Too many wrong backup codes. Scan the requester's QR code to finish this quest.", 423);
+            } else {
+              const left = MAX_HANDOVER_CODE_ATTEMPTS - failures - 1;
+              tx.update(handoverRef, { failedAttempts: failures + 1, lastFailedAt: Timestamp.now() });
+              handoverError = new QuestError(left > 0
+                ? `That code didn't match. ${left} ${left === 1 ? "try" : "tries"} left before the backup code is switched off.`
+                : "That code didn't match. The backup code is now switched off — scan the requester's QR code instead.", 403);
+            }
+            return;
           }
         }
         const changes: Record<string, unknown> = { ...recovery, status, updatedAt: FieldValue.serverTimestamp() };
@@ -101,7 +143,7 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
         if (action === "request-cancellation") Object.assign(changes, { cancellationRequestedBy: uid, cancellationRequestedAt: FieldValue.serverTimestamp() });
         if (["decline-cancellation", "withdraw-cancellation"].includes(action)) Object.assign(changes, { cancellationRequestedBy: FieldValue.delete(), cancellationRequestedAt: FieldValue.delete() });
         if (action === "approve-cancellation") Object.assign(changes, { cancelledAt: FieldValue.serverTimestamp(), cancellationApprovedBy: uid });
-        if (action === "accept") Object.assign(changes, { questRunnerId: uid, runnerName: name, acceptedAt: FieldValue.serverTimestamp() });
+        if (action === "accept") Object.assign(changes, { questRunnerId: uid, runnerName: name, runnerRating: runnerRating.average, runnerRatingCount: runnerRating.count, acceptedAt: FieldValue.serverTimestamp() });
         if (action === "start") changes.startedAt = FieldValue.serverTimestamp();
         if (action === "request-completion") changes.completionRequestedAt = FieldValue.serverTimestamp();
         if (action === "complete" || action === "complete-by-qr") {
@@ -114,9 +156,11 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
         }
         if (action === "cancel") changes.cancelledAt = FieldValue.serverTimestamp();
         tx.update(ref, changes);
+        if (action === "accept") tx.set(runnerLock, { questId: id, updatedAt: Timestamp.now() });
         if (!TRACKING_STATUSES.includes(String(status))) tx.delete(ref.collection("tracking").doc("runner"));
-        tx.create(ref.collection("events").doc(), { actorId: uid, actorName: name, action, fromStatus: quest.status, toStatus: status, reason: typeof input.reason === "string" ? input.reason.trim() : "", ...(["record-expense", "record-receipt"].includes(action) ? { amount: changes.actualExpense, evidence: changes.expenseEvidence } : {}), createdAt: FieldValue.serverTimestamp() });
+        tx.create(ref.collection("events").doc(), { actorId: uid, actorName: name, action, fromStatus: quest.status, toStatus: status, reason: typeof input.reason === "string" ? input.reason.trim().slice(0, 1000) : "", ...(["record-expense", "record-receipt"].includes(action) ? { amount: changes.actualExpense, evidence: changes.expenseEvidence } : {}), createdAt: FieldValue.serverTimestamp() });
       });
+      if (handoverError) throw handoverError;
     },
     // Closes or escalates every open quest of a suspended user. Idempotent: each quest is re-read in its own transaction.
     async suspendUser(adminId: string, uid: string) {
@@ -213,13 +257,13 @@ export function questService(db: Firestore, safety?: Pick<ReturnType<typeof safe
         const [existing, user] = await Promise.all([tx.get(ratingRef), tx.get(userRef)]);
         if (existing.exists) throw new QuestError("You already rated this quest.", 409);
         tx.create(ratingRef, { questId: id, reviewerId: uid, revieweeId, rating, comment, createdAt: FieldValue.serverTimestamp() });
-        tx.set(userRef, { ...nextAggregate(user.data(), rating), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+        tx.set(userRef, { ...nextAggregate(user.data(), rating, revieweeId === quest.questRunnerId ? "runner" : "requester"), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
       });
     },
     async repost(uid: string, id: string) {
       const source = db.collection("quests").doc(id), target = db.collection("quests").doc(), lock = db.collection("requesterLocks").doc(uid);
       await db.runTransaction(async (tx) => {
-        const [snapshot, , existing] = await Promise.all([tx.get(source), tx.get(lock), tx.get(db.collection("quests").where("requesterId", "==", uid))]);
+        const [snapshot, , existing] = await Promise.all([tx.get(source), tx.get(lock), tx.get(db.collection("quests").where("requesterId", "==", uid).where("status", "in", ACTIVE_STATUSES).limit(10))]);
         const old = snapshot.data();
         if (!old || old.requesterId !== uid || !["cancelled", "available", "expired"].includes(old.status) || old.workflowVersion !== 2 || old.committedAt || old.replacementQuestId) throw new QuestError("Only an uncommitted closed or expired quest can be posted again.", 409);
         const now = Timestamp.now();

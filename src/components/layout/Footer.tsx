@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandMark } from "@/components/ui/BrandMark";
 import Link from "next/link";
 
 const exploreLinks = [
@@ -15,20 +15,11 @@ const legalLinks = [
 
 export const Footer = () => {
   return (
-    <footer className="bg-dark text-white">
+    <footer className="bg-ink text-white">
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-12 px-6 md:px-16 py-12 md:py-16 max-w-screen-2xl mx-auto">
         <div className="flex flex-col gap-4 max-w-sm">
           <Link href="/#home" className="inline-flex items-center gap-3">
-            <Image
-              src="/logo.svg"
-              alt="QuestGo logo"
-              width={36}
-              height={36}
-              className="rounded-[10px] object-contain"
-            />
-            <span className="font-bold text-xl tracking-tight text-white">
-              QuestGo
-            </span>
+            <BrandMark subtitle={false} />
           </Link>
           <p className="font-normal text-sm leading-relaxed text-gold-bright">
             Turn Tasks Into Opportunities. Cebu Institute of Technology -
@@ -46,7 +37,7 @@ export const Footer = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="font-medium text-sm text-gray-400 hover:text-gold-bright transition"
+                    className="font-medium text-sm text-white/60 hover:text-gold-bright transition"
                   >
                     {link.label}
                   </Link>
@@ -64,7 +55,7 @@ export const Footer = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="font-medium text-sm text-gray-400 hover:text-gold-bright transition"
+                    className="font-medium text-sm text-white/60 hover:text-gold-bright transition"
                   >
                     {link.label}
                   </Link>
@@ -75,11 +66,11 @@ export const Footer = () => {
         </div>
       </div>
 
-      <div className="border-t border-[#2a2a2a] px-6 md:px-16 py-5 flex flex-col md:flex-row items-center justify-between gap-3 max-w-screen-2xl mx-auto">
+      <div className="border-t border-edge px-6 md:px-16 py-5 flex flex-col md:flex-row items-center justify-between gap-3 max-w-screen-2xl mx-auto">
         <p className="font-normal text-xs md:text-sm text-gold-bright">
           © 2026 QuestGo. Designed for the CIT-U student community.
         </p>
-        <p className="font-medium text-xs md:text-sm text-gray-400">
+        <p className="font-medium text-xs md:text-sm text-white/60">
           Cebu Institute of Technology - University
         </p>
       </div>

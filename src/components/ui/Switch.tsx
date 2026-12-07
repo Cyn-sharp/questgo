@@ -16,11 +16,11 @@ type SwitchProps = {
 
 // A labelled on/off row. Screen readers announce it as a switch with its state,
 // and the whole row is clickable, not only the small control.
-export function Switch({ checked, onChange, label, description, disabled, id, icon: Icon, iconBg = "bg-[#f4f2ef]", iconColor = "text-[#4a4340]" }: SwitchProps) {
+export function Switch({ checked, onChange, label, description, disabled, id, icon: Icon, iconBg = "bg-surface-2", iconColor = "text-muted" }: SwitchProps) {
   return (
     <div
       onClick={() => !disabled && onChange(!checked)}
-      className={`group flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4 transition-colors duration-300 ${disabled ? "cursor-not-allowed" : "cursor-pointer hover:bg-[#fbf8f0]"}`}
+      className={`group flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4 transition-colors duration-300 ${disabled ? "cursor-not-allowed" : "cursor-pointer hover:bg-cream"}`}
     >
       {Icon && (
         <div className={`flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 ${iconBg}`}>
@@ -28,8 +28,8 @@ export function Switch({ checked, onChange, label, description, disabled, id, ic
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <p id={`${id}-label`} className="text-sm sm:text-base font-bold text-[#161414]">{label}</p>
-        {description && <p id={`${id}-description`} className="text-[12px] sm:text-sm text-[#4a4340]">{description}</p>}
+        <p id={`${id}-label`} className="text-sm sm:text-base font-bold text-dark">{label}</p>
+        {description && <p id={`${id}-description`} className="text-xs sm:text-sm text-muted">{description}</p>}
       </div>
       <button
         type="button"
@@ -39,9 +39,9 @@ export function Switch({ checked, onChange, label, description, disabled, id, ic
         aria-describedby={description ? `${id}-description` : undefined}
         disabled={disabled}
         onClick={(event) => { event.stopPropagation(); onChange(!checked); }}
-        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a227] focus-visible:ring-offset-2 disabled:opacity-50 ${checked ? "bg-[#7a1f32] shadow-[0_4px_12px_rgba(122,31,50,0.35)]" : "bg-[#d8d3cc]"}`}
+        className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-50 ${checked ? "bg-maroon border-[1.5px] border-edge shadow-pin-sm" : "bg-subtle"}`}
       >
-        <span aria-hidden="true" className={`inline-block h-5 w-5 rounded-full bg-white shadow-md transition-transform duration-300 ${checked ? "translate-x-6" : "translate-x-1"}`} />
+        <span aria-hidden="true" className={`inline-block h-5 w-5 rounded-full bg-paper shadow-md transition-transform duration-300 ${checked ? "translate-x-6" : "translate-x-1"}`} />
       </button>
     </div>
   );

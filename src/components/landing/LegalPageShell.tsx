@@ -14,12 +14,12 @@ export function LegalPageShell({
   updatedAt = "March 14, 2026",
 }: Props) {
   return (
-    <section className="bg-cream min-h-screen">
+    <section className="bg-cream min-h-dvh">
       <div className="mx-auto max-w-3xl px-6 md:px-16 py-14 md:py-20">
         <div className="mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-maroon hover:text-maroon-dark transition"
+            className="inline-flex items-center gap-2 text-sm font-medium text-maroon-ink hover:text-maroon-dark transition"
           >
             ← Back to Home
           </Link>
@@ -43,19 +43,19 @@ export function LegalPageShell({
         </article>
 
         <div className="mt-10 flex flex-wrap gap-4 text-sm">
-          <Link href="/terms" className="font-medium text-maroon hover:underline">
+          <Link href="/terms" className="font-medium text-maroon-ink hover:underline">
             Terms & Conditions
           </Link>
           <span className="text-subtle">•</span>
-          <Link href="/runner-terms" className="font-medium text-maroon hover:underline">
+          <Link href="/runner-terms" className="font-medium text-maroon-ink hover:underline">
             Runner Terms
           </Link>
           <span className="text-subtle">•</span>
-          <Link href="/privacy" className="font-medium text-maroon hover:underline">
+          <Link href="/privacy" className="font-medium text-maroon-ink hover:underline">
             Privacy Policy
           </Link>
           <span className="text-subtle">•</span>
-          <Link href="/" className="font-medium text-maroon hover:underline">
+          <Link href="/" className="font-medium text-maroon-ink hover:underline">
             Home
           </Link>
         </div>
@@ -74,7 +74,7 @@ export function LegalSection({
   return (
     <section className="space-y-3">
       <h2 className="text-xl font-bold text-dark tracking-tight">{title}</h2>
-      <div className="space-y-3 text-[15px]">{children}</div>
+      <div className="space-y-3 text-md">{children}</div>
     </section>
   );
 }

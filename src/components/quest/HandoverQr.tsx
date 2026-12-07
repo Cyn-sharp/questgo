@@ -2,10 +2,12 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { Html5Qrcode } from "html5-qrcode";
+import type { Html5Qrcode } from "html5-qrcode";
 import type { User } from "firebase/auth";
 import { questRequest } from "@/lib/quests/client";
 import { Button } from "@/components/ui/Button";
+import { fieldBox } from "@/components/ui/Input";
+import { cn } from "@/lib/utils/cn";
 
 type Props = {
   questId: string;
@@ -27,6 +29,7 @@ function RequesterQr({ questId, user }: { questId: string; user: User }) {
   const [paymentChecked, setPaymentChecked] = useState(false);
   const [data, setData] = useState<{ qrPayload: string; shortCode: string } | null>(null);
   const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const unlocked = receiptChecked && paymentChecked;
 
   useEffect(() => {
@@ -49,7 +52,7 @@ function RequesterQr({ questId, user }: { questId: string; user: User }) {
       }
     })();
     return () => { active = false; };
-  }, [questId, unlocked, user]);
+  }, [questId, unlocked, user, attempt]);
 
   useEffect(() => {
     if (!unlocked || !data?.qrPayload || !canvasRef.current) return;
@@ -57,28 +60,28 @@ function RequesterQr({ questId, user }: { questId: string; user: User }) {
   }, [data, unlocked]);
 
   return (
-    <section aria-label="Handover QR code" className="space-y-3 rounded-xl border border-amber-300 bg-amber-50/70 p-4">
-      <h3 className="font-bold text-maroon">Handover verification QR</h3>
-      <p className="text-sm text-gray-700">
+    <section aria-label="Handover QR code" className="space-y-3 rounded-xl border border-gold/40 bg-parchment/60 p-4">
+      <h3 className="font-bold text-maroon-ink">Handover verification QR</h3>
+      <p className="text-sm text-muted">
         Inspect your item or service and pay the runner first. Then check both boxes below to show your unique QR code for the runner to scan.
       </p>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={receiptChecked} onChange={(e) => setReceiptChecked(e.target.checked)} />
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+        <input type="checkbox" className="h-5 w-5 shrink-0 accent-maroon" checked={receiptChecked} onChange={(e) => setReceiptChecked(e.target.checked)} />
         I received and checked the item or service.
       </label>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={paymentChecked} onChange={(e) => setPaymentChecked(e.target.checked)} />
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+        <input type="checkbox" className="h-5 w-5 shrink-0 accent-maroon" checked={paymentChecked} onChange={(e) => setPaymentChecked(e.target.checked)} />
         I paid the runner reward and any approved reimbursement.
       </label>
 
-      {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
+      {error && <div role="alert" className="flex flex-wrap items-center gap-3 text-sm font-medium text-danger"><span>{error}</span><button type="button" onClick={() => { setError(""); setAttempt((n) => n + 1); }} className="min-h-11 rounded-lg border border-danger/30 px-3 font-semibold">Retry</button></div>}
 
       {unlocked && data && (
-        <div className="flex flex-col items-center gap-2 rounded-xl border bg-white p-4 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-xl border bg-card p-4 text-center">
           <canvas ref={canvasRef} aria-label="Quest handover QR code" />
-          <p className="text-xs text-gray-600">Backup code (if camera fails):</p>
-          <p className="font-mono text-xl font-bold tracking-widest text-maroon">{data.shortCode}</p>
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-muted">Backup code (if camera fails):</p>
+          <p className="font-mono text-xl font-bold tracking-widest text-maroon-ink">{data.shortCode}</p>
+          <p className="text-xs text-muted">
             Waiting for runner to scan… you will be taken to the rating page automatically.
           </p>
         </div>
@@ -143,6 +146,8 @@ function RunnerScanner({ questId, disabled }: { questId: string; disabled: boole
     setScanning(true);
     await new Promise((r) => setTimeout(r, 0));
     try {
+      // Loaded only when the runner opens the camera (it is a large library).
+      const { Html5Qrcode } = await import("html5-qrcode");
       const scanner = new Html5Qrcode(scannerRegionId);
       scannerRef.current = scanner;
       await scanner.start(
@@ -169,13 +174,13 @@ function RunnerScanner({ questId, disabled }: { questId: string; disabled: boole
   }
 
   return (
-    <section aria-label="Scan requester handover QR" className="space-y-3 rounded-xl border border-amber-300 bg-amber-50/70 p-4">
-      <h3 className="font-bold text-maroon">Confirm handover with requester QR</h3>
-      <p className="text-sm text-gray-700">
+    <section aria-label="Scan requester handover QR" className="space-y-3 rounded-xl border border-gold/40 bg-parchment/60 p-4">
+      <h3 className="font-bold text-maroon-ink">Confirm handover with requester QR</h3>
+      <p className="text-sm text-muted">
         Once you hand over the item and receive payment, scan the requester&apos;s QR code to mark the quest complete.
       </p>
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={paymentConfirmed} onChange={(e) => setPaymentConfirmed(e.target.checked)} />
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+        <input type="checkbox" className="h-5 w-5 shrink-0 accent-maroon" checked={paymentConfirmed} onChange={(e) => setPaymentConfirmed(e.target.checked)} />
         I received the agreed reward and any approved reimbursement.
       </label>
 
@@ -191,8 +196,8 @@ function RunnerScanner({ questId, disabled }: { questId: string; disabled: boole
 
       {scanning && <div id={scannerRegionId} className="mx-auto max-w-xs overflow-hidden rounded-xl border bg-black" />}
 
-      <div className="flex flex-wrap items-end gap-2 border-t border-amber-200 pt-2">
-        <label className="text-xs font-medium text-gray-700">
+      <div className="flex flex-wrap items-end gap-2 border-t border-gold/40 pt-2">
+        <label className="text-xs font-medium text-muted">
           Or enter 6-digit backup code
           <input
             type="text"
@@ -201,7 +206,7 @@ function RunnerScanner({ questId, disabled }: { questId: string; disabled: boole
             value={shortCode}
             onChange={(e) => setShortCode(e.target.value.replace(/\D/g, ""))}
             placeholder="123456"
-            className="mt-1 block w-36 rounded-lg border bg-white px-3 py-2 font-mono text-sm"
+            className={cn(fieldBox(), "mt-1 block h-12 w-40 px-3 font-mono text-lg tracking-[0.3em] tabular-nums")}
           />
         </label>
         <Button
@@ -213,7 +218,7 @@ function RunnerScanner({ questId, disabled }: { questId: string; disabled: boole
         </Button>
       </div>
 
-      {error && <p role="alert" className="text-sm font-medium text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-danger">{error}</p>}
     </section>
   );
 }

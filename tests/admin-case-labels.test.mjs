@@ -11,7 +11,7 @@ test("settlement cases say why the quest stopped", () => {
 });
 
 test("funding methods use the app's own names", () => {
-  assert.equal(fundingLabel("abono"), "Runner advances payment (abono)");
+  assert.equal(fundingLabel("abono"), "Runner pays first, you repay at handover (abono)");
   assert.equal(fundingLabel("prepaid"), "Requester pays vendor directly");
   assert.equal(fundingLabel(""), "Not recorded");
   assert.equal(fundingLabel("toString"), "Not recorded");

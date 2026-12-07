@@ -1,4 +1,6 @@
 import { Banknote, Clock, MapPin, Paperclip, Wallet } from "lucide-react";
+import { Money } from "@/components/ui/Money";
+import { FormNotice } from "@/components/ui/Input";
 
 export type ReviewRow = { label: string; value: string };
 
@@ -23,12 +25,12 @@ type Props = {
 function Group({ icon: Icon, label, children }: { icon: typeof MapPin; label: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3.5 py-4">
-      <span aria-hidden="true" className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-parchment text-maroon">
+      <span aria-hidden="true" className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-parchment text-maroon-ink">
         <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p>
-        <div className="mt-1 text-[15px] text-dark">{children}</div>
+        <div className="mt-1 text-md text-dark">{children}</div>
       </div>
     </div>
   );
@@ -38,7 +40,7 @@ export function ReviewQuestDialogBody({ title, category, description, reward, pi
   return (
     <>
       <div className="px-5 pb-5 pt-6 sm:px-7">
-        <p className="text-xs font-semibold uppercase tracking-wide text-maroon">Final check</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-maroon-ink">Final check</p>
         <h2 id="review-title" className="mt-1 font-display text-2xl font-bold text-dark">Review your quest</h2>
         <p className="mt-1.5 text-sm text-muted">Check the details below. Runners will see exactly this.</p>
       </div>
@@ -46,11 +48,11 @@ export function ReviewQuestDialogBody({ title, category, description, reward, pi
       <div className="border-y border-border bg-cream px-5 py-5 sm:px-7">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <span className="inline-block rounded-full bg-parchment px-2.5 py-1 text-xs font-semibold capitalize text-maroon">{category}</span>
+            <span className="inline-block rounded-full bg-parchment px-2.5 py-1 text-xs font-semibold capitalize text-maroon-ink">{category}</span>
             <h3 className="mt-2.5 break-words font-display text-lg font-bold leading-snug text-dark">{title}</h3>
           </div>
           <div className="shrink-0 text-right">
-            <p className="font-display text-2xl font-bold leading-none text-maroon">₱{reward}</p>
+            <p className="text-2xl font-bold leading-none text-maroon-ink"><Money amount={reward} /></p>
             <p className="mt-1 text-xs text-muted">Cash on delivery</p>
           </div>
         </div>
@@ -89,9 +91,9 @@ export function ReviewQuestDialogBody({ title, category, description, reward, pi
         </Group>
       </dl>
 
-      {error && <p role="alert" className="mx-5 mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 sm:mx-7">{error}</p>}
+      {error && <div className="mx-5 mb-4 sm:mx-7"><FormNotice>{error}</FormNotice></div>}
 
-      <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-border bg-white px-5 py-4 sm:flex-row sm:justify-end sm:px-7">
+      <div className="sticky bottom-0 flex flex-col-reverse gap-3 border-t border-border bg-card px-5 py-4 sm:flex-row sm:justify-end sm:px-7">
         <button type="button" disabled={submitting} onClick={onBack} className="btn-outline w-full sm:w-auto">Go back and edit</button>
         <button type="button" disabled={submitting} onClick={onConfirm} className="btn-primary w-full sm:w-auto">{submitting ? "Uploading and posting…" : "Confirm and post"}</button>
       </div>
